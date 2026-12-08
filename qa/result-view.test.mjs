@@ -119,7 +119,7 @@ test("VAT choice: every example's rate is one of the choices, and reads back as 
 // clarification is acceptable." Checked on every input with invoiceMathsOk === false: the fixtures, the app's
 // examples, cases/cases.json (read only), and each of them with a wrong net, a wrong VAT and a wrong gross.
 // The screen (with the demo's letter on it) and the app's letter (subject and text) are both checked.
-const LABEL = ["Mögliche Abweichung – noch nicht bestätigt", "Possible discrepancy – not yet confirmed"];
+const LABEL = ["Mögliche Abweichung – noch nicht bestätigt", "Possible discrepancy, not yet confirmed"];
 const CLAIM = [["Zusammen sind das", "a total"], ["Gutschrift", "a credit note"], ["Reklamation", "a complaint"], ["verlangt mehr", "the confirmed verdict"], ["Zu viel berechnet", "the confirmed wording"]];
 const CLAIM_EN = [["asks for more", "the confirmed verdict"], ["Overcharged", "the confirmed wording"]];
 const classTokens = (html) => [...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/));

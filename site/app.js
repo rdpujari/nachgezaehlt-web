@@ -319,11 +319,11 @@ byId("sendWhatsApp").addEventListener("click", async () => {
   try {
     await copying;
     box.hidden = true;
-    setDyn(note, () => t("Brieftext kopiert. Im Chat einfügen. Als Nachweis sind E-Mail oder PDF besser.", "Letter text copied. Paste it in the chat. For proof, an e-mail or a PDF is better."));
+    setDyn(note, () => t("Brieftext kopiert. Im Chat einfügen. Als Nachweis sind E-Mail oder PDF besser.", "Letter text copied. Paste it in the chat. For proof, an email or a PDF is better."));
   } catch {
     box.value = fullLetter();
     box.hidden = false;
-    setDyn(note, () => t("Der Brief konnte nicht kopiert werden. Markieren Sie den Text unten, kopieren Sie ihn und fügen Sie ihn im Chat ein. Als Nachweis sind E-Mail oder PDF besser.", "The letter could not be copied. Select the text below, copy it and paste it in the chat. For proof, an e-mail or a PDF is better."));
+    setDyn(note, () => t("Der Brief konnte nicht kopiert werden. Markieren Sie den Text unten, kopieren Sie ihn und fügen Sie ihn im Chat ein. Als Nachweis sind E-Mail oder PDF besser.", "The letter could not be copied. Select the text below, copy it and paste it in the chat. For proof, an email or a PDF is better."));
   }
 });
 byId("downloadPdf").addEventListener("click", () => {

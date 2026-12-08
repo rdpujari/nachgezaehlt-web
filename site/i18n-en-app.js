@@ -1,6 +1,6 @@
 // English for the check page (app.html). Keys match data-i18n and data-i18n-attr there; merged into EN by i18n-en.js.
 export const EN_APP = {
-  "app.title": "Check your own lines – Nachgezählt",
+  "app.title": "Check your own lines · Nachgezählt",
   "app.desc": "Type the lines of your order, the delivery note and the invoice. The check runs in your browser and shows any overcharge.",
   "app.h1": "Check your own lines",
   "app.lead": "Type the lines from your order, the delivery note and the invoice. The check runs in your browser and sends nothing.",

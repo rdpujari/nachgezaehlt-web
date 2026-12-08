@@ -11,7 +11,7 @@
 const fs = require("node:fs");
 const { launch, serve } = require("./browser.cjs");
 
-const LABEL = { de: "Mögliche Abweichung – noch nicht bestätigt", en: "Possible discrepancy – not yet confirmed" };
+const LABEL = { de: "Mögliche Abweichung – noch nicht bestätigt", en: "Possible discrepancy, not yet confirmed" };
 const CLAIM = ["Zusammen sind das", "Gutschrift", "Reklamation", "verlangt mehr", "Zu viel berechnet"];
 const CLAIM_EN = ["asks for more", "Overcharged"];
 

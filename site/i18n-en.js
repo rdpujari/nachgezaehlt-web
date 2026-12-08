@@ -54,17 +54,17 @@ export const EN = {
   "demo.result": "Result",
 
   // landing page
-  "meta.title": "Nachgezählt – check the invoice against the delivery note and the order",
+  "meta.title": "Nachgezählt · Check the invoice against the delivery note and the order",
   "meta.desc": "Nachgezählt lays the invoice over the delivery note and the order and shows, to the cent, where a supplier has overcharged. An independent experimental project for bakeries, cafés and restaurants.",
   "hero.eyebrow": "Invoice, delivery note, order",
   "hero.h1": "Pay what&nbsp;adds up.",
   "hero.lead": "Nachgezählt shows the working for every euro that doesn’t match. Whether you raise it with the supplier is up to you.",
-  "hero.run": "Do the cross-check",
+  "hero.run": "Run the check",
   "hero.hint0": "Three steps, about five seconds",
   "hero.fine": "Illustrative example · Synthetic data",
   "label.synth": "Illustrative example · Synthetic data",
   "imp.about": "An independent experimental project. Non-commercial.",
-  "hero.stage": "Three documents for one delivery of butter, and the cross-check",
+  "hero.stage": "Three documents for one delivery of butter, and the check",
   "hero.roleInv": "White: what was billed",
   "hero.roleNote": "Yellow: what arrived",
   "hero.roleOrder": "Green: what was agreed",
@@ -73,7 +73,7 @@ export const EN = {
   "hero.metaOrder": "<span>Your copy</span><span>No. B-118, invented</span>",
   "hero.perKg": "per&nbsp;kg",
   "hero.perKgAgreed": "per&nbsp;kg, agreed",
-  "hero.stamp": "Cross-check",
+  "hero.stamp": "Checked",
   "hero.stampSub": "net, to the cent",
   "hero.billed": "Billed",
   "hero.owed": "Owed per delivery note and order <small>20&nbsp;kg × 6,10&nbsp;€</small>",
@@ -125,7 +125,7 @@ export const EN = {
   "how.3p": "This field is yours. Every finding comes with its arithmetic; whether you pay, deduct or ask, you decide. You adapt the draft letter to the supplier and send it yourself.",
   "how.sign": "Date, initials",
   "ex.h": "What it finds",
-  "ex.p": "Four cases from invented example documents. What the invoice claims presses through onto the copy below; where the copy says something else, the difference is marked. Every amount comes from the same checking program the demo runs.",
+  "ex.p": "Four cases from invented example documents. What the invoice claims comes through onto the copy below; where the copy says something else, the difference is marked. Every amount comes from the same checking program the demo runs.",
   "ex.agreedKg": "agreed per kg",
   "ex.owed": "Owed",
   "ex.hand.open": "open",
@@ -151,7 +151,7 @@ export const EN = {
 
 
   "close.h1": "Three documents.",
-  "close.h2": "One cross-check.",
+  "close.h2": "One check.",
   "close.stamp": "Invoice approval stamp",
   "close.s1": "Correct in fact?",
   "close.s1v": "Delivered <span data-fig=\"delivered-qty\">20&nbsp;kg</span>, agreed <span data-fig=\"agreed-price\">€6.10</span>&nbsp;per&nbsp;kg",
@@ -186,7 +186,7 @@ export const EN = {
   "trust.dataP": "The demo and the check of your own lines run entirely in your browser. What you type is not sent anywhere. The site sets no cookies and only counts anonymous page views. Remembered prices and the language choice stay in the browser on your device, if you save them.",
   "trust.n1": "Credits that refer to a different delivery",
   "trust.n2": "Collective invoices covering several delivery notes",
-  "trust.n3": "Discounts and Skonto (early-payment discounts)",
+  "trust.n3": "Discounts and Skonto (discounts for paying early)",
   "trust.n4": "Prices per 100 pieces or other price units",
   "trust.n5": "Reading documents from photos or files. On this site you type the lines yourself.",
   "trust.nP": "In those cases you check by hand.",
@@ -195,7 +195,7 @@ export const EN = {
 
   "faq.h": "Questions",
   "faq.1q": "Can I buy or subscribe to Nachgezählt?",
-  "faq.1a": "No. It is an independent experimental project and non-commercial. There are no prices, no sign-up and no offer.",
+  "faq.1a": "No. It is an independent experimental project and non-commercial. There are no prices, no registration and no offer.",
   "faq.2q": "Where do the amounts on this page come from?",
   "faq.2a": "From invented example documents. The amounts are written into the page. Before each release a checking program is started by hand. It works out every amount again with the same fixed rules the demo uses and reports any difference.",
   "faq.3q": "Can I check an invoice of my own?",
@@ -207,7 +207,7 @@ export const EN = {
   "faq.6q": "Net or gross?",
   "faq.6a": "Discrepancies are worked out net, to the cent. VAT and the gross amount appear in the result as they stand on the invoice. The check of your own lines also works out whether the invoice totals add up. If they don’t, nothing counts as confirmed, and the letter only asks.",
   // demo page
-  "demo.title": "Demo: four example invoices – Nachgezählt",
+  "demo.title": "Demo: four example invoices · Nachgezählt",
   "demo.desc": "Four invented invoices, worked out live in your browser: quantity, price, an invoice that is correct, and a case without a delivery note.",
   "skip.result": "Skip to the result",
   "nav.start": "Home",
@@ -226,7 +226,7 @@ export const EN = {
   "demo.honest": "Scripts are switched off in this browser, so the page only shows the butter example.",
   "foot.start": "Home page",
   // impressum and privacy (English as on the earlier site; placeholders kept word for word)
-  "imp.title": "Impressum and privacy – Nachgezählt",
+  "imp.title": "Impressum and privacy · Nachgezählt",
   "imp.desc": "Who runs Nachgezählt, how to reach us, and what data this site processes.",
   "imp.who": "Who runs this site",
   "imp.ddg": "Information under § 5 DDG.",
@@ -259,7 +259,7 @@ export const EN = {
   "imp.rights": "You can ask what data we hold about you. You can have it corrected, deleted or restricted, and get it in a common format (Art. 15 to 18 and 20 GDPR). You can object to processing based on our legitimate interest (Art. 21 GDPR). You can also complain to a data protection authority (Art. 77 GDPR).",
   "calc.colQ": "Assumption",
   // 404
-  "nf.title": "Page not found – Nachgezählt",
+  "nf.title": "Page not found · Nachgezählt",
   "nf.h1": "This page does not exist.",
   "nf.p": "The address is wrong or the page has moved. Carry on here:",
 };

@@ -85,7 +85,7 @@ export function rowsTrusted(input, result = check(input), lines = parts(input)) 
 export function claimConfirmed(result, trusted) {
   return result.status === "overcharged" && trusted === true && result.invoiceMathsOk === true && result.linesToCheckByHand === 0;
 }
-export const UNCONFIRMED = ["Mögliche Abweichung – noch nicht bestätigt", "Possible discrepancy – not yet confirmed"];
+export const UNCONFIRMED = ["Mögliche Abweichung – noch nicht bestätigt", "Possible discrepancy, not yet confirmed"];
 
 // exampleNames: the invented examples (demo) show their item names and units in English on the English page.
 // Display only; typed lines in the app keep what the owner typed.

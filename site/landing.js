@@ -44,7 +44,7 @@ if (stage) {
       ["Ergebnis: Geschuldet 122,00 €. Zu viel berechnet 38,00 € netto, 32,00 € Menge und 6,00 € Preis.", "Result: €122.00 owed. Overcharged by €38.00 net, €32.00 for quantity and €6.00 for price."],
     ];
     const WORDS = {
-      run: ["Gegenprobe machen", "Do the cross-check"],
+      run: ["Gegenprobe machen", "Run the check"],
       skip: ["Zum Ergebnis", "Skip to the result"],
       again: ["Noch einmal", "Again"],
       hint0: ["Drei Schritte, etwa fünf Sekunden", "Three steps, about five seconds"],
@@ -155,7 +155,7 @@ if (form) {
     }
     out("o-low").textContent = euros(r.monthLow, lang);
     out("o-high").textContent = euros(r.monthHigh, lang);
-    out("o-year").textContent = `${euros(r.yearLow, lang)} – ${euros(r.yearHigh, lang)}`;
+    out("o-year").textContent = `${euros(r.yearLow, lang)} ${t("–", "to")} ${euros(r.yearHigh, lang)}`;
     out("o-time-all").textContent = hours(r.hoursAll, lang);
     out("o-time-now").textContent = hours(r.hoursToday, lang);
   }
