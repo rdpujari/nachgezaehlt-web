@@ -1,0 +1,52 @@
+name: Falsches Ergebnis / Wrong result
+description: Die Seite zeigt einen Betrag oder ein „Von Hand prüfen“, das nicht stimmt. The site shows an amount or a "Von Hand prüfen" that looks wrong.
+labels: ["wrong result"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bitte nur erfundene Zahlen. Keine echte Rechnung, keine Lieferantennamen, keine personenbezogenen Daten.
+        Please use invented figures only. No real invoice, supplier names or personal data.
+  - type: dropdown
+    id: page
+    attributes:
+      label: Seite / Page
+      options:
+        - Startseite / Landing page
+        - Demo
+        - Eigene Zeilen prüfen / Check your own lines
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Sprache / Language
+      options:
+        - Deutsch
+        - English
+  - type: textarea
+    id: lines
+    attributes:
+      label: Eingegebene Zeilen / The lines you entered
+      description: Artikel, Menge, Einheit und Preis von Rechnung, Lieferschein und Bestellung. Item, quantity, unit and price from the invoice, the delivery note and the order.
+    validations:
+      required: true
+  - type: textarea
+    id: shown
+    attributes:
+      label: Was die Seite zeigt / What the site showed
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Was Sie erwartet haben, und warum / What you expected, and why
+    validations:
+      required: true
+  - type: checkboxes
+    id: invented
+    attributes:
+      label: Daten / Data
+      options:
+        - label: Die Zahlen oben sind erfunden und enthalten keine echten Firmen- oder Personendaten. The figures above are invented and contain no real company or personal data.
+          required: true

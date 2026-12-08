@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Sicherheitsproblem / Security problem
+    url: https://github.com/rdpujari/nachgezaehlt-web/security/advisories/new
+    about: Bitte privat melden, nicht als Issue. Please report it privately, not as an issue.

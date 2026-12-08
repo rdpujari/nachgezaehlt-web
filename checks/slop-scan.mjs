@@ -1,5 +1,5 @@
 // Check: the slop scan.
-// Looks through everything a customer could see (the site and the README) for text that
+// Looks through everything a customer could see (the site and the Markdown pages) for text that
 // looks finished but is not: filler, leftovers and unfinished markers.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -38,8 +38,9 @@ export function slopScan() {
   if (siteFiles.length === 0) {
     return { files: 0, problems: ["the site folder has no pages to scan. Nothing to check means nothing was checked."] };
   }
-  // The README is the first page a visitor to the repository reads, so it is scanned too.
-  const files = [...siteFiles, join(root, "README.md")];
+  // The READMEs and SECURITY.md are the first pages a visitor to the repository reads, so they are scanned too.
+  const docs = readdirSync(root).filter((name) => /\.md$/.test(name)).map((name) => join(root, name));
+  const files = [...siteFiles, ...docs];
   for (const file of files) {
     readFileSync(file, "utf8")
       .split("\n")

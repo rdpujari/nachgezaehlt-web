@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Checks a supplier invoice against the delivery note and the order, line by line, before you pay it.",
+  "description": "Checks a supplier invoice against the delivery note and the order, and shows to the cent what was billed too much.",
   "homepage": "https://nachgezaehlt.vercel.app",
   "scripts": {
     "check": "node checks/all.mjs",

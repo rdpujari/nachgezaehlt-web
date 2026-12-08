@@ -1,24 +1,63 @@
-# Nachgezählt
+<div align="center">
 
-Nachgezählt checks a supplier invoice against the delivery note and the order, line by line, and shows to the cent what was billed too much.
+<h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/wordmark-dark.svg">
+  <img src="docs/wordmark.svg" alt="Nachgezählt" width="300">
+</picture>
+</h1>
 
-Live site: [nachgezaehlt.vercel.app](https://nachgezaehlt.vercel.app)
+English · [Deutsch](README.de.md)
 
-![The landing page after the check: invoice, delivery note and order side by side, 38,00 € billed too much](docs/hero-desktop-checked.png)
+Checks a supplier invoice against the delivery note and the order, and shows to the cent what was billed too much.
 
-## The problem
+[Live site](https://nachgezaehlt.vercel.app) · [Demo with four invoices](https://nachgezaehlt.vercel.app/demo.html) · [Check your own lines](https://nachgezaehlt.vercel.app/app.html)
+
+[![Checks](https://github.com/rdpujari/nachgezaehlt-web/actions/workflows/checks.yml/badge.svg)](https://github.com/rdpujari/nachgezaehlt-web/actions/workflows/checks.yml)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-17150F)](LICENSE)
+
+<sub>Began as Team Parkour's first-prize entry at #INNOHACK 2026, ZOLLHOF Nuremberg.</sub>
+
+</div>
+
+<br>
+
+<p align="center">
+  <img src="docs/hero.webp" width="800" alt="The landing page in German. Invoice, delivery note and order lie side by side on one line. The invoice bills 25 kg of butter at 6,40 €, the delivery note circles 20 kg delivered, the order circles 6,10 € agreed. The check on the invoice reads: billed 160,00 €, owed 122,00 €, billed too much 38,00 €.">
+</p>
+
+## What it does
 
 A bakery orders 20 kg of butter at 6,10 € per kg. The driver brings 20 kg and the delivery note is signed at the door. A week later the invoice arrives for 25 kg at 6,40 €. Nobody has time to lay three papers side by side, so the invoice gets paid.
 
-Nachgezählt does the comparison:
+Nachgezählt lays them side by side:
 
 | | |
 |---|---|
 | Billed | 25 kg × 6,40 € = 160,00 € |
 | Owed for what arrived, at the agreed price | 20 kg × 6,10 € = 122,00 € |
-| **Billed too much** | **38,00 €** |
+| Billed too much | **38,00 €** |
 
-The 38,00 € splits into two reasons a supplier can check: 5 kg that never arrived (32,00 €) and 0,30 € per kg above the agreed price on the 20 kg that did (6,00 €). The owner decides whether to ask the supplier about it. The site drafts the letter.
+The 38,00 € splits into two reasons a supplier can check: 5 kg that never arrived (32,00 €) and 0,30 € per kg above the agreed price on the 20 kg that did (6,00 €). The owner decides whether to ask the supplier about it, and the site drafts the letter.
+
+When a line cannot be compared honestly, for example because there is no delivery note, or one paper counts kilograms and another counts crates, it is marked "Von Hand prüfen" (check by hand) and gets no amount for the part that cannot be judged, because the site never guesses a figure.
+
+> [!NOTE]
+> Nachgezählt is an independent, non-commercial experiment and not financial or legal advice. Every example uses invented figures, and no real invoice or supplier appears anywhere. The site reads no documents: you type the lines in yourself.
+
+## Try it
+
+- [Landing page](https://nachgezaehlt.vercel.app): the butter example on three papers. "Gegenprobe machen" runs the check in front of you in about five seconds, and a calculator further down works out what overbilling could cost you per month, from your own estimates.
+- [Demo](https://nachgezaehlt.vercel.app/demo.html): four invented invoices (the butter case, a restaurant invoice with nine lines, one that is correct, and one with no delivery note).
+- [Check your own lines](https://nachgezaehlt.vercel.app/app.html): type in your own lines and get the result, a draft letter to the supplier and, if you want one, a price memory kept in your browser.
+
+The site is in German. The EN button at the top right switches every page to English.
+
+## Privacy
+
+Everything is calculated in your browser. What you type is not sent to the operator or to any server, and no AI service is involved. If you pass the draft letter on by email or WhatsApp, the site hands it to your mail app or copies it for you to paste. The site sets no cookies. Page views are counted with Vercel Web Analytics, which records the page address, the referring page, the country or region, and the device type, operating system and browser, but nothing you type. The price memory and the language choice are kept in your browser's local storage, and only when you use them.
+
+The Content Security Policy in [`vercel.json`](vercel.json) lets a page load scripts, styles, fonts and images from the site itself and from nowhere else. The full notice is on the [Impressum and privacy page](https://nachgezaehlt.vercel.app/impressum.html).
 
 ## How it calculates
 
@@ -28,35 +67,38 @@ Every amount comes from one small set of rules in [`site/match.js`](site/match.j
 - owed = delivered quantity (never more than billed) × agreed price
 - too much = billed − owed, split into a quantity part and a price part
 
-When a line cannot be compared honestly, for example with no delivery note, or kilograms on one paper and crates on another, it is marked "Von Hand prüfen" (check by hand) and gets no amount. The program never guesses a figure. All amounts are net, to the cent.
+All amounts are net, to the cent.
 
-## What is on the site
+## Run it locally
 
-- Landing page: the three papers from the example above, with a "Gegenprobe" that runs the check in front of you, and a calculator for your own estimate of what overbilling costs per month.
-- Demo ([`demo.html`](https://nachgezaehlt.vercel.app/demo.html)): four invented invoices (butter, a restaurant invoice with nine lines, one that is correct, and one with no delivery note).
-- Check your own lines ([`app.html`](https://nachgezaehlt.vercel.app/app.html)): type in your own lines and get the result, a draft letter and an optional price memory.
+There is nothing to install and no build step. Node 24 is enough.
 
-<p>
-  <img src="docs/demo-desktop.png" width="66%" alt="The demo page with the butter example and 38,00 € billed too much">
-  <img src="docs/hero-phone.png" width="30%" alt="The landing page on a phone">
-</p>
+```sh
+git clone https://github.com/rdpujari/nachgezaehlt-web.git
+cd nachgezaehlt-web
+node qa/serve.mjs
+```
 
-## Privacy
-
-The public site reads no documents and uses no AI service. Everything is calculated in the browser and nothing you type is sent anywhere. There are no cookies and no third-party requests; the Content Security Policy in [`vercel.json`](vercel.json) only allows the site's own files. Page views are counted with Vercel Web Analytics, which records the page address, the referring page, the country and the device type, but nothing you type. The price memory and the language choice are kept in your browser's local storage, and only when you use them.
-
-## Built with
-
-Plain HTML, CSS and JavaScript. There is no framework, no build step and no runtime dependency; the whole site is about 560 KB, fonts included. Type is set in Archivo and Schibsted Grotesk, both under the SIL Open Font License, with their licence files in [`site/fonts`](site/fonts).
+The site is then at http://127.0.0.1:4173, served with the same security headers as the live site.
 
 ## Checks
 
-```
-node checks/all.mjs   the rules against 40 worked cases, a guard against silently changed answers, a scan for placeholder text
-node qa/run.mjs       the website in a real browser (needs Playwright, see qa/browser.cjs)
+```sh
+node checks/all.mjs
 ```
 
-`checks/all.mjs` needs only Node 24 and runs on every push. `qa/run.mjs` opens every page in German and English on a phone and a desktop width. It recalculates each amount shown on a page with the same rules and fails if one differs. It also checks accessibility, the layout, page weight, and that the disclosures and the Impressum are in place.
+This runs the rules against the 40 worked cases in [`cases/cases.json`](cases/cases.json), each with its expected answer and a note on who confirmed it. It fails if a confirmed answer changes without a new confirmation, and it scans the site and the Markdown pages in the repository root for placeholder text. It needs Node, and git for the comparison of confirmed answers. GitHub Actions runs it on every pull request and every push to `main`. A passing run ends with `RESULT: all checks passed`.
+
+<details>
+<summary>Browser checks</summary>
+
+<br>
+
+`node qa/run.mjs` runs the checks above and the unit tests, then opens the landing page, the demo, the check page and the Impressum in German and English at phone and desktop widths. It recalculates each amount shown on a page with the same rules and fails if one differs. It also checks accessibility, the layout, page weight, and that the disclosures and the Impressum are in place.
+
+It needs Playwright (`npm i -D playwright`) and Edge or Chrome. [`qa/browser.cjs`](qa/browser.cjs) lists the settings for using a copy of Playwright or a browser from somewhere else.
+
+</details>
 
 ## Layout
 
@@ -64,16 +106,19 @@ node qa/run.mjs       the website in a real browser (needs Playwright, see qa/br
 site/            the website; site/match.js holds the rules that decide every amount
 cases/           worked cases, each with its expected answer and who confirmed it
 checks/          runs the cases and the scans
-qa/              the browser checks
+qa/              the browser checks and the local server
+docs/            images for this README
 vercel.json      security and cache headers
 ```
 
-## Status
+The site is plain HTML, CSS and JavaScript, with no framework and no runtime dependency. The whole `site/` folder is about 480 KB, fonts included. Type is set in Archivo and Schibsted Grotesk, both under the SIL Open Font License, with their licence files in [`site/fonts`](site/fonts).
 
-An independent, non-commercial experiment. Every example uses invented figures; no real invoice or supplier appears anywhere. Not financial or legal advice.
+## Feedback
+
+If the site shows a wrong amount or a sentence that is hard to follow, please [open an issue](https://github.com/rdpujari/nachgezaehlt-web/issues/new/choose). Use invented figures, never a real invoice or personal data. Code contributions are not accepted yet. Security problems go through [`SECURITY.md`](SECURITY.md).
 
 ## Credits and licence
 
-Nachgezählt began at #INNOHACK 2026 at ZOLLHOF Nuremberg, where Team Parkour (Rohit Pujari, Kushal Chandani, Prem Sangle and Jibin) won first prize. This version of the website was designed and built by [Rohit Pujari](https://github.com/rdpujari).
+Nachgezählt began at #INNOHACK 2026 at ZOLLHOF Nuremberg, where Team Parkour (Rohit Pujari, Kushal Chandani, Prem Sangle and Jibin) won first prize. This website is a later version, designed and built by [Rohit Pujari](https://github.com/rdpujari).
 
 The code is under the MIT licence, see [`LICENSE`](LICENSE). The project started from Daniel Burns's starter kit, whose copyright notice the licence keeps.
