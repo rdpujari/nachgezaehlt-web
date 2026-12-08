@@ -2,7 +2,7 @@
 
 Nachgezählt checks a supplier invoice against the delivery note and the order, line by line, and shows to the cent what was billed too much.
 
-Live site: [nachgezaehlt.vercel.app](https://nachgezaehlt.vercel.app) (German, with English at [`?lang=en`](https://nachgezaehlt.vercel.app/?lang=en))
+Live site: [nachgezaehlt.vercel.app](https://nachgezaehlt.vercel.app)
 
 ![The landing page after the check: invoice, delivery note and order side by side, 38,00 € billed too much](docs/hero-desktop-checked.png)
 
