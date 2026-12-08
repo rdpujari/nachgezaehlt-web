@@ -3,8 +3,9 @@
 //   - the page is really in that language (html lang);
 //   - no top banner (.notice) any more, and the footer shows the independent, non-commercial disclosure, rendered;
 //   - the landing page shows the "Musterbeispiel · Fiktive Daten" label in the first view; demo and app example carry it;
-//   - the Impressum body repeats the disclosure, shows name, street, town, a matching mail link and no .invalid address,
-//     names hosting, mail provider and supervisory authority, and shows no placeholder;
+//   - the Impressum body repeats the disclosure, shows the name and the contact link to the repository's issues, has no
+//     mail link and no .invalid address, names hosting, the contact provider and the supervisory authority, and shows no placeholder;
+//   - no mail address of a mail provider (gmail and the like) anywhere in site/ (founder's decision, 8 Dec 2026: no private contact details);
 //   - every data-i18n key on the German-first pages has an English text; no "university" anywhere in site/;
 //   - no page or script offers what the public site does not have (pilot sign-up, upload, AI reader, pricing).
 //   node qa/notice-check.mjs
@@ -17,11 +18,11 @@ const { EN } = await import("../site/i18n-en.js");
 const NOTICE = { de: "Ein unabhängiges Experimentierprojekt.", en: "An independent experimental project." };
 const NONCOM = { de: "Nicht kommerziell.", en: "Non-commercial." };
 const LABEL = { de: "Musterbeispiel · Fiktive Daten", en: "Illustrative example · Synthetic data" };
-const MAIL = "pujarirohitdutt@gmail.com";
-const ADDRESS = ["Rohit Pujari", "Bahnstr. 13", "91058 Erlangen"];
+const NAME = "Rohit Pujari";
+const CONTACT = "https://github.com/rdpujari/nachgezaehlt-web/issues";
 // Filled entries (8 Dec 2026): hosting and mail provider must be named; no placeholder may remain.
-const FILLED = { de: ["Vercel Inc.", "Google Ireland Limited", "Bayerische Landesamt für Datenschutzaufsicht", "Vercel Web Analytics"],
-  en: ["Vercel Inc.", "Google Ireland Limited", "Bavarian State Office for Data Protection Supervision", "Vercel Web Analytics"] };// A file input is allowed only for the price-memory file (.json); documents (images, e-invoices, text) are not read.
+const FILLED = { de: ["Vercel Inc.", "GitHub B.V.", "Bayerische Landesamt für Datenschutzaufsicht", "Vercel Web Analytics"],
+  en: ["Vercel Inc.", "GitHub B.V.", "Bavarian State Office for Data Protection Supervision", "Vercel Web Analytics"] };// A file input is allowed only for the price-memory file (.json); documents (images, e-invoices, text) are not read.
 // A mail link with an address and a subject is a sign-up; the complaint letter opens the mail program with no address.
 const FORBIDDEN = /type="file"(?![^>]*accept="\.json,application\/json")|mailto:[^"?`]+\?subject|data-interest|Register interest|Interesse bekunden|Pilot(phase)? anmelden|sign up for|Preis(e)? ab|€\s*\/\s*Monat|per month plan|Read the papers|Rewrite with AI|Mit KI umschreiben/i;
 
@@ -41,6 +42,7 @@ for (const f of readdirSync(new URL("../site/", import.meta.url)).filter((f) => 
   const s = readFileSync(new URL(`../site/${f}`, import.meta.url), "utf8");
   if (/universit/i.test(s)) fail(`${f}: mentions a university`);
   if (/@[\w.-]+\.invalid\b/.test(s)) fail(`${f}: has an .invalid address`);
+  if (/[\w.+-]+@(gmail|googlemail|gmx|web|yahoo|outlook|hotmail|icloud|proton|protonmail)\.[a-z]+/i.test(s)) fail(`${f}: has a private mail address`);
 }
 const scripts = readdirSync(new URL("../site/", import.meta.url)).filter((f) => f.endsWith(".js"));
 for (const page of [...PAGES, ...scripts]) {
@@ -75,9 +77,9 @@ for (const page of PAGES) for (const lang of ["de", "en"]) for (const width of [
   if ((page === "demo.html" || page === "app.html") && !r.label) problems.push(`"${LABEL[lang]}" missing`);
   if (page === "impressum.html") {
     if (!r.main.includes(NOTICE[lang]) || !r.main.includes(NONCOM[lang])) problems.push("the Impressum body lacks the disclosure");
-    const miss = ADDRESS.filter((x) => !r.main.includes(x)); if (miss.length) problems.push(`address lacks ${miss[0]}`);
-    const mail = await p.$$eval("main a[href^='mailto:']", (as) => as.map((a) => [a.getAttribute("href"), a.textContent.trim()]));
-    if (!mail.some(([h, t]) => h === `mailto:${MAIL}` && t === MAIL)) problems.push("no matching mail link");
+    if (!r.main.includes(NAME)) problems.push("the name is missing");
+    if (!(await p.$(`main a[href='${CONTACT}']`))) problems.push("no contact link to the issues");
+    if (await p.$("main a[href^='mailto:']")) problems.push("a mail link is back in the Impressum");
     if (width === 1440) {
       if (/Platzhalter|Placeholder/.test(r.main)) problems.push("a placeholder is still visible in the Impressum");
       const absent = FILLED[lang].filter((t) => !r.main.includes(t));
