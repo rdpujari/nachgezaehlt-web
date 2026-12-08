@@ -30,7 +30,7 @@ Prüft eine Lieferantenrechnung gegen Lieferschein und Bestellung und zeigt auf 
 
 Bäckereien, Cafés, Restaurants und Caterer nehmen mehrmals in der Woche Ware an. Mehl und Butter kommen früh am Morgen, Fleisch nach Kilo, Getränke mit Pfand. Der Lieferschein wird an der Tür unterschrieben, die Rechnung kommt Tage später, und die Bestellung steht irgendwo dazwischen, im Telefon oder in einer Mail. Für eine Lieferung gibt es also drei Belege, und niemand hat Zeit, sie nebeneinanderzulegen. Berechnet die Rechnung mehr, als ankam, oder einen höheren Preis als vereinbart, merkt das niemand, solange keiner die drei vergleicht.
 
-Ein Beispiel: Eine Bäckerei bestellt 20 kg Butter zu 6,10 € je kg. Der Fahrer bringt 20 kg, der Lieferschein wird an der Tür unterschrieben. Eine Woche später kommt die Rechnung über 25 kg zu 6,40 €. Bezahlt die Bäckerei sie, zahlt sie netto 38,00 € zu viel.
+Ein Beispiel: Eine Bäckerei bestellt 20 kg Butter zu 6,10 € je kg. Die 20 kg kommen an, der Lieferschein wird an der Tür unterschrieben. Tage später kommt die Rechnung über 25 kg zu 6,40 €. Bezahlt die Bäckerei sie, zahlt sie netto 38,00 € zu viel.
 
 ## Die Lösung
 
@@ -73,7 +73,7 @@ Jeder Betrag kommt aus wenigen Regeln in [`site/match.js`](site/match.js):
 
 - berechnet = Rechnungsmenge × Rechnungspreis
 - geschuldet = gelieferte Menge (nie mehr als berechnet) × vereinbarter Preis
-- zu viel = berechnet − geschuldet, aufgeteilt in einen Mengen- und einen Preisanteil
+- zu viel = berechnet − geschuldet (nie unter null), aufgeteilt in einen Mengen- und einen Preisanteil
 
 Alle Beträge sind netto, auf den Cent.
 

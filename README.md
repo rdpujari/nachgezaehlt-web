@@ -30,7 +30,7 @@ Checks a supplier invoice against the delivery note and the order, and shows to 
 
 Bakeries, cafés, restaurants and caterers take in goods several times a week. Flour and butter come early in the morning, meat by the kilo, drinks with a deposit. The delivery note is signed at the door, the invoice arrives days later, and the order was a phone call or an email. That makes three papers for one delivery, and nobody has time to lay them side by side. If the invoice bills more than arrived, or a higher price than was agreed, nobody notices unless someone compares the three.
 
-An example: a bakery orders 20 kg of butter at 6,10 € per kg. The driver brings 20 kg and the delivery note is signed at the door. A week later the invoice arrives for 25 kg at 6,40 €. If the bakery pays it, it pays 38,00 € net too much.
+An example: a bakery orders 20 kg of butter at 6,10 € per kg. The 20 kg arrive and the delivery note is signed at the door. Days later the invoice arrives for 25 kg at 6,40 €. If the bakery pays it, it pays 38,00 € net too much.
 
 ## The solution
 
@@ -75,7 +75,7 @@ Every amount comes from one small set of rules in [`site/match.js`](site/match.j
 
 - billed = invoice quantity × invoice price
 - owed = delivered quantity (never more than billed) × agreed price
-- too much = billed − owed, split into a quantity part and a price part
+- too much = billed − owed (never below zero), split into a quantity part and a price part
 
 All amounts are net, to the cent.
 
