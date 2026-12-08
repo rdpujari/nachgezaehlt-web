@@ -1,0 +1,143 @@
+/* The demo page and the result sheet (demo and app). The landing page's form sets, carried over:
+   plies, pressed-through figures, rings and arithmetic rows. Colour means document, nothing else. */
+.demo{max-width:960px;padding-top:44px;padding-bottom:72px}
+.demo-head h1{font-size:clamp(32px,3.4vw,44px);margin-bottom:12px}
+.demo-head p{color:var(--ink-2);max-width:60ch;margin-bottom:28px}
+.cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--ink);margin-bottom:28px}
+.cases a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:64px;padding:10px 16px;text-decoration:none;border-left:1px solid var(--hair);position:relative}
+.cases a:first-child{border-left:0}
+.cases a b{font:620 18px/1.1 var(--display)}
+.cases a span{font-size:14px;color:var(--ink-2)}
+.cases a:hover{background:rgba(23,21,15,.05)}
+.cases a[aria-current]{background:var(--ink);color:#fff}
+.cases a[aria-current] span{color:#E7E3D8}
+.cases a:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
+.cases a[aria-current]:focus-visible{outline-color:var(--paper)}
+.sheetwrap:focus{outline:none}
+.sheetwrap{scroll-margin-top:16px}
+.sheetwrap:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+
+/* the result sheet: plain white paper, like the slip at the end of the landing's form set */
+.result{background:var(--white);border:1px solid rgba(23,21,15,.22);box-shadow:0 1px 0 rgba(23,21,15,.06),0 18px 36px -22px rgba(23,21,15,.4);padding:30px 40px 36px}
+.summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);grid-template-areas:"head head" "warn warn" "verdict sub" "split sub" "vat sub";gap:0 56px;padding-bottom:28px;border-bottom:1.5px solid var(--ink)}
+.sum-head{grid-area:head;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+.sum-note{font-size:14px;color:var(--ink-2)}
+.verdict{grid-area:verdict;font:620 clamp(26px,2.6vw,34px)/1.15 var(--display);max-width:18ch;text-wrap:balance}
+.split{grid-area:split;font-size:15px;color:var(--ink-2);margin-top:16px;max-width:44ch}
+.split b{font-weight:700}
+/* a possible discrepancy, not yet confirmed (the founder's rule): in ink, never red, no double rule */
+.maybe{color:var(--ink)}
+.maybe .maybe-h{font-weight:700}
+.vat{grid-area:vat;font-size:14px;color:var(--ink-2);margin-top:8px;align-self:end}
+.summary .subtract{grid-area:sub;align-self:end}
+/* totals that don't add up: the warning leads the left column; the invoice's own figure and the open "owed" stand
+   beside it, from the top, so the sheet has no hole */
+.summary[data-totals=wrong]{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 44px;grid-template-areas:"head head" "verdict sub" "warn split" "vat split";grid-template-rows:auto auto 1fr}
+.summary[data-totals=wrong] .verdict{margin-bottom:20px}
+.summary[data-totals=wrong] .vat{align-self:start;margin-top:0}
+.summary[data-totals=wrong] .split{align-self:start;max-width:none;margin:0;padding-top:12px;border-top:1px solid var(--hair)}
+.summary[data-totals=wrong] .subtract{align-self:start}
+.summary[data-totals=wrong] .subtract > div:first-child{padding-top:0}
+.summary[data-totals=wrong] .warn{max-width:none;margin-bottom:14px}
+/* an open "owed": the words run under the label, full width, instead of squeezing beside it */
+.summary .subtract > div:has(dd.open){display:block}
+.summary .subtract > div:has(dd.open) dt{display:block}
+.summary .subtract > div:has(dd.open) dt small{display:inline;font-size:inherit;color:inherit}
+.summary .subtract > div:has(dd.open) dd{display:block;text-align:left;margin-top:4px}
+.summary .subtract dd.open{max-width:none;text-wrap:balance}
+.summary .subtract .res dd{font-size:52px;line-height:1}
+.summary .subtract .res dd .sum{border-bottom-width:6px;padding-bottom:3px}
+.subtract dt small{font-size:inherit}
+.subtract dd.open,.subtract dd .open{font:500 16px/1.35 var(--text);color:var(--ink);white-space:normal;max-width:24ch;display:inline-block}
+.warn{grid-area:warn;border:1.5px dashed var(--ink);padding:12px 16px 14px;margin:0 0 22px;font-size:15px;max-width:72ch;text-wrap:pretty}
+.warn p + p{margin-top:4px}
+.result h2{font-size:28px;margin:36px 0 6px}
+.result h2 small{font:600 15px var(--text);color:var(--ink-2);margin-left:6px}
+
+/* each finding: a small form set, as in "Was es findet" */
+.flist{list-style:none;margin:0;padding:0}
+.flist > li{display:flex;flex-direction:column;gap:10px;padding:18px 0 24px;border-top:1.5px solid var(--ink)}
+/* one finding per row: the form set on the left, the arithmetic and the reason beside it */
+@media (min-width:761px){
+  .flist > li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;row-gap:10px;align-content:start;align-items:start}
+  .flist > li > h3{grid-column:1/-1}
+  .flist > li > .plies{grid-column:1;grid-row:2/span 6}
+  .flist > li > :not(h3):not(.plies){grid-column:2}
+}
+.flist h3{font:620 22px/1.1 var(--display);margin:0 0 2px}
+.flist .plies{margin-bottom:2px}
+.result .calc{margin-top:0}
+.result .calc + .calc{border-top-width:1px;border-top-color:var(--hair)}
+.why{font-size:15px;color:var(--ink-2);max-width:52ch}
+.txt{font-size:15px;max-width:62ch}
+.reason{font-size:15px;line-height:1.45;padding-top:9px;border-top:1.5px dashed var(--ink)}
+.reason-h{display:block;font:700 13px/1.3 var(--text);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin-bottom:2px}
+
+/* every line of the invoice */
+.sumline{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:12px;border-top:1.5px solid var(--ink);font-size:15px;color:var(--ink-2)}
+.sumline b{font-size:20px;color:var(--ink)}
+.llist{list-style:none;margin:0;padding:0}
+.llist li{display:grid;grid-template-columns:minmax(0,1fr) 230px 130px 110px;grid-template-areas:"it qp st lt";gap:2px 16px;align-items:baseline;padding:10px 0;border-top:1px solid var(--hair)}
+.llist .it{grid-area:it;font-weight:600}
+.llist .qp{grid-area:qp;justify-self:end;font-size:15px;color:var(--ink-2)}
+.llist .qp small{font-size:13px;margin-left:4px}
+.llist .lt{grid-area:lt;justify-self:end}
+.llist .st{grid-area:st;justify-self:end;font-size:14px;font-weight:600;color:var(--ink-2)}
+.llist .st.off{color:var(--ink)}
+.llist .st.off::before{content:"";display:inline-block;width:9px;height:9px;background:var(--ink);margin-right:6px}
+.llist .st.hand::before{content:"";display:inline-block;width:9px;height:9px;border:1.5px dashed var(--ink);margin-right:6px;vertical-align:-1px}
+
+/* the letter: a draft on a sheet of letter paper */
+.letter{margin-top:36px}
+.letter summary{list-style:none;cursor:pointer;min-height:56px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font:620 24px/1.1 var(--display);border-top:1.5px solid var(--ink);padding-top:12px}
+.letter summary::-webkit-details-marker{display:none}
+.letter summary::before{content:"+";font:500 28px/1 var(--text);width:24px}
+.letter details[open] summary::before{content:"−"}
+.letter summary span{font:500 14px var(--text);color:var(--ink-2)}
+.letter-sheet{position:relative;background:var(--white);border:1px solid rgba(23,21,15,.22);box-shadow:0 1px 0 rgba(23,21,15,.06),0 14px 30px -18px rgba(23,21,15,.4);padding:44px 56px 40px;margin:16px 0 0;max-width:720px;font-size:16px;line-height:1.6}
+/* the fold marks of a DIN letter sheet */
+.letter-sheet::before,.letter-sheet::after{content:"";position:absolute;left:0;width:12px;border-top:1px solid rgba(23,21,15,.35)}
+.letter-sheet::before{top:33%}
+.letter-sheet::after{top:66%}
+.lt-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);grid-template-areas:"from from" "to date";gap:22px 40px;margin-bottom:34px}
+.lt-from{grid-area:from;max-width:340px}
+.lt-from .lt-field .lt-v{font-size:13px}
+.lt-to{grid-area:to;max-width:300px}
+.lt-to .lt-v{min-height:4.8em;display:flex;align-items:flex-end}
+.lt-date{grid-area:date;align-self:end}
+.lt-field{display:flex;flex-direction:column}
+.lt-v{display:block;border-bottom:1px solid var(--ink);min-height:1.6em;font-weight:500}
+.lt-l{font-size:12px;letter-spacing:.04em;color:var(--ink-2);padding-top:3px}
+.lt-subj{font-weight:700;margin-bottom:20px}
+.lt-body p{margin:0 0 12px;max-width:62ch;text-wrap:pretty}
+.lt-body ul{margin:0 0 12px;padding-left:1.2em;max-width:62ch}
+.lt-body li{margin-bottom:6px}
+.lt-sign{max-width:260px;margin-top:40px}
+.honest{font-size:14px;color:var(--ink-2);margin-top:28px;max-width:72ch}
+
+@media (max-width:760px){
+  .cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cases a:nth-child(3){border-left:0}
+  .cases a:nth-child(n+3){border-top:1px solid var(--hair)}
+  .result{padding:22px 18px 28px;margin:0 calc(var(--pad) * -1 + 6px)}
+  .summary{grid-template-columns:1fr;grid-template-areas:"head" "warn" "sub" "verdict" "split" "vat"}
+  .summary .subtract{margin-bottom:18px}
+  .summary .subtract .res dd{font-size:40px}
+  .summary .subtract > div:has(dt small){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline}
+  .summary .subtract dt:has(small){display:contents}
+  .summary .subtract > div:has(dt small) dd{grid-column:2;grid-row:1}.summary .subtract dt small{grid-row:2;grid-column:1/-1;display:block;font-size:13px;line-height:1.3;color:var(--ink-2)}
+  .verdict{font-size:24px;max-width:none}
+  .summary[data-totals=wrong]{grid-template-columns:1fr;grid-template-areas:"head" "verdict" "warn" "sub" "split" "vat";grid-template-rows:none}
+  .summary[data-totals=wrong] .verdict{margin-bottom:16px}
+  .summary[data-totals=wrong] .subtract{margin:4px 0 14px}
+  .summary[data-totals=wrong] .vat{margin-top:14px}
+
+  .llist li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"it st" "qp lt"}
+  .llist .qp{justify-self:start}
+  .letter-sheet{padding:28px 18px 26px;margin-left:-6px;margin-right:-6px}
+  .lt-top{grid-template-columns:1fr;grid-template-areas:"from" "to" "date";gap:16px}
+}
+@media (max-width:360px){
+  .summary .subtract .res dd{font-size:34px}
+  .cases a{padding:10px 12px}
+}

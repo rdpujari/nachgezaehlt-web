@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="demo.title">Demo: vier Beispielrechnungen – Nachgezählt</title>
+<meta name="description" data-i18n-attr="content:demo.desc" content="Vier erfundene Rechnungen, live in Ihrem Browser nachgerechnet: Menge, Preis, eine Rechnung, die stimmt, und ein Fall ohne Lieferschein.">
+<meta name="theme-color" content="#F6F4EE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nachgezählt">
+<meta property="og:title" data-i18n-attr="content:demo.title" content="Demo: vier Beispielrechnungen – Nachgezählt">
+<meta property="og:description" data-i18n-attr="content:demo.desc" content="Vier erfundene Rechnungen, live in Ihrem Browser nachgerechnet: Menge, Preis, eine Rechnung, die stimmt, und ein Fall ohne Lieferschein.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-nz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-nz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/result.css">
+<script src="i18n-boot.js"></script>
+</head>
+<body>
+<a class="skip" href="#ergebnis" data-i18n="skip.result">Zum Ergebnis springen</a>
+<header class="site"><div class="wrap">
+  <a class="mark" href="./" aria-label="Nachgezählt, Startseite" data-i18n-attr="aria-label:home"><picture><source media="(max-width:640px)" srcset="brand/wordmark-plain.svg"><img src="brand/wordmark.svg" alt="" width="156" height="30"></picture></a>
+  <nav class="main" aria-label="Seite" data-i18n-attr="aria-label:nav">
+    <a class="opt" href="./" data-i18n="nav.start">Start</a>
+    <a class="opt" href="demo.html" aria-current="page" data-i18n="nav.demo">Demo</a>
+    <a href="app.html" data-i18n="nav.app">Eigene Zeilen</a>
+  </nav>
+  <a class="lang" href="?lang=en" hreflang="en" lang="en" data-lang-switch aria-label="EN, English">EN</a>
+</div></header>
+
+<main id="main" class="demo wrap">
+  <header class="demo-head">
+    <h1 data-i18n="demo.h1">Vier Rechnungen, live nachgerechnet</h1>
+    <p class="field-label" data-i18n="label.synth">Musterbeispiel · Fiktive Daten</p>
+    <p data-i18n="demo.p">Wählen Sie ein Beispiel. Das Prüfprogramm rechnet es mit denselben festen Regeln nach wie Ihre eigenen Zeilen. Lieferant, Rechnung und Beträge sind erfunden.</p>
+  </header>
+  <nav class="cases" aria-label="Beispiele" data-i18n-attr="aria-label:demo.cases">
+    <a href="demo.html?fall=butter-simple" data-fall="butter-simple" aria-current="page"><b data-i18n="case.1">Butter</b><span data-i18n="case.1s">Menge und Preis</span></a>
+    <a href="demo.html?fall=hospitality-9-lines" data-fall="hospitality-9-lines"><b data-i18n="case.2">Restaurant</b><span data-i18n="case.2s">9 Zeilen</span></a>
+    <a href="demo.html?fall=correct-invoice" data-fall="correct-invoice"><b data-i18n="case.3">Rechnung stimmt</b><span data-i18n="case.3s">Alles geliefert</span></a>
+    <a href="demo.html?fall=unresolved-no-delivery-note" data-fall="unresolved-no-delivery-note"><b data-i18n="case.4">Ohne Lieferschein</b><span data-i18n="case.4s">Von Hand prüfen</span></a>
+  </nav>
+  <div class="sheetwrap" id="ergebnis" data-own-format tabindex="-1" role="region" aria-label="Ergebnis" data-i18n-attr="aria-label:demo.result">
+<!--result--><div class="result" data-case="butter-simple" data-state="overcharged"><section class="summary" aria-labelledby="r-state"><div class="sum-head"><p class="tag" id="r-state">Zu viel berechnet</p><p class="sum-note">Alle Beträge netto</p></div><p class="verdict">Diese Rechnung verlangt mehr, als geliefert und vereinbart war.</p><dl class="subtract"><div><dt>Rechnung, wie berechnet</dt><dd><span data-role="billed-net" data-amount="160">160,00 €</span></dd></div><div><dt>Geschuldet <small>laut Lieferschein und Bestellung</small></dt><dd><span class="op">−</span><span data-role="owed-net" data-amount="122">122,00 €</span></dd></div><div class="res"><dt>Zu viel berechnet</dt><dd><span class="sum over" data-role="overcharge" data-amount="38">38,00 €</span></dd></div></dl><p class="split">Menge 32,00 € + Preis 6,00 €. 2 Abweichungen in 1 Zeile.</p><p class="vat">Laut Rechnung: MwSt. 11,20 €, brutto 171,20 €.</p></section><section class="findings" aria-labelledby="r-find"><h2 id="r-find">Was nicht stimmt</h2><ol class="flist"><li class="fset"><h3>Butter</h3><div class="plies three"><div class="ply invoice"><p class="ply-h">Rechnung</p><p class="ply-l"><span>berechnet</span><span class="num">25 kg × 6,40 €</span></p></div><div class="ply note"><p class="ply-h">Lieferschein</p><p class="ply-l"><span>geliefert</span><span class="num"><span class="press" aria-hidden="true">25 kg</span><strong class="typed ringed">20 kg</strong></span></p></div><div class="ply order"><p class="ply-h">Bestellung</p><p class="ply-l"><span>vereinbart je kg</span><span class="num"><span class="press" aria-hidden="true">6,40 €</span><strong class="typed ringed">6,10 €</strong></span></p></div></div><p class="calc" data-qty="5" data-price="6.4" data-amount="32" data-diff="butter-quantity"><span class="what">Berechnet, nicht geliefert</span><span class="num">5 kg × 6,40 € = <b class="over">32,00 €</b></span></p><p class="calc" data-qty="20" data-price="0.3" data-amount="6" data-diff="butter-price"><span class="what">Über dem vereinbarten Preis, nur gelieferte Menge</span><span class="num">20 kg × 0,30 € = <b class="over">6,00 €</b></span></p><p class="why">Der Preisaufschlag zählt nur für die 20 kg, die geliefert wurden. Die nicht gelieferte Menge steht schon ganz in der Zeile darüber.</p></li></ol></section><section class="lines" aria-labelledby="r-lines"><h2 id="r-lines">Alle Zeilen der Rechnung <small>1 Zeile</small></h2><ul class="llist"><li data-qty="25" data-price="6.4" data-amount="160"><span class="it">Butter</span><span class="st off">weicht ab</span><span class="qp num">25 kg × 6,40 € <small>7 %</small></span><span class="lt num">160,00 €</span></li></ul><p class="sumline"><span>Netto laut Rechnung</span><b class="num">160,00 €</b></p></section><section class="letter" aria-labelledby="r-letter"><details><summary id="r-letter">Brief an den Lieferanten <span>Entwurf zum Anpassen. Sie schicken ihn selbst.</span></summary><article class="letter-sheet" lang="de" aria-label="Briefentwurf"><div class="lt-top"><div class="lt-from"><span class="lt-field"><span class="lt-v"> </span><span class="lt-l">Absender: Ihr Betrieb, Anschrift</span></span></div><div class="lt-to"><span class="lt-field"><span class="lt-v"> </span><span class="lt-l">An: Lieferant, Anschrift</span></span></div><div class="lt-date"><span class="lt-field"><span class="lt-v"> </span><span class="lt-l">Ort, Datum</span></span></div></div><p class="lt-subj">Reklamation zu Ihrer Rechnung</p><div class="lt-body"><p>Guten Tag,</p><p>beim Abgleich Ihrer Rechnung mit Lieferschein und Bestellung sind uns folgende Abweichungen aufgefallen:</p><ul><li>Butter: 25 kg berechnet, laut Lieferschein 20 kg geliefert. Differenz 32,00 € netto.</li><li>Butter: 6,40 € pro kg berechnet, vereinbart waren 6,10 €. Differenz 6,00 € netto.</li></ul><p>Zusammen sind das 38,00 € netto. Bitte schicken Sie uns dafür eine Gutschrift oder eine berichtigte Rechnung.</p><p>Mit freundlichen Grüßen</p></div><div class="lt-sign"><span class="lt-field"><span class="lt-v"> </span><span class="lt-l">Unterschrift</span></span></div></article></details></section></div><!--/result-->
+  </div>
+  <noscript><p class="honest" data-i18n="demo.honest">In diesem Browser sind Skripte ausgeschaltet. Darum zeigt die Seite nur das Beispiel Butter.</p></noscript>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div>
+    <img src="brand/wordmark-plain.svg" alt="Nachgezählt" width="120" height="22">
+    <p><strong data-i18n="notice.a">Ein unabhängiges Experimentierprojekt.</strong> <span data-i18n="foot.p">Nicht kommerziell. Alle Beispiele haben erfundene Zahlen; keine echte Rechnung, kein echter Lieferant.</span></p>
+  </div>
+  <nav aria-label="Fußzeile" data-i18n-attr="aria-label:foot.nav">
+    <a href="./" data-i18n="foot.start">Startseite</a>
+    <a href="app.html" data-i18n="foot.app">Eigene Zeilen prüfen</a>
+    <a href="impressum.html" data-i18n="foot.imp">Impressum und Datenschutz</a>
+    <a href="?lang=en" hreflang="en" lang="en" data-lang-switch>English</a>
+  </nav>
+</div></footer>
+<script type="module" src="i18n.js"></script>
+<script type="module" src="demo-page.js"></script>
+</body>
+</html>

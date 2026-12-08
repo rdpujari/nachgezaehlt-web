@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="app.title">Eigene Zeilen prüfen – Nachgezählt</title>
+<meta name="description" data-i18n-attr="content:app.desc" content="Tippen Sie die Zeilen von Bestellung, Lieferschein und Rechnung ein. Die Prüfung läuft in Ihrem Browser und zeigt, was zu viel berechnet wurde.">
+<meta name="theme-color" content="#F6F4EE">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-nz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-nz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/result.css">
+<link rel="stylesheet" href="css/app.css">
+<script src="i18n-boot.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Zum Inhalt springen</a>
+<header class="site"><div class="wrap">
+  <a class="mark" href="./" aria-label="Nachgezählt, Startseite" data-i18n-attr="aria-label:home"><picture><source media="(max-width:640px)" srcset="brand/wordmark-plain.svg"><img src="brand/wordmark.svg" alt="" width="156" height="30"></picture></a>
+  <nav class="main" aria-label="Seite" data-i18n-attr="aria-label:nav">
+    <a class="opt" href="./" data-i18n="nav.start">Start</a>
+    <a href="demo.html" data-i18n="nav.demo">Demo</a>
+    <a class="opt" href="app.html" aria-current="page" data-i18n="nav.app">Eigene Zeilen</a>
+  </nav>
+  <a class="lang" href="?lang=en" hreflang="en" lang="en" data-lang-switch aria-label="EN, English">EN</a>
+</div></header>
+
+<main id="main" class="app wrap">
+  <header class="app-head">
+    <div class="intro">
+      <h1 data-i18n="app.h1">Eigene Zeilen prüfen</h1>
+      <p class="lead" data-i18n="app.lead">Tippen Sie die Zeilen aus Bestellung, Lieferschein und Rechnung ein. Die Prüfung läuft in Ihrem Browser und sendet nichts.</p>
+      <p class="cap" data-i18n="app.cap">Diese Seite liest keine Fotos, Dateien oder eingefügten Texte. Sie tippen die Zeilen selbst ein oder laden ein Beispiel.</p>
+    </div>
+    <div class="samples" role="group" aria-labelledby="ex-label">
+      <p class="field-label" id="ex-label" data-i18n="app.ex">Beispiel laden (erfundene Belege)</p>
+      <div class="demos" id="demos">
+        <button type="button" class="btn ghost small" data-demo="overcharged" data-i18n="app.d.overcharged">Molkerei: zu viel berechnet</button>
+        <button type="button" class="btn ghost small" data-demo="correct" data-i18n="app.d.correct">Bäckerei: alles korrekt</button>
+        <button type="button" class="btn ghost small" data-demo="next-week" data-i18n="app.d.next-week">Molkerei, eine Woche später: ohne Preise</button>
+        <button type="button" class="btn ghost small" data-demo="units" data-i18n="app.d.units">Gemüse: kg bestellt, Kisten berechnet</button>
+      </div>
+      <button id="newCheck" type="button" class="btn ghost small" data-i18n="app.new">Neue Prüfung: alles leeren</button>
+    </div>
+  </header>
+
+  <p id="exampleBanner" class="banner" role="note"><span data-i18n="app.banner">Musterbeispiel · Fiktive Daten. Nichts davon ist eine echte Rechnung.</span> <span id="exampleNote"></span></p>
+
+  <section class="block" aria-labelledby="lines-title">
+    <div class="block-head">
+      <h2 id="lines-title"><span class="step" aria-hidden="true">1</span><span data-i18n="app.s1">Zeilen eintippen</span></h2>
+      <p class="muted" data-i18n="app.s1p">Eine Zeile je Artikel. Ein leeres Feld heißt: Der Beleg sagt dazu nichts.</p>
+    </div>
+    <div class="form">
+      <div class="table-scroll">
+        <table id="lines">
+          <colgroup><col class="c-item"><col class="c-q"><col class="c-u"><col class="c-p"><col class="c-q"><col class="c-u"><col class="c-q"><col class="c-u"><col class="c-p"><col class="c-v"></colgroup>
+          <thead>
+            <tr class="groups">
+              <th class="g-item" rowspan="2" scope="col"><span class="cap-label" data-i18n="app.c.item">Artikel</span></th>
+              <th colspan="3" class="g-order" scope="colgroup"><span class="gname" data-i18n="doc.order">Bestellung</span><span class="gsub" data-i18n="app.g.order">was Sie bestellt haben</span></th>
+              <th colspan="2" class="g-note" scope="colgroup"><span class="gname" data-i18n="doc.note">Lieferschein</span><span class="gsub" data-i18n="app.g.note">was angekommen ist</span></th>
+              <th colspan="4" class="g-inv" scope="colgroup"><span class="gname" data-i18n="doc.invoice">Rechnung</span><span class="gsub" data-i18n="app.g.inv">was berechnet wird</span></th>
+            </tr>
+            <tr class="cols">
+              <th class="g-order" scope="col"><span class="cap-label" data-i18n="app.c.qty">Menge</span></th>
+              <th class="g-order" scope="col"><span class="cap-label" data-i18n="app.c.unit">Einheit</span></th>
+              <th class="g-order" scope="col"><span class="cap-label" data-i18n="app.c.agreed">Preis € vereinbart</span></th>
+              <th class="g-note" scope="col"><span class="cap-label" data-i18n="app.c.qty">Menge</span></th>
+              <th class="g-note" scope="col"><span class="cap-label" data-i18n="app.c.unit">Einheit</span></th>
+              <th class="g-inv" scope="col"><span class="cap-label" data-i18n="app.c.qty">Menge</span></th>
+              <th class="g-inv" scope="col"><span class="cap-label" data-i18n="app.c.unit">Einheit</span></th>
+              <th class="g-inv" scope="col"><span class="cap-label" data-i18n="app.c.billed">Preis € berechnet</span></th>
+              <th class="g-inv" scope="col"><span class="cap-label" data-i18n="app.c.vat">MwSt.-Satz</span></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="form-row add-row">
+        <button id="addLine" type="button" class="btn ghost small" data-i18n="app.add">+ Zeile hinzufügen</button>
+        <p class="muted small" data-i18n="app.vatnote">Den MwSt.-Satz wählen Sie je Zeile: 7&nbsp;%, 19&nbsp;% oder 0&nbsp;%.</p>
+      </div>
+      <hr class="perf" aria-hidden="true">
+      <div class="form-row totals">
+        <p class="field-label totals-title" data-i18n="app.t.h">Angaben zur Rechnung</p>
+        <div class="fields">
+          <label class="f wide"><span data-i18n="app.f.supplier">Lieferant</span><input id="supplierName" type="text" autocomplete="off"></label>
+          <label class="f"><span data-i18n="app.f.no">Rechnungsnr.</span><input id="invoiceNumber" type="text" autocomplete="off"></label>
+          <label class="f"><span data-i18n="app.f.net">Netto €</span><input id="net" type="number" step="0.01" min="0"></label>
+          <label class="f"><span data-i18n="app.f.vat">MwSt. €</span><input id="vat" type="number" step="0.01" min="0"></label>
+          <label class="f"><span data-i18n="app.f.gross">Brutto €</span><input id="gross" type="number" step="0.01" min="0"></label>
+        </div>
+        <button id="check" type="button" class="btn" data-i18n="app.run">Prüfung starten</button>
+      </div>
+    </div>
+    <p id="memoNote" class="memo-note" hidden data-i18n="app.memonote">Preise mit gestricheltem Rahmen stammen aus Ihrem Preisgedächtnis. Ändern Sie einen, wenn der Preis neu verhandelt wurde.</p>
+    <p id="error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section class="block" id="resultStep" aria-labelledby="result-title" hidden>
+    <div class="block-head">
+      <h2 id="result-title"><span class="step" aria-hidden="true">2</span><span data-i18n="app.s2">Ergebnis</span></h2>
+      <p class="muted" data-i18n="app.s2p">Nachgerechnet nach den festen Regeln, die unten stehen.</p>
+    </div>
+    <div class="sheetwrap" id="resultBox" data-own-format tabindex="-1"></div>
+
+    <div class="letter-card" id="letterCard">
+      <div class="card-head">
+        <h3 data-i18n="app.l.h">Brief an den Lieferanten</h3>
+        <div class="letter-actions">
+          <button id="sendMail" type="button" class="btn ghost small" data-i18n="app.l.mail">Per E-Mail senden</button>
+          <button id="sendWhatsApp" type="button" class="btn ghost small">WhatsApp</button>
+          <button id="downloadPdf" type="button" class="btn ghost small" data-i18n="app.l.pdf">PDF herunterladen</button>
+          <button id="copy" type="button" class="btn ghost small" data-i18n="app.l.copy">Kopieren</button>
+        </div>
+      </div>
+      <article class="letter-sheet app-letter" lang="de" aria-label="Briefentwurf">
+        <div class="lt-top">
+          <div class="lt-from"><span class="lt-field"><span class="lt-v">&nbsp;</span><span class="lt-l">Absender: Ihr Betrieb, Anschrift</span></span></div>
+          <div class="lt-to"><span class="lt-field"><span class="lt-v" id="letterTo"></span><span class="lt-l">An: Lieferant, Anschrift</span></span></div>
+          <div class="lt-date"><span class="lt-field"><span class="lt-v">&nbsp;</span><span class="lt-l">Ort, Datum</span></span></div>
+        </div>
+        <p class="lt-subj" id="letterSubj"></p>
+        <textarea id="complaint" class="lt-text" rows="8" aria-label="Brief an den Lieferanten" data-i18n-attr="aria-label:app.l.h" lang="de"></textarea>
+        <div class="lt-sign"><span class="lt-field"><span class="lt-v">&nbsp;</span><span class="lt-l">Unterschrift</span></span></div>
+      </article>      <p id="waNote" class="muted small" role="status" hidden></p>
+      <textarea id="waFallback" rows="8" readonly hidden aria-label="Brief an den Lieferanten, zum Kopieren" data-i18n-attr="aria-label:app.l.fallback" lang="de"></textarea>
+      <p class="muted small" data-i18n="app.l.p">Den Brieftext können Sie im Blatt ändern. Gesendet wird er mit Ihren Änderungen, mit Lieferant und Betreff. Nichts geht raus, bevor Sie in Ihrer eigenen App auf Senden tippen. Das Schreiben ist auf Deutsch.</p>
+    </div>
+
+    <div class="memory-card" id="memoryCard" hidden>
+      <h3 data-i18n="app.m.h">Preise für das nächste Mal merken</h3>
+      <p class="muted small" data-i18n="app.m.p">Nennt die nächste Bestellung bei diesem Lieferanten keinen Preis, werden diese eingesetzt. Sie werden nur in diesem Browser auf diesem Gerät gespeichert.</p>
+      <ul id="memoryChoices" class="memory-choices"></ul>
+      <div class="actions">
+        <button id="remember" type="button" class="btn small" data-i18n="app.m.remember">Angekreuzte Preise merken</button>
+        <span id="memoryStatus" class="muted small" role="status"></span>
+      </div>
+    </div>
+    <button id="nextCheck" type="button" class="btn ghost next-check" data-i18n="app.next">Weitere Rechnung prüfen</button>
+  </section>
+
+  <details class="fold" id="rules">
+    <summary><span class="fold-title" data-i18n="app.r.h">Wie die Prüfung entscheidet</span> <span class="muted small" data-i18n="app.r.sub">Zehn Fälle und was Nachgezählt jeweils tut</span></summary>
+    <table class="rules-table">
+      <thead><tr><th scope="col" data-i18n="app.r.c1">Auf der Rechnung</th><th scope="col" data-i18n="app.r.c2">Was Nachgezählt tut</th><th scope="col" data-i18n="app.r.c3">Ergebnis</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n="app.r.1a">Mehr berechnet als geliefert</td><td data-i18n="app.r.1b">Zählt die Mehrmenge zum berechneten Preis</td><td><span class="tag" data-i18n="state.over">Zu viel berechnet</span></td></tr>
+        <tr><td data-i18n="app.r.2a">Ein höherer Preis als vereinbart</td><td data-i18n="app.r.2b">Zählt die Differenz auf die gelieferte Menge</td><td><span class="tag" data-i18n="state.over">Zu viel berechnet</span></td></tr>
+        <tr><td data-i18n="app.r.3a">Summen, die nicht aufgehen</td><td data-i18n="app.r.3b">Rechnet Positionen und MwSt. je Satz nach. Erlaubt 1 Cent je Position für Rundung. Solange die Summen nicht aufgehen, ist keine Abweichung bestätigt: kein bestätigter Betrag, und der Brief ist eine Rückfrage</td><td><span class="tag" data-i18n="app.r.maths">Summen stimmen nicht</span></td></tr>
+        <tr><td data-i18n="app.r.4a">Andere Einheiten oder keine Einheit</td><td data-i18n="app.r.4b">Rechnet nie Kilo in Kisten um und rät nie</td><td><span class="tag hand" data-i18n="state.hand">Von Hand prüfen</span></td></tr>
+        <tr><td data-i18n="app.r.5a">Kein Lieferschein oder eine unlesbare Zahl</td><td data-i18n="app.r.5b">Rät nie</td><td><span class="tag hand" data-i18n="state.hand">Von Hand prüfen</span></td></tr>
+        <tr><td data-i18n="app.r.6a">Mehr geliefert als bestellt</td><td data-i18n="app.r.6b">Vielleicht haben Sie die Mehrmenge an der Tür angenommen</td><td><span class="tag hand" data-i18n="state.hand">Von Hand prüfen</span></td></tr>
+        <tr><td data-i18n="app.r.7a">Kein vereinbarter Preis</td><td data-i18n="app.r.7b">Den Preis prüfen Sie. Eine Mehrmenge zählt trotzdem, aber nur als mögliche Abweichung, und der Brief ist eine Rückfrage</td><td><span class="tag hand" data-i18n="state.hand">Von Hand prüfen</span></td></tr>
+        <tr><td data-i18n="app.r.8a">Kein vereinbarter Preis, aber einer gemerkt</td><td data-i18n="app.r.8b">Nutzt ihn nur für denselben Lieferanten, Artikel und dieselbe Einheit. Das Feld hat einen gestrichelten Rahmen, Sie können den Preis ändern</td><td><span class="tag ok" data-i18n="app.r.mem">Wie ein vereinbarter Preis geprüft</span></td></tr>
+        <tr><td data-i18n="app.r.9a">Eine Gutschrift oder Pfandrückgabe (Minusbetrag)</td><td data-i18n="app.r.9b">Übernimmt sie wie berechnet</td><td><span class="tag ok" data-i18n="state.ok">Stimmt</span></td></tr>
+        <tr><td data-i18n="app.r.10a">Weniger berechnet als geschuldet</td><td data-i18n="app.r.10b">Keine Reklamation</td><td><span class="tag ok" data-i18n="state.ok">Stimmt</span></td></tr>
+      </tbody>
+    </table>
+  </details>
+
+  <details class="fold" id="memory">
+    <summary><span class="fold-title" data-i18n="app.p.h">Ihr Preisgedächtnis</span> <span class="muted small" id="memoryCount"></span></summary>
+    <div class="fold-body">
+      <p class="muted small" data-i18n="app.p.p">Nur in diesem Browser auf diesem Gerät gespeichert. Laden Sie eine Datei herunter, um eine Kopie zu behalten oder die Preise auf ein anderes Gerät zu übertragen.</p>
+      <p id="memoryEmpty" class="muted" data-i18n="app.p.empty">Noch keine Preise gemerkt. Kreuzen Sie nach einer Prüfung die Preise an und klicken Sie auf „Angekreuzte Preise merken“.</p>
+      <div class="table-scroll mem-scroll">
+        <table id="memoryTable" hidden>
+          <thead><tr><th scope="col" data-i18n="app.p.c1">Lieferant</th><th scope="col" data-i18n="app.p.c2">Artikel</th><th scope="col" data-i18n="app.p.c3">Preis</th><th scope="col" data-i18n="app.p.c4">Aus</th><th scope="col"><span class="sr" data-i18n="app.c.rm">Zeile entfernen</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button id="memoryDownload" type="button" class="btn ghost small" data-i18n="app.p.down">Als Datei herunterladen</button>
+        <label class="btn ghost small upload-btn">
+          <input id="memoryFile" type="file" accept=".json,application/json">
+          <span data-i18n="app.p.load">Aus einer Datei laden</span>
+        </label>
+        <button id="memoryClear" type="button" class="btn ghost small" data-i18n="app.p.clear">Alle löschen</button>
+        <span id="memoryFileStatus" class="muted small" role="status"></span>
+      </div>
+    </div>
+  </details>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div>
+    <img src="brand/wordmark-plain.svg" alt="Nachgezählt" width="120" height="22">
+    <p><strong data-i18n="notice.a">Ein unabhängiges Experimentierprojekt.</strong> <span data-i18n="foot.p">Nicht kommerziell. Alle Beispiele haben erfundene Zahlen; keine echte Rechnung, kein echter Lieferant.</span></p>
+  </div>
+  <nav aria-label="Fußzeile" data-i18n-attr="aria-label:foot.nav">
+    <a href="./" data-i18n="foot.start">Startseite</a>
+    <a href="demo.html" data-i18n="foot.demo">Demo mit Beispielen</a>
+    <a href="impressum.html" data-i18n="foot.imp">Impressum und Datenschutz</a>
+    <a href="?lang=en" hreflang="en" lang="en" data-lang-switch>English</a>
+  </nav>
+</div></footer>
+<noscript><p class="wrap noscript">Diese Seite braucht JavaScript für die Prüfung. Die <a href="demo.html">Demo</a> zeigt ein Beispiel auch ohne.</p></noscript>
+<script type="module" src="i18n.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

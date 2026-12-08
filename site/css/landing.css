@@ -1,0 +1,475 @@
+/* Landing page. One continuous form world: the hero reveal, then the same papers, rules and fields in every section. */
+
+/* ---------- shared form vocabulary ---------- */
+.field-label{font:700 14px/1.25 var(--text);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px 72px;align-items:end;margin-bottom:44px}
+.sec-head h2{font-size:clamp(32px,3.4vw,46px)}
+.sec-head p{color:var(--ink-2);max-width:58ch;text-wrap:pretty}
+/* the heads take the shape of what follows them: the stamp gets a caption under its title, the calculator a form
+   title with its fine print, the limits a lead; only "Was es findet" keeps the title-and-note pair */
+.sec-head.caption{display:block;max-width:760px;margin-bottom:36px}
+.sec-head.caption p{margin-top:14px;font-size:19px;color:var(--ink);max-width:52ch}
+.sec-head.form-title{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:16px;border-bottom:3px solid var(--ink);margin-bottom:0}
+.sec-head.form-title p{font-size:15px;max-width:96ch}
+.sec-head.lead-head{display:block;margin-bottom:48px}
+.sec-head.lead-head h2{max-width:20ch}
+.sec-head.lead-head p{margin-top:16px;font-size:clamp(19px,1.7vw,23px);line-height:1.45;color:var(--ink);max-width:48ch}
+.wrap-perf{max-width:calc(var(--wrap) - 2 * var(--pad));margin:0 auto}
+/* the reveal changes the height of the page on purpose; the browser must not scroll to compensate */
+html{overflow-anchor:none}
+
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:22px}
+.cta .btn{box-shadow:3px 3px 0 -1.5px var(--paper),3px 3px 0 0 var(--carbon);transition:background-color .15s,transform .12s,box-shadow .12s}
+.cta .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 -1.5px var(--paper),1px 1px 0 0 var(--carbon)}
+.sheet-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.sheet-head h2,.sheet-head h4{font:620 23px/1.05 var(--display);letter-spacing:.01em;margin:0}
+.form-no{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--ink-2);text-align:right}
+.slip .subtract > div{padding:2px 0}
+.slip .subtract > .res{padding-top:8px}
+.slip .split{font-size:14px;line-height:1.45;color:var(--ink-2);margin-top:4px}
+.slip dt small{font-size:inherit}
+
+
+/* ---------- 1 how: the three fields of an invoice approval stamp ----------
+   Struck on the paper in one ink, the carbon blue-grey: a slight turn, no shadow. The three fields share one
+   grid (subgrid), so their dashed rules sit at one height and what is filled in stands on one baseline. */
+.how{padding:88px 0 96px}
+.stamp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto;border:2.5px solid var(--carbon);color:var(--carbon);transform:rotate(-.6deg)}
+.stamp li{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:12px;padding:20px 24px 22px}
+.stamp li + li{border-left:1.5px solid var(--carbon)}
+.stamp li > p:not(.field-label):not(.field-fill){color:var(--carbon);font-size:16px;max-width:40ch}
+.stamp .field-label{display:flex;align-items:center;gap:10px;color:var(--carbon);font-size:15px}
+.field-no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:1.5px solid currentColor;font:620 15px/1 var(--display);letter-spacing:0}
+.field-fill{align-self:stretch;height:96px;padding-top:12px;border-top:1.5px dashed var(--carbon);display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;align-content:flex-end}
+.field-fill .chip{min-width:0;color:var(--ink);border-color:var(--ink)}
+.field-fill.num{flex-direction:column;align-items:flex-end;justify-content:flex-end;flex-wrap:nowrap;gap:0;font:620 20px/1.15 var(--display);color:var(--ink)}
+.field-fill .fig{display:block;min-width:64px;text-align:right}
+.field-fill .fig.r{border-top:1.5px solid var(--ink);padding-top:1px}
+.field-fill.sign{font-size:14px;color:var(--carbon)}
+.field-fill.sign span{display:block;width:100%;padding-top:4px;border-top:1px solid var(--carbon)}
+
+/* ---------- 2 what it finds: small form sets, values pressed through ---------- */
+.finds{padding-top:24px;padding-bottom:104px}
+.fsets{list-style:none;margin:0 0 88px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 72px}
+.fset{display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:1px solid var(--rule)}
+.fset .tag{align-self:flex-start}
+.fset h3{font-size:24px;margin:4px 0 6px}
+.fset .calc{margin-top:8px}
+.fset .subtract{margin-top:6px}
+.subtract.small dd{font-size:17px}
+.subtract.small .res dd{font-size:26px}
+.subtract dd.open{font:500 16px var(--text);color:var(--ink-2)}
+.fset-note{font-size:15px;color:var(--ink-2);max-width:46ch}
+
+.rich{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start;padding-top:28px;border-top:1px solid var(--rule)}
+.rich h3{font-size:28px;margin:14px 0 18px}
+.rich-say{font-size:19px;line-height:1.45;margin-bottom:18px;max-width:40ch}
+.rich .subtract{max-width:460px;margin-bottom:24px}
+.rich .subtract .res dd{font-size:46px}
+.diffs{list-style:none;margin:0 0 26px;padding:0;max-width:460px}
+.diffs .calc{margin-top:0;border-top:1px solid var(--hair);padding:9px 0;flex-wrap:nowrap}
+.rich-sheet{background:var(--white);border:1px solid rgba(23,21,15,.22);box-shadow:0 10px 24px -14px rgba(23,21,15,.35);padding:18px 24px 20px}
+.rlines{list-style:none;margin:0;padding:0}
+.rlines li{display:grid;grid-template-columns:minmax(0,1fr) auto 82px 84px;grid-template-areas:"it qp st lt";gap:2px 12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--hair);font-size:15px}
+.rlines .it{font-weight:600;grid-area:it}.rlines .st{grid-area:st}.rlines .qp{grid-area:qp}.rlines .lt{grid-area:lt}
+.rlines .qp{color:var(--ink-2)}
+.rlines .lt{text-align:right}
+.rlines .st{justify-self:end;font-size:14px;font-weight:600;color:var(--ink-2)}
+.rlines .st.off{color:var(--ink)}
+.rlines .st.off::before{content:"";display:inline-block;width:9px;height:9px;background:var(--ink);margin-right:6px}
+.rtotal{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--ink);padding-top:10px;margin-top:2px;font-size:15px;color:var(--ink-2)}
+.rtotal b{font-size:19px;color:var(--ink)}
+
+/* ---------- 3 who: now the first row under the closing's two ways in (see 7) ---------- */
+
+/* ---------- 4 calculator ---------- */
+.calc-sec,.faq{background:linear-gradient(var(--rule),var(--rule)) var(--pad) 0/calc(100% - 2 * var(--pad)) 1px no-repeat}
+.calc-sec{padding-top:88px;padding-bottom:104px}
+.calculator{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;padding-top:28px;counter-reset:fld}
+.calculator fieldset{border:0;margin:0;padding:0;display:grid;gap:4px}
+/* a printed form: each field numbered in a box, the answer written on its line */
+.field{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:16px;align-items:end;padding:12px 0 10px;border-bottom:1px solid var(--hair);counter-increment:fld}
+.field label{font-size:16px;line-height:1.35;display:flex;gap:12px;align-items:baseline}
+.field label::before{content:counter(fld);flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1.5px solid var(--ink);font:620 14px/1 var(--display);transform:translateY(-1px)}
+.field-head{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:16px;font:700 13px/1.2 var(--text);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);padding-bottom:8px;border-bottom:1.5px solid var(--ink)}
+.field-head span:last-child{text-align:right}
+.field-msg{grid-column:1/-1;font-size:14px;font-weight:600;line-height:1.3;margin-top:-4px;text-align:right}
+.field input[aria-invalid=true]{border-style:dashed;border-width:2.5px;background:var(--paper)}
+.calc-out.stale .out-range,.calc-out.stale .out-year,.calc-out.stale .out-time{display:none}
+.out-stale{font:700 18px/1.35 var(--text);margin:8px 0 4px;padding:12px 14px;border:1.5px dashed var(--ink)}
+.field input{width:100%;min-height:48px;padding:0 6px;border:0;border-bottom:2px solid var(--ink);background:transparent;font:600 20px var(--text);font-variant-numeric:tabular-nums;text-align:right;border-radius:0;color:var(--ink);-moz-appearance:textfield}
+.field input::-webkit-outer-spin-button,.field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.field input:hover{background:rgba(23,21,15,.04)}
+.field input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* the result: a slip torn off along its perforated top, filled in from the fields above. An estimate, so its figure
+   is underlined dashed (a person decides), never with the double rule of a checked total */
+.calc-out{position:relative;border:1.5px solid var(--ink);border-top:0;padding:22px 26px 24px;margin-top:4px}
+.calc-out::before{content:"";position:absolute;left:-1.5px;right:-1.5px;top:-4px;height:9px;background:radial-gradient(circle,var(--ink) 1.3px,transparent 1.8px) 0 50%/9px 9px repeat-x;opacity:.55}
+.out-label{display:flex;align-items:baseline;gap:10px;font-size:15px;color:var(--ink-2)}
+.slip-no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1.5px solid var(--ink);color:var(--ink);font:620 14px/1 var(--display)}
+.out-range{display:inline-block;font:620 44px/1.1 var(--display);margin:10px 0 10px;padding-bottom:4px;border-bottom:1.5px dashed var(--ink)}
+.out-range span{font:500 18px var(--text);color:var(--ink-2);margin:0 4px}
+.out-year{font-size:17px;margin-bottom:16px;text-wrap:pretty}
+.out-year output{font-weight:700}
+.out-time{padding-top:14px;border-top:1px solid var(--hair);font-size:16px;text-wrap:pretty}
+.out-time output{font-weight:700}
+.out-note{font-size:14px;color:var(--ink-2);margin-top:14px;max-width:58ch;text-wrap:pretty}
+
+/* ---------- 5 limits and data: a ledger and one stamp ---------- */
+.trust{padding:88px 0 96px}
+.trust > .wrap{position:relative}
+.trust > .wrap::before{content:"";position:absolute;left:var(--pad);right:var(--pad);top:-88px;border-top:1px solid var(--rule)}
+.trust-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px}
+.trust h3{padding-bottom:12px;border-bottom:1.5px solid var(--ink);margin-bottom:0}
+.nots{list-style:none;margin:0 0 14px;padding:0}
+.nots li{padding:10px 0 10px 30px;border-bottom:1px solid var(--hair);position:relative}
+.nots li::before{content:"";position:absolute;left:0;top:calc(10px + .8em);width:16px;border-top:1.5px solid var(--ink)}
+.limits-note{font-weight:600}
+.data p{max-width:52ch}
+.stamp-mark{display:inline-block;margin:22px 0 18px;padding:8px 16px 7px;border:3px solid var(--carbon);color:var(--carbon);font:620 28px/1 var(--display);letter-spacing:.02em;transform:rotate(-1.5deg)}
+
+/* ---------- motion, once each, only after the reader scrolls (landing.js arms them; never with reduced motion) ---------- */
+/* the copies in "Was es findet" lie under the invoice, then settle into place; the figure presses through, the ring is drawn */
+.fsets.armed .fset .ply + .ply{transform:translateY(-62%);transition:transform .62s var(--ease-paper)}
+.fsets.armed .fset .ply + .ply + .ply{transform:translateY(-124%)}
+.fsets.armed .fset .press{opacity:0;transition:opacity .3s ease .5s}
+.fsets.armed .fset .ringed{border-color:transparent;transition:border-color .25s ease .78s}
+.fsets.armed .fset.in .ply + .ply{transform:none}
+.fsets.armed .fset.in .press{opacity:1}
+.fsets.armed .fset.in .ringed{border-color:var(--ink)}
+/* "Bleibt im Browser": struck once, like a rubber stamp */
+/* the stamp strikes from above: its larger start must not widen the page on a phone */
+.data:has(.stamp-mark.armed){overflow:clip;overflow-clip-margin:16px}
+.stamp-mark.armed{visibility:hidden;transform:rotate(-5deg) scale(1.35)}
+.stamp-mark.armed.in{animation:nz-stamp .42s cubic-bezier(.3,.7,.3,1) forwards}
+/* no fade: the stamp is there at once, large, and strikes down (text never half-transparent) */
+@keyframes nz-stamp{0%{visibility:visible;transform:rotate(-5deg) scale(1.3)}55%{visibility:visible;transform:rotate(-1.2deg) scale(.97)}100%{visibility:visible;transform:rotate(-1.5deg) scale(1)}}
+.data a{display:inline-flex;align-items:center;min-height:44px;margin-top:4px}
+
+/* ---------- 6 questions: an open ledger ---------- */
+.faq{padding-top:88px;padding-bottom:88px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:32px 72px}
+.faq h2{font-size:clamp(32px,3.4vw,46px)}
+/* a ledger form: a printed column head, numbered boxes, the answers entered on the ruled lines */
+.ledger-head{display:grid;grid-template-columns:44px minmax(0,1fr);font:700 13px/1.2 var(--text);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);padding-bottom:8px;border-bottom:3px solid var(--ink)}
+.ledger-head span:nth-child(2){padding-left:18px}
+.ledger{margin:0;border-bottom:1.5px solid var(--ink);background:linear-gradient(var(--hair),var(--hair)) 44px 0/1px 100% no-repeat}
+.ledger > div{padding:16px 0 18px;border-top:1px solid var(--hair)}
+.ledger > div:first-child{border-top:0}
+.ledger dt{display:grid;grid-template-columns:44px minmax(0,1fr);font-weight:700;font-size:18px;line-height:1.35}
+.ledger .nr{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1.5px solid var(--ink);font:620 15px/1 var(--display);color:var(--ink)}
+.ledger dt > span:last-child{padding-left:18px}
+.ledger dd{margin:6px 0 0 62px;color:var(--ink-2);max-width:62ch}
+
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .fsets{gap:48px 40px}
+}
+@media (max-width:900px){
+  .stamp{grid-template-columns:1fr;grid-template-rows:none;transform:rotate(-.35deg)}
+  .stamp li{grid-row:auto;grid-template-rows:auto auto auto}
+  .stamp li + li{border-left:0;border-top:1.5px solid var(--carbon)}
+  .field-fill{height:auto;min-height:72px}
+  .sec-head,.rich,.calculator,.trust-cols,.faq{grid-template-columns:1fr}
+  .trust > .wrap::before{top:-64px}
+  .rich{gap:40px}
+  .fsets{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  /* on a phone the long half of the label runs under the row: two lines, the figures stay in one column */
+  .slip .subtract > div:has(dt small){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline}
+  .slip .subtract dt:has(small){display:contents}
+  .slip .subtract > div:has(dt small) dd{grid-column:2;grid-row:1}.slip .subtract dt small{grid-row:2;grid-column:1/-1;display:block;font-size:13px;line-height:1.3;color:var(--ink-2)}
+  .form-no .fx{display:none}
+  .calc{flex-direction:column;gap:2px}
+  .calc .num{align-self:flex-end}
+  .how,.trust{padding:64px 0 72px}
+  .calc-sec{padding-top:64px;padding-bottom:72px}
+  .finds{padding-bottom:72px}
+  .faq{padding-top:64px}
+  .stamp li{padding:18px 16px 20px}
+  .rich .subtract .res dd{font-size:38px}
+  .rich-sheet{padding:16px 16px 18px}
+  .rlines li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"it st" "qp lt"}
+  .rlines .it{grid-area:it}.rlines .st{grid-area:st}.rlines .qp{grid-area:qp}.rlines .lt{grid-area:lt}
+  .field,.field-head{grid-template-columns:minmax(0,1fr) 104px}
+  .out-range{font-size:34px}
+  .calc-out{padding:22px 18px}
+  .ledger{background-position:32px 0}
+  .ledger-head{grid-template-columns:32px minmax(0,1fr)}
+  .ledger-head span:nth-child(2){padding-left:14px}
+  .ledger dt{grid-template-columns:32px minmax(0,1fr);font-size:17px}
+  .ledger dt > span:last-child{padding-left:14px}
+  .ledger dd{margin-left:46px}
+  .stamp-mark{font-size:24px}
+}
+
+
+/* ---------- 7 closing: the hero's result slip once more, ruled off, beside the two ways in ---------- */
+.closing{position:relative;padding:88px 0 0;--stamp:var(--carbon);
+  background:linear-gradient(var(--rule),var(--rule)) var(--pad) 0/calc(100% - 2 * var(--pad)) 1px no-repeat,
+    radial-gradient(90% 80% at 104% 0%,rgba(255,236,204,.75),rgba(255,236,204,0) 60%),
+    linear-gradient(248deg,rgba(0,0,0,0) 48%,rgba(80,52,18,.06) 60%,rgba(0,0,0,0) 78%)}
+.c-in{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.closing h2{font:620 clamp(58px,10.55vw,152px)/.88 var(--display);letter-spacing:-.028em;font-feature-settings:"kern";margin:0;max-width:none}
+.closing h2 .l{display:block}
+.closing h2 .l2{text-align:right}
+.c-mid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;margin-top:48px;align-items:start}
+.c-stamp{grid-column:1/9;border:6px double var(--stamp);border-radius:3px;color:var(--stamp);transform:rotate(-1.1deg);transform-origin:0 0;display:grid;grid-template-columns:1fr 1.35fr 1fr;margin-top:-8px}
+.c-stamp > div{padding:20px 22px 22px;border-left:2px solid var(--stamp)}
+.c-stamp > div:first-child{border-left:0}
+.c-stamp .lab{display:block;font-size:15px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.c-stamp .val{display:block;color:var(--ink);font-size:19px;line-height:1.35;margin-top:10px}
+.c-stamp .val b{display:block;font:620 36px/1.1 var(--display);margin-top:8px}
+.c-stamp .empty{display:block;margin-top:10px;font-size:15px;border-bottom:1.5px dotted var(--stamp);padding-bottom:22px}
+.c-act{grid-column:9/13}
+.closing .lead{font-size:19px;line-height:1.45;max-width:32ch}
+.closing .cta{margin:22px 0 0;display:block}
+.closing .btn{min-height:52px;padding:0 22px;border-width:1.5px;font:600 17px/1.1 var(--text);color:#FBF8F1;border-radius:2px;display:inline-flex;box-shadow:none}
+.closing .btn:active{transform:none}
+.closing .links{margin-top:10px}
+.closing .links a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:500;text-decoration:underline}
+.closing .links a:hover{text-decoration-thickness:2px}
+/* the lower row has no picture: "Für wen" is set like a form line, label left, text right, and the page's own footer follows on the same ground */
+.c-low{margin-top:80px;padding:28px 0 8px;border-top:1px solid var(--rule)}
+.who{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.who h2{grid-column:1/4;font:700 14px/1.3 var(--text);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);padding-top:5px;margin:0}
+.who-p{grid-column:4/11;font-size:20px;line-height:1.5;max-width:52ch;margin:0}
+.slip-title{font:620 23px/1.05 var(--display);letter-spacing:.01em;margin:0}
+/* the questions: the heading stays beside the ledger while it is read */
+.faq h2{position:sticky;top:32px;align-self:start}
+@media (max-width:900px){
+  .who h2{margin-bottom:10px}
+  .who{display:block}
+  .faq h2{position:static}
+}
+@media (max-width:640px){
+  .slip-title{font-size:21px}
+}
+/* ---------- hero: the approved composition (Phase 1, v2) ----------
+   The desk is the page's first screen: a textured ground, three paper sheets, one Gegenprobe stamp.
+   Paper is procedural (SVG noise as data URLs, CSS gradients). Without JS, and with reduced motion, the page shows
+   the spread end state; JS with motion starts as a pile (html[data-step="0"], set before paint by hero-boot.js). */
+body{
+  --ground:#E6E1D6;
+  --mottle:url(../brand/paper-mottle.svg);
+  --fibre:url(../brand/paper-fibre.svg);
+  --grain:url(../brand/paper-grain.svg);
+  background-color:var(--ground);
+  background-image:var(--grain),
+    linear-gradient(112deg,rgba(255,252,242,0) 30%,rgba(255,252,242,.62) 42%,rgba(255,252,242,.5) 60%,rgba(255,252,242,0) 72%),
+    radial-gradient(120% 90% at 8% -10%,rgba(255,250,238,.85),rgba(255,250,238,0) 62%),
+    linear-gradient(112deg,rgba(0,0,0,0) 54%,rgba(70,52,22,.055) 64%,rgba(0,0,0,0) 80%),
+    linear-gradient(180deg,#E9E4DA,#E2DCCF);
+  background-size:160px 160px,100% 1000px,100% 1000px,100% 1000px,100% 1000px;
+  background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat;
+}
+/* every section lies on the same desk ground as the hero (no seam where the hero ends); sections share one grid and one hairline */
+main{--wrap:1440px;--pad:48px;--rule:rgba(23,21,15,.34)}
+main h2{font-family:var(--display);font-weight:620;letter-spacing:-.022em;line-height:.98}
+footer.site{border-top:0;padding:24px 0 56px;background:none}
+footer.site .wrap{max-width:1440px;padding:0 48px;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+footer.site .wrap > div{grid-column:1/9}
+footer.site nav{grid-column:9/13}
+
+/* header on the desk */
+header.site{border-bottom:0}
+header.site .wrap{max-width:1440px;padding:0 48px;gap:8px;min-height:64px}
+.mark img{height:30px}
+nav.main{gap:2px}
+nav.main a[href="demo.html"]{font-weight:500}
+.lang{min-height:44px;min-width:0;padding:0 12px 0 18px;margin-left:8px;border:0;border-left:1px solid rgba(23,21,15,.25);font-size:15px;font-weight:600;letter-spacing:.04em;justify-content:flex-start}
+.lang:hover{background:none;text-decoration:underline}
+
+.hero{--row-y:224px;--print-canary:#5A4710;--print-green:#2D4729;--canary:#F4E486;--green:#D4E6C7;--sheet-white:#FCFBF7;--stamp:#2E3A66;
+  --ease-paper:cubic-bezier(.22,.8,.24,1);--ease-pen:cubic-bezier(.65,0,.35,1);
+  --sh-rest:0 0 0 .5px rgba(52,40,18,.12),0 1px 1px rgba(52,40,18,.16),0 5px 9px -4px rgba(52,40,18,.2),16px 28px 40px -18px rgba(52,40,18,.34);
+  --sh-lift:0 0 0 .5px rgba(52,40,18,.10),0 2px 3px rgba(52,40,18,.12),0 18px 30px -12px rgba(52,40,18,.24),40px 60px 74px -28px rgba(52,40,18,.38);
+  position:relative;display:grid;grid-template-columns:372px minmax(0,1fr);column-gap:32px;max-width:1440px;margin:0 auto;padding:30px 48px 56px;font-variant-numeric:tabular-nums}
+.hero dl,.hero dd{margin:0}
+.hero-text{display:flex;flex-direction:column;padding-top:40px}
+.hero h1{font-size:78px;line-height:.92;letter-spacing:-.028em;margin-bottom:28px;font-feature-settings:"kern"}
+.hero .lead{font-size:19px;line-height:1.45;max-width:30ch}
+.hero .cta{margin:34px 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.hero .cta .btn{box-shadow:none}
+.hero .cta .btn:active{transform:none}
+.hero .hint{font-size:14px;line-height:1.4;min-height:1.4em;color:var(--ink-2)}
+.hero .btn{min-height:52px;padding:0 22px;border-width:1.5px;font:600 17px/1.1 var(--text);color:#FBF8F1;border-radius:2px;display:inline-flex}
+.hero .btn.ghost{background:transparent;color:var(--ink)}
+.hero .btn.ghost:hover{background:rgba(23,21,15,.07)}
+.hero .links{display:flex;flex-wrap:wrap;column-gap:22px;margin-top:10px}
+.hero .links a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:500;text-decoration:underline}
+.hero .links a:hover{text-decoration-thickness:2px}
+/* no JS, or reduced motion (no .run): the page opens in its end state and has one solid button, the demo */
+html:not(.run) .hero .links{margin-top:34px}
+html:not(.run) .hero .links a.demo{min-height:52px;padding:0 22px;border:1.5px solid var(--ink);background:var(--ink);color:#FBF8F1;font:600 17px/1.1 var(--text);text-decoration:none;border-radius:2px}
+html:not(.run) .hero .links a.demo:hover{background:#38342a}
+.hero .fine{margin-top:auto;padding-bottom:22px;font-size:14px;line-height:1.45;color:var(--ink-2);max-width:36ch}
+
+.stage-col{position:relative;min-width:0}
+.stage{position:relative;height:752px}
+.sheet{position:absolute;top:0;left:var(--x);width:var(--w);height:var(--h);padding:22px 22px 20px var(--pl);color:var(--ink);isolation:isolate;transform:rotate(var(--rs));transform-origin:var(--pl) var(--row-y)}
+.sheet::before{content:"";position:absolute;inset:calc(-1 * var(--lift,0px)) 0 0 0;z-index:-2;box-shadow:var(--sh-rest);transition:box-shadow .9s var(--ease-paper)}
+.paper{position:absolute;inset:calc(-1 * var(--lift,0px)) 0 0 0;z-index:-1;background-color:var(--pc);
+  background-image:linear-gradient(152deg,rgba(255,255,255,.5),rgba(255,255,255,0) 36%,rgba(70,50,15,0) 66%,rgba(70,50,15,.09)),var(--grain),var(--fibre),var(--mottle);
+  background-size:auto,160px 160px,300px 300px,420px 420px}
+.paper::after{content:"";position:absolute;right:0;bottom:0;width:110px;height:110px;background:linear-gradient(315deg,rgba(70,50,15,.12) 0,rgba(255,255,255,.42) 12px,rgba(255,255,255,0) 56px)}
+.sheet.invoice{--pc:var(--sheet-white);--print:var(--ink-2);z-index:3;--x:0px;--w:356px;--h:592px;--pl:26px;--rs:-.3deg}
+.sheet.note{--pc:var(--canary);--print:var(--print-canary);z-index:2;--x:328px;--w:296px;--h:566px;--pl:54px;--rs:.35deg;--lift:24px}
+.sheet.order{--pc:var(--green);--print:var(--print-green);z-index:1;--x:596px;--w:344px;--h:590px;--pl:54px;--rs:-.25deg;--lift:10px}
+.note .paper{-webkit-mask:radial-gradient(circle at 5px 0,transparent 2.4px,#000 2.9px) 0 0/10px 7px repeat-x,linear-gradient(#000,#000) 0 7px/100% calc(100% - 7px) no-repeat;mask:radial-gradient(circle at 5px 0,transparent 2.4px,#000 2.9px) 0 0/10px 7px repeat-x,linear-gradient(#000,#000) 0 7px/100% calc(100% - 7px) no-repeat}
+.order .paper::before{content:"";position:absolute;left:34px;top:calc(var(--row-y) - 120px);width:13px;height:13px;border-radius:50%;background:var(--ground);box-shadow:inset 1px 1.5px 2px rgba(52,40,18,.35);-webkit-box-reflect:below 70px}
+.s-head{border-bottom:1.5px solid var(--print);padding-bottom:7px;height:62px}
+.s-head h2{font:620 30px/1.05 var(--display);letter-spacing:-.012em}
+.s-head .role{font-size:14px;line-height:1.3;color:var(--print);margin-top:2px;font-weight:500}
+.hero .meta{font-size:13px;line-height:1.4;color:var(--print);margin:8px 0 0;height:38px}
+.hero .meta span{display:block}
+.hero table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:14px}
+.hero th{font-size:13px;font-weight:500;color:var(--print);text-align:left;padding:0 0 5px;border-bottom:1px solid var(--print);vertical-align:bottom;line-height:1.2;height:34px}
+.hero td{font-size:18px;padding:10px 0;line-height:24px;height:44px;white-space:nowrap;text-align:left;border-bottom:1px solid color-mix(in srgb,var(--print) 40%,transparent)}
+.hero th.r,.hero td.r{text-align:right}
+.invoice col.c1{width:22%}.invoice col.c2{width:21%}.invoice col.c3{width:24%}
+.note col.c1{width:34%}
+.order col.c1{width:24%}.order col.c2{width:19%}
+.hero .typed{font-weight:600}
+.hero .press{display:inline-block;margin-right:13px;color:#212C5E;text-shadow:0 0 .7px rgba(33,44,94,.45);font-weight:500;transform:translate(1px,-3px) rotate(-1.4deg);letter-spacing:.02em}
+.ring{position:relative;display:inline-block;padding:0 2px}
+.ring svg{position:absolute;left:-11px;right:-11px;top:-8px;bottom:-8px;width:calc(100% + 22px);height:calc(100% + 16px);max-width:none;overflow:visible;pointer-events:none}
+.ring path{fill:none;stroke:var(--ink);stroke-width:1.7px;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:0;vector-effect:non-scaling-stroke}
+.hero .inv-tot{display:grid;grid-template-columns:1fr auto;gap:2px 18px;margin-top:10px;font-size:14px;padding:0;border:0}
+.hero .inv-tot dt{color:var(--ink-2);text-align:right}
+.hero .inv-tot dd{text-align:right;min-width:0}
+.hero .inv-tot .gross{font-weight:600;color:var(--ink)}
+.s-foot{position:absolute;left:var(--pl);right:22px;bottom:16px;font-size:13px;color:var(--print);border-top:1px solid var(--print);padding-top:6px}
+.hero .check{margin-top:18px}
+.check .what{display:block;font-size:14px;line-height:1.3;color:var(--ink);background:none}
+.check .eq{display:block;font-size:19px;font-weight:600;margin-top:4px;white-space:nowrap}.check .eq b{font-weight:inherit}
+.check .why{display:block;font-size:13px;color:var(--print);margin-top:4px}
+
+.gp-stamp{margin-top:16px;margin-left:-6px;margin-right:-4px;border:1.5px solid var(--stamp);padding:8px 12px 10px;transform:rotate(-.7deg);color:var(--ink)}
+.stamp-h{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--stamp);border-bottom:1.5px solid var(--stamp);padding:0 12px 5px;margin:0 -12px}
+.stamp-h b{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.gp-stamp dl > div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline;padding:6px 0 5px;border-bottom:1px solid rgba(46,58,102,.35)}
+.gp-stamp dt{font-size:14px;line-height:1.3;color:var(--ink);text-align:left}
+.gp-stamp dt small{display:block;font-size:13px;color:var(--ink-2)}
+.gp-stamp dd{font-size:16px;font-weight:600;text-align:right;white-space:nowrap}
+.gp-stamp .op{font-weight:400;color:var(--ink-2);margin-right:.3em}
+.gp-stamp .res{border-bottom:0;padding-top:8px}
+.gp-stamp .res dt{font-weight:600;font-size:15px}
+.gp-stamp .res dd{font-family:var(--display);font-size:30px;font-weight:620;line-height:1;letter-spacing:-.015em}
+.hero .split{font-size:13px;color:var(--ink-2);margin-top:2px}
+.hero .split b{font-weight:600}
+.hero .sum{position:relative;display:inline-block;padding-bottom:9px;border-bottom:0}
+.sum i{position:absolute;left:0;right:0;height:2.5px;background:var(--ink);transform-origin:0 50%}
+.sum i:nth-of-type(1){bottom:4px}.sum i:nth-of-type(2){bottom:-1px}
+@media (forced-colors:active){.sum i{background:CanvasText}}
+.ruler{position:absolute;left:-18px;right:-18px;top:var(--row-y);height:0;border-top:1.5px solid var(--ink);z-index:5;transform-origin:0 50%;transition:transform .52s cubic-bezier(.3,.7,.2,1) .82s;pointer-events:none}
+.ruler::before,.ruler::after{content:"";position:absolute;top:-5px;width:1.5px;height:9px;background:var(--ink)}
+.ruler::before{left:0}.ruler::after{right:0}
+
+/* states (JS with motion only; otherwise the static markup, the spread end state, shows) */
+html[data-step="0"] .sheet{transform:translate(var(--px),var(--py)) rotate(var(--pr))}
+html[data-step="0"] .sheet::before{box-shadow:var(--sh-lift)}
+.sheet.invoice{--px:140px;--py:160px;--pr:-1.2deg}
+.sheet.note{--px:-40px;--py:72px;--pr:1.8deg}
+.sheet.order{--px:-200px;--py:-22px;--pr:4deg}
+html[data-step="0"] .ruler{transform:scaleX(0);transition:none}
+.js .ring path,.js .check{transition:stroke-dashoffset .56s var(--ease-pen) .24s,clip-path .42s cubic-bezier(.2,.7,.2,1) .7s}
+html[data-step="0"] .note .ring path,html[data-step="1"] .note .ring path,
+html[data-step="0"] .order .ring path,html[data-step="1"] .order .ring path,html[data-step="2"] .order .ring path{stroke-dashoffset:1}
+.hero .check{clip-path:inset(-4px -4px -4px -4px)}
+html[data-step="0"] .note .check,html[data-step="1"] .note .check,
+html[data-step="0"] .order .check,html[data-step="1"] .order .check,html[data-step="2"] .order .check{clip-path:inset(-4px 100% -4px -4px)}
+.js .sum i{transition:transform .36s var(--ease-pen) .3s}
+.js .sum i:nth-of-type(2){transition-delay:.42s}
+html[data-step="1"] .sum i,html[data-step="2"] .sum i,html[data-step="3"] .sum i{transform:scaleX(0);transition-delay:0s}
+html.instant *{transition:none!important}
+
+/* between the composed 1440 and the stacked layout the whole stage is scaled (transform), the sheets keep their proportions */
+.hero{--z:1;grid-template-columns:372px minmax(0,calc(940px * var(--z)))}
+.stage{transform:scale(var(--z));transform-origin:0 0;margin-bottom:calc(-752px * (1 - var(--z)));width:940px}
+@media (max-width:1439px){.hero{--z:.85}}
+@media (max-width:1299px){.hero{--z:.72}}
+@media (max-width:1179px){.hero{--z:.64}}
+/* phone: composed for 390 × 844. Button above the stack, so it never moves while the sheets do. */
+@media (max-width:640px){
+  header.site .wrap{padding-left:16px;padding-right:16px}
+  header.site .wrap{min-height:46px}
+  .mark img{height:22px}
+  nav.main a{padding:0 10px;font-size:15px}
+  .lang{padding-left:12px;margin-left:0}
+}
+@media (max-width:1109px){
+  main{--pad:16px}
+  footer.site .wrap{padding:0 16px}
+  .hero{padding-left:16px;padding-right:16px;--z:1}
+  .stage{transform:none;margin-bottom:0;width:auto}
+  .hero{display:flex;flex-direction:column;padding-top:10px;padding-bottom:40px;overflow-x:clip;--pile:84px}
+  .hero-text{display:contents}
+  .hero h1{order:1;font-size:46px;margin-bottom:10px}
+  .hero .lead{order:2;font-size:16px;line-height:1.4;max-width:none}
+  .stage-col{order:4;margin-top:10px}
+  .hero .cta{order:3;margin-top:16px;align-items:stretch;gap:4px}
+  .hero .cta .btn{justify-content:center;min-height:48px}
+  .hero .links{order:5;margin-top:4px}
+  html:not(.run) .hero .links{order:3;margin-top:16px}
+  html:not(.run) .stage-col{order:4}
+  .hero .fine{order:4;margin-top:12px;padding-bottom:0}
+  .stage{height:auto;padding-top:var(--pile)}
+  html:not(.run) .stage{padding-top:0}
+  .sheet{position:relative;left:auto;width:auto;height:auto;padding:12px 14px 12px;transform-origin:0 0;--lift:0px}
+  .sheet.invoice{--pl:14px;margin-right:8px;--rs:-.3deg}
+  .sheet.note{--pl:14px;margin:-10px 0 0 14px;--rs:.6deg}
+  .sheet.order{--pl:14px;margin:-8px 4px 0 6px;--rs:-.4deg}
+  .order .paper::before{display:none}
+  .s-head{height:auto;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:5px}
+  .s-head h2{font-size:22px}
+  .s-head .role{font-size:12px;margin:0;text-align:right}
+  .hero .meta{height:auto;margin-top:4px;font-size:12px;line-height:1.3}
+  .hero .meta span{display:inline}
+  .hero .meta span + span::before{content:" · "}
+  .hero table{margin-top:6px}
+  .hero th{height:auto;font-size:12px}
+  .hero td{font-size:15px;height:auto;padding:5px 0;line-height:20px}
+  .hero .inv-tot{font-size:12px;margin-top:4px;gap:0 14px}
+  .s-foot{position:static;margin-top:10px}
+  .invoice .s-foot{display:none}
+  .gp-stamp{margin-top:8px;padding:5px 10px 7px}
+  .stamp-h{margin:0 -10px;padding:0 10px 3px}
+  .gp-stamp dl > div{padding:3px 0}
+  .gp-stamp dt{font-size:12.5px;line-height:1.25}.gp-stamp dd{font-size:15px}
+  .gp-stamp dt small{font-size:12px}
+  .gp-stamp .res{padding-top:5px}
+  .gp-stamp .res dd{font-size:26px}
+  .ruler{display:none}
+  /* the pile: the invoice in front (it does not move when the sheets spread), the copies' heads above it */
+  html[data-step="0"] .sheet{transform:rotate(var(--pr))}
+  html[data-step="0"] .sheet.invoice{--pr:-.3deg}
+  .sheet.note,.sheet.order{--lift:0px} /* the desktop lift (paper reaching above the box) would cover the copies' heads */
+  html[data-step="0"] .note,html[data-step="0"] .order{position:absolute;margin:0}
+  html[data-step="0"] .note{top:calc(var(--pile) / 2);left:12px;right:0;--pr:.9deg}
+  html[data-step="0"] .order{top:0;left:22px;right:2px;--pr:3.2deg}
+}
+
+/* closing, narrower: the stamp keeps its three fields down to 1100 px, then the fields stack and the stamp turns a little more */
+@media (max-width:1100px){
+  .c-mid{display:block;margin-top:36px}
+  .c-stamp{margin:0 8px 36px 0}
+  .c-act{max-width:520px}
+  .who-p{grid-column:4/13}
+}
+@media (max-width:640px){
+  .closing{padding-top:40px}
+  .closing h2{font-size:clamp(44px,14.87vw,58px)}
+  .closing h2 .l2{text-align:left;padding-left:7.18vw}
+  .c-mid{margin-top:30px}
+  .c-stamp{display:block;transform:rotate(-1.4deg);margin:0 6px 34px 2px}
+  .c-stamp > div{border-left:0;border-top:2px solid var(--stamp);padding:10px 14px 12px}
+  .c-stamp > div:first-child{border-top:0}
+  .c-stamp .val b{font-size:22px}
+  .closing .lead{font-size:17px}
+  .closing .cta .btn{display:flex;justify-content:center}
+  .c-low{margin-top:44px}
+  footer.site .wrap{grid-template-columns:1fr}
+  footer.site .wrap > div,footer.site nav{grid-column:auto}
+}

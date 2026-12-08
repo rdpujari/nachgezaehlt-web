@@ -1,0 +1,47 @@
+{
+  "input": {
+    "lines": [
+      {
+        "item": "Butter",
+        "orderUnit": "kg",
+        "deliveryUnit": "kg",
+        "invoiceUnit": "kg",
+        "orderedQty": 20,
+        "agreedPrice": 6.1,
+        "deliveredQty": 20,
+        "billedQty": 25,
+        "billedPrice": 6.4,
+        "vatRate": 0.07
+      }
+    ],
+    "invoice": {
+      "net": 160,
+      "vat": 11.2,
+      "gross": 171.2
+    }
+  },
+  "engineResult": {
+    "status": "overcharged",
+    "overcharge": 38,
+    "quantityOvercharge": 32,
+    "priceOvercharge": 6,
+    "invoiceMathsOk": true,
+    "linesToCheckByHand": 0,
+    "pricesFromMemory": 0,
+    "pricesToRemember": ""
+  },
+  "engineFindings": [
+    {
+      "item": "Butter",
+      "kind": "quantity",
+      "text": "Butter: 25 kg billed, 20 kg delivered. 32,00 € too much.",
+      "textDe": "Butter: 25 kg berechnet, laut Lieferschein 20 kg geliefert. Differenz 32,00 € netto."
+    },
+    {
+      "item": "Butter",
+      "kind": "price",
+      "text": "Butter: 6,40 € per kg billed, 6,10 € agreed. 6,00 € too much.",
+      "textDe": "Butter: 6,40 € pro kg berechnet, vereinbart waren 6,10 €. Differenz 6,00 € netto."
+    }
+  ]
+}

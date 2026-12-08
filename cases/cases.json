@@ -1,0 +1,1558 @@
+[
+  {
+    "name": "Correct invoice: butter as ordered, delivered and agreed",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 122,
+        "vat": 8.54,
+        "gross": 130.54
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "overcharge": 0,
+      "invoiceMathsOk": true,
+      "linesToCheckByHand": 0
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Butter: 5 kg billed but not delivered, and 0.30 €/kg above the agreed price",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 25,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 160,
+        "vat": 11.2,
+        "gross": 171.2
+      }
+    },
+    "expected": {
+      "status": "overcharged",
+      "overcharge": 38,
+      "quantityOvercharge": 32,
+      "priceOvercharge": 6,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Units differ: kg ordered, crates delivered and billed",
+    "input": {
+      "lines": [
+        {
+          "item": "Tomaten",
+          "orderUnit": "kg",
+          "deliveryUnit": "Kiste",
+          "invoiceUnit": "Kiste",
+          "orderedQty": 15,
+          "agreedPrice": 2.9,
+          "deliveredQty": 3,
+          "billedQty": 3,
+          "billedPrice": 14.5,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 43.5,
+        "vat": 3.05,
+        "gross": 46.55
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Invoice does not add up: VAT stated 12.00 € instead of 8.54 €",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 122,
+        "vat": 12,
+        "gross": 134
+      }
+    },
+    "expected": {
+      "status": "invoice maths wrong",
+      "overcharge": 0,
+      "invoiceMathsOk": false
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "No delivery note: the quantity cannot be checked",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": null,
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": null,
+          "billedQty": 20,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 122,
+        "vat": 8.54,
+        "gross": 130.54
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Billed quantity missing on the invoice: check by hand, no crash",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": null,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 122,
+        "vat": 8.54,
+        "gross": 130.54
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1,
+      "invoiceMathsOk": null
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "VAT off by 1 cent from rounding: still a correct invoice",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 122,
+        "vat": 8.55,
+        "gross": 130.55
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "overcharge": 0,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team): allow up to 1 cent VAT rounding per rate, decided 28 Nov 2026"
+  },
+  {
+    "name": "Price with three decimals: 0,289 € billed instead of 0,285 € on 1000 napkins",
+    "input": {
+      "lines": [
+        {
+          "item": "Servietten",
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "orderedQty": 1000,
+          "agreedPrice": 0.285,
+          "deliveredQty": 1000,
+          "billedQty": 1000,
+          "billedPrice": 0.289,
+          "vatRate": 0.19
+        }
+      ],
+      "invoice": {
+        "net": 289,
+        "vat": 54.91,
+        "gross": 343.91
+      }
+    },
+    "expected": {
+      "status": "overcharged",
+      "overcharge": 4,
+      "priceOvercharge": 4,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Olive oil: 2,9698 € billed instead of 2,6277 € per litre on 150 l, overcharge rounded once",
+    "input": {
+      "lines": [
+        {
+          "orderUnit": "l",
+          "deliveryUnit": "l",
+          "invoiceUnit": "l",
+          "item": "Olivenöl",
+          "orderedQty": 150,
+          "agreedPrice": 2.6277,
+          "deliveredQty": 150,
+          "billedQty": 150,
+          "billedPrice": 2.9698,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 445.47,
+        "vat": 31.18,
+        "gross": 476.65
+      }
+    },
+    "expected": {
+      "status": "overcharged",
+      "overcharge": 51.31,
+      "priceOvercharge": 51.31,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Half a cent rounds up: 0,57 kg ginger at 0,50 €/kg is 0,29 €",
+    "input": {
+      "lines": [
+        {
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "item": "Ingwer",
+          "orderedQty": 0.57,
+          "agreedPrice": 0.5,
+          "deliveredQty": 0.57,
+          "billedQty": 0.57,
+          "billedPrice": 0.5,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 0.29,
+        "vat": 0.02,
+        "gross": 0.31
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "overcharge": 0,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "VAT rounded on each of 10 lines: 1,00 € instead of 0,95 €, still a correct invoice",
+    "input": {
+      "lines": [
+        {
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "item": "Reinigungsartikel 1",
+          "orderedQty": 1,
+          "agreedPrice": 0.5,
+          "deliveredQty": 1,
+          "billedQty": 1,
+          "billedPrice": 0.5,
+          "vatRate": 0.19
+        },
+        {
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "item": "Reinigungsartikel 2",
+          "orderedQty": 1,
+          "agreedPrice": 0.5,
+          "deliveredQty": 1,
+          "billedQty": 1,
+          "billedPrice": 0.5,
+          "vatRate": 0.19
+        },
+        {
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "item": "Reinigungsartikel 3",
+          "orderedQty": 1,
+          "agreedPrice": 0.5,
+          "deliveredQty": 1,
+          "billedQty": 1,
+          "billedPrice": 0.5,
+          "vatRate": 0.19
+        },
+        {
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "item": "Reinigungsartikel 4",
+          "orderedQty": 1,
+          "agreedPrice": 0.5,
+          "deliveredQty": 1,
+          "billedQty": 1,
+          "billedPrice": 0.5,
+          "vatRate": 0.19
+        },
+        {
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "item": "Reinigungsartikel 5",
+          "orderedQty": 1,
+          "agreedPrice": 0.5,
+          "deliveredQty": 1,
+          "billedQty": 1,
+          "billedPrice": 0.5,
+          "vatRate": 0.19
+        },
+        {
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "item": "Reinigungsartikel 6",
+          "orderedQty": 1,
+          "agreedPrice": 0.5,
+          "deliveredQty": 1,
+          "billedQty": 1,
+          "billedPrice": 0.5,
+          "vatRate": 0.19
+        },
+        {
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "item": "Reinigungsartikel 7",
+          "orderedQty": 1,
+          "agreedPrice": 0.5,
+          "deliveredQty": 1,
+          "billedQty": 1,
+          "billedPrice": 0.5,
+          "vatRate": 0.19
+        },
+        {
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "item": "Reinigungsartikel 8",
+          "orderedQty": 1,
+          "agreedPrice": 0.5,
+          "deliveredQty": 1,
+          "billedQty": 1,
+          "billedPrice": 0.5,
+          "vatRate": 0.19
+        },
+        {
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "item": "Reinigungsartikel 9",
+          "orderedQty": 1,
+          "agreedPrice": 0.5,
+          "deliveredQty": 1,
+          "billedQty": 1,
+          "billedPrice": 0.5,
+          "vatRate": 0.19
+        },
+        {
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "item": "Reinigungsartikel 10",
+          "orderedQty": 1,
+          "agreedPrice": 0.5,
+          "deliveredQty": 1,
+          "billedQty": 1,
+          "billedPrice": 0.5,
+          "vatRate": 0.19
+        }
+      ],
+      "invoice": {
+        "net": 5,
+        "vat": 1,
+        "gross": 6
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "overcharge": 0,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team): allow up to 1 cent VAT rounding per invoice line, decided 28 Nov 2026"
+  },
+  {
+    "name": "More delivered than ordered: 25 kg butter delivered and billed, 20 kg ordered",
+    "input": {
+      "lines": [
+        {
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "item": "Butter",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 25,
+          "billedQty": 25,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 152.5,
+        "vat": 10.68,
+        "gross": 163.18
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper; rule: the owner may have accepted the extra, so a person checks"
+  },
+  {
+    "name": "Deposit return: a negative crate line is taken as billed",
+    "input": {
+      "lines": [
+        {
+          "item": "Milch",
+          "orderUnit": "l",
+          "deliveryUnit": "l",
+          "invoiceUnit": "l",
+          "orderedQty": 20,
+          "agreedPrice": 1,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 1,
+          "vatRate": 0.07
+        },
+        {
+          "item": "Pfand Rückgabe",
+          "orderUnit": null,
+          "deliveryUnit": null,
+          "invoiceUnit": "Kiste",
+          "orderedQty": null,
+          "agreedPrice": null,
+          "deliveredQty": null,
+          "billedQty": -6,
+          "billedPrice": 1.5,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 11,
+        "vat": 0.77,
+        "gross": 11.77
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "overcharge": 0,
+      "invoiceMathsOk": true,
+      "linesToCheckByHand": 0
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper; rule: credit lines lower the bill and are taken as billed"
+  },
+  {
+    "name": "Extra goods at a lower price: 11 kg at 0,90 € billed, 10 kg at 1,00 € owed, no overcharge",
+    "input": {
+      "lines": [
+        {
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "item": "Karotten",
+          "orderedQty": 10,
+          "agreedPrice": 1,
+          "deliveredQty": 10,
+          "billedQty": 11,
+          "billedPrice": 0.9,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 9.9,
+        "vat": 0.69,
+        "gross": 10.59
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "overcharge": 0,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper; rule: overcharge per line is billed minus owed, never below 0"
+  },
+  {
+    "name": "Minus on both quantity and price: not a credit, check by hand",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": -5,
+          "billedPrice": -6.1,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 30.5,
+        "vat": 2.14,
+        "gross": 32.64
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper; rule: only a line whose amount is below 0 is a credit"
+  },
+  {
+    "name": "No agreed price in the order: the billed price cannot be checked, check by hand",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper; rule: without an agreed price a person checks the price, the quantity is still checked"
+  },
+  {
+    "name": "Unit left blank on the invoice: quantities are not compared, check by hand",
+    "input": {
+      "lines": [
+        {
+          "item": "Tomaten",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": null,
+          "orderedQty": 15,
+          "agreedPrice": 2.9,
+          "deliveredQty": 15,
+          "billedQty": 3,
+          "billedPrice": 14.5,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 43.5,
+        "vat": 3.05,
+        "gross": 46.55
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper; rule: a blank unit next to a quantity is never guessed"
+  },
+  {
+    "name": "Billed less than delivered at a higher price: the difference counts on what was billed",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 18,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 115.2,
+        "vat": 8.06,
+        "gross": 123.26
+      }
+    },
+    "expected": {
+      "status": "overcharged",
+      "overcharge": 5.4,
+      "priceOvercharge": 5.4,
+      "quantityOvercharge": 0,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "No agreed price and 5 kg more billed than delivered: 32,00 EUR too much, price by hand",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 25,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 160,
+        "vat": 11.2,
+        "gross": 171.2
+      }
+    },
+    "expected": {
+      "status": "overcharged",
+      "overcharge": 32,
+      "quantityOvercharge": 32,
+      "linesToCheckByHand": 1,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Totals missing on the invoice: the maths cannot be checked, check by hand",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": null,
+        "vat": null,
+        "gross": null
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "invoiceMathsOk": null
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Net total does not match the lines: 132,00 EUR stated, lines make 122,00 EUR",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 132,
+        "vat": 8.54,
+        "gross": 140.54
+      }
+    },
+    "expected": {
+      "status": "invoice maths wrong",
+      "overcharge": 0,
+      "invoiceMathsOk": false
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Net plus VAT does not match the gross total: 131,54 EUR stated, 130,54 EUR right",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 122,
+        "vat": 8.54,
+        "gross": 131.54
+      }
+    },
+    "expected": {
+      "status": "invoice maths wrong",
+      "overcharge": 0,
+      "invoiceMathsOk": false
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Item billed but not on the delivery note: delivered 0 needs no unit, 24,00 EUR too much",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        },
+        {
+          "item": "Quark",
+          "orderUnit": "kg",
+          "deliveryUnit": null,
+          "invoiceUnit": "kg",
+          "orderedQty": 10,
+          "agreedPrice": 2.4,
+          "deliveredQty": 0,
+          "billedQty": 10,
+          "billedPrice": 2.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 146,
+        "vat": 10.22,
+        "gross": 156.22
+      }
+    },
+    "expected": {
+      "status": "overcharged",
+      "overcharge": 24,
+      "quantityOvercharge": 24,
+      "priceOvercharge": 0,
+      "linesToCheckByHand": 0,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper; rule: a delivered quantity of 0 needs no unit"
+  },
+  {
+    "name": "Extra quantity at a lower price: the lower price is set against the extra, 0,80 EUR too much",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 10,
+          "agreedPrice": 1,
+          "deliveredQty": 10,
+          "billedQty": 12,
+          "billedPrice": 0.9,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 10.8,
+        "vat": 0.76,
+        "gross": 11.56
+      }
+    },
+    "expected": {
+      "status": "overcharged",
+      "overcharge": 0.8,
+      "quantityOvercharge": 0.8,
+      "priceOvercharge": 0,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Overcharged and totals wrong: status overcharged, the maths finding is still reported",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 25,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 170,
+        "vat": 11.9,
+        "gross": 181.9
+      }
+    },
+    "expected": {
+      "status": "overcharged",
+      "overcharge": 38,
+      "invoiceMathsOk": false
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Totals wrong and a line to check by hand: status invoice maths wrong",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        },
+        {
+          "item": "Tomaten",
+          "orderUnit": "kg",
+          "deliveryUnit": "Kiste",
+          "invoiceUnit": "Kiste",
+          "orderedQty": 10,
+          "agreedPrice": 2.9,
+          "deliveredQty": 2,
+          "billedQty": 2,
+          "billedPrice": 14.5,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 161,
+        "vat": 11.27,
+        "gross": 172.27
+      }
+    },
+    "expected": {
+      "status": "invoice maths wrong",
+      "overcharge": 0,
+      "linesToCheckByHand": 1,
+      "invoiceMathsOk": false
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Price memory: no agreed price in the order, the remembered price is used",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "kg",
+          "price": 6.1,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "status": "overcharged",
+      "overcharge": 6,
+      "quantityOvercharge": 0,
+      "priceOvercharge": 6,
+      "invoiceMathsOk": true,
+      "linesToCheckByHand": 0,
+      "pricesFromMemory": 1
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: an empty agreed price is filled from the price memory for the same supplier, item and unit"
+  },
+  {
+    "name": "Price memory: a price remembered for another supplier is not used",
+    "input": {
+      "supplier": "Molkerei Talblick",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "kg",
+          "price": 6.1,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1,
+      "pricesFromMemory": 0
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: a remembered price is only used for the same supplier"
+  },
+  {
+    "name": "Price memory: a price remembered for another unit is not used",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "Kiste",
+          "price": 30,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1,
+      "pricesFromMemory": 0
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: a remembered price is only used for the same unit, never converted"
+  },
+  {
+    "name": "Price memory: a different item name is never matched",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "kg",
+          "price": 6.1,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "Süßrahmbutter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1,
+      "pricesFromMemory": 0
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: item names must match exactly apart from case and spaces, never guessed"
+  },
+  {
+    "name": "Price memory: supplier, item and unit match regardless of case and extra spaces",
+    "input": {
+      "supplier": " molkerei  MUSTERHOF ",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "kg",
+          "price": 6.1,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "  BUTTER ",
+          "orderUnit": "KG",
+          "deliveryUnit": "KG",
+          "invoiceUnit": "KG",
+          "orderedQty": 20,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "status": "overcharged",
+      "overcharge": 6,
+      "priceOvercharge": 6,
+      "linesToCheckByHand": 0,
+      "pricesFromMemory": 1
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: upper and lower case and extra spaces do not matter when matching"
+  },
+  {
+    "name": "Price memory: no supplier name, no remembered price is used",
+    "input": {
+      "supplier": "",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "kg",
+          "price": 6.1,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1,
+      "pricesFromMemory": 0
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: without a supplier name the price memory is not used"
+  },
+  {
+    "name": "Price memory: the agreed price in the order wins over a remembered one",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "kg",
+          "price": 6.1,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.4,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "overcharge": 0,
+      "invoiceMathsOk": true,
+      "linesToCheckByHand": 0,
+      "pricesFromMemory": 0
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: a price agreed in the order is always used before a remembered one"
+  },
+  {
+    "name": "Price memory: billed below the remembered price is no complaint",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "kg",
+          "price": 6.1,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 5.9,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 118,
+        "vat": 8.26,
+        "gross": 126.26
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "overcharge": 0,
+      "invoiceMathsOk": true,
+      "linesToCheckByHand": 0,
+      "pricesFromMemory": 1
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: a remembered price works like an agreed one: billing less is no complaint"
+  },
+  {
+    "name": "Price memory: what is remembered after a check",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "acceptedLines": [
+        1,
+        3
+      ],
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        },
+        {
+          "item": "Kaffee",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 2,
+          "agreedPrice": null,
+          "deliveredQty": 2,
+          "billedQty": 2,
+          "billedPrice": 12.4,
+          "vatRate": 0.07
+        },
+        {
+          "item": "Quark",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 10,
+          "agreedPrice": null,
+          "deliveredQty": 10,
+          "billedQty": 10,
+          "billedPrice": 2.4,
+          "vatRate": 0.07
+        },
+        {
+          "item": "Pfand",
+          "orderUnit": null,
+          "deliveryUnit": null,
+          "invoiceUnit": "Kiste",
+          "orderedQty": null,
+          "agreedPrice": null,
+          "deliveredQty": null,
+          "billedQty": -5,
+          "billedPrice": 1.5,
+          "vatRate": 0.19
+        }
+      ]
+    },
+    "expected": {
+      "pricesToRemember": "Butter kg 6.1 agreed; Kaffee kg 12.4 accepted"
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: agreed prices are remembered; a line without one only when the owner ticks it; credit lines never"
+  },
+  {
+    "name": "Price memory: a remembered price is not saved again as newly agreed",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "kg",
+          "price": 6.1,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "pricesToRemember": "",
+      "pricesFromMemory": 1
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: a price filled from the memory keeps its first date and invoice"
+  },
+  {
+    "name": "Price memory: the same item at two different agreed prices is not remembered",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 10,
+          "agreedPrice": 6.1,
+          "deliveredQty": 10,
+          "billedQty": 10,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        },
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 10,
+          "agreedPrice": 6.4,
+          "deliveredQty": 10,
+          "billedQty": 10,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ]
+    },
+    "expected": {
+      "pricesToRemember": ""
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: two different prices for the same item on one invoice are never guessed between"
+  },
+  {
+    "name": "Price memory: not used when the same item has an agreed price on another line",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "kg",
+          "price": 6.1,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 10,
+          "agreedPrice": null,
+          "deliveredQty": 10,
+          "billedQty": 10,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        },
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 10,
+          "agreedPrice": 6.4,
+          "deliveredQty": 10,
+          "billedQty": 10,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1,
+      "pricesFromMemory": 0
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: if the order agrees a price for the item on this invoice, the memory is not used for it"
+  },
+  {
+    "name": "Price memory: an item that was never ordered is not filled",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "kg",
+          "price": 6.1,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": null,
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": null,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1,
+      "pricesFromMemory": 0
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: the memory only fills lines that were ordered; an item never ordered is checked by a person"
+  },
+  {
+    "name": "Price memory: an agreed price of 0 is not remembered",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 0,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 0,
+          "vatRate": 0.07
+        }
+      ]
+    },
+    "expected": {
+      "pricesToRemember": ""
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: a price of 0 (a free item) is never remembered"
+  }
+]

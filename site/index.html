@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.title">Nachgezählt – Rechnung, Lieferschein und Bestellung nachrechnen</title>
+<meta name="description" data-i18n-attr="content:meta.desc" content="Nachgezählt legt Rechnung, Lieferschein und Bestellung übereinander und zeigt auf den Cent, was zu viel berechnet ist. Ein unabhängiges Experimentierprojekt für Bäckereien, Cafés und Restaurants.">
+<meta name="theme-color" content="#F6F4EE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nachgezählt">
+<meta property="og:title" data-i18n-attr="content:meta.title" content="Nachgezählt – Rechnung, Lieferschein und Bestellung nachrechnen">
+<meta property="og:description" data-i18n-attr="content:meta.desc" content="Nachgezählt legt Rechnung, Lieferschein und Bestellung übereinander und zeigt auf den Cent, was zu viel berechnet ist. Ein unabhängiges Experimentierprojekt für Bäckereien, Cafés und Restaurants.">
+<!-- og:image stays relative until the site has its own domain. Then write the full address here and in demo.html, e.g. https://<domain>/og-image.png. -->
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-nz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-nz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/landing.css">
+<script src="i18n-boot.js"></script>
+<script src="hero-boot.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Zum Inhalt springen</a>
+<header class="site"><div class="wrap">
+  <a class="mark" href="./" aria-label="Nachgezählt, Startseite" data-i18n-attr="aria-label:home"><picture><source media="(max-width:640px)" srcset="brand/wordmark-plain.svg"><img src="brand/wordmark.svg" alt="" width="156" height="30"></picture></a>
+  <nav class="main" aria-label="Seite" data-i18n-attr="aria-label:nav">
+    <a class="opt" href="#so" data-i18n="nav.how">So funktioniert’s</a>
+    <a class="opt" href="#beispiele" data-i18n="nav.ex">Beispiele</a>
+    <a class="opt" href="#rechner" data-i18n="nav.calc">Rechner</a>
+    <a class="opt" href="#fragen" data-i18n="nav.faq">Fragen</a>
+    <a href="demo.html" data-i18n="nav.demo">Demo</a>
+  </nav>
+  <a class="lang" href="?lang=en" hreflang="en" lang="en" data-lang-switch aria-label="EN, English">EN</a>
+</div></header>
+
+<main id="main">
+<section class="hero" aria-labelledby="h1" data-case="butter-simple">
+  <div class="hero-text">
+    <h1 id="h1" data-i18n="hero.h1">Zahlen, was&nbsp;stimmt.</h1>
+    <p class="lead" data-i18n="hero.lead">Nachgezählt rechnet jeden Euro vor, der nicht passt. Ob Sie nachfragen, entscheiden Sie.</p>
+    <div class="cta">
+      <p class="run" id="run-row" hidden><button class="btn" type="button" id="run" aria-controls="stage" aria-describedby="hint" data-i18n="hero.run">Gegenprobe machen</button></p>
+      <p class="hint" id="hint" hidden data-i18n="hero.hint0">Drei Schritte, etwa fünf Sekunden</p>
+    </div>
+    <p class="links"><a class="demo" href="demo.html" data-i18n="hero.cta">Demo mit vier Beispielen</a><a href="app.html" data-i18n="hero.cta2">Eigene Zeilen prüfen</a></p>
+    <p class="fine"><span data-i18n="hero.fine">Musterbeispiel · Fiktive Daten</span></p>
+  </div>
+
+  <div class="stage-col">
+    <div class="stage" id="stage" role="group" aria-label="Drei Belege einer Lieferung Butter und die Gegenprobe" data-i18n-attr="aria-label:hero.stage">
+      <article class="sheet invoice" aria-labelledby="t-inv">
+        <div class="paper" aria-hidden="true"></div>
+        <header class="s-head"><h2 id="t-inv" data-i18n="doc.invoice">Rechnung</h2><p class="role" data-i18n="hero.roleInv">Weiß: was berechnet ist</p></header>
+        <p class="meta" data-i18n="hero.metaInv"><span>Molkerei Beispiel</span><span>Nr. R-118, erfunden</span></p>
+        <table>
+          <colgroup><col class="c1"><col class="c2"><col class="c3"><col></colgroup>
+          <thead><tr><th scope="col" data-i18n="col.item">Artikel</th><th scope="col" class="r" data-i18n="col.qty">Menge</th><th scope="col" class="r" data-i18n="hero.perKg">je&nbsp;kg</th><th scope="col" class="r" data-i18n="inv.net">Netto</th></tr></thead>
+          <tbody><tr data-qty="25" data-price="6.4" data-amount="160"><td data-i18n="item.butter">Butter</td><td class="r" data-fig="billed-qty">25&nbsp;kg</td><td class="r" data-fig="billed-price">6,40&nbsp;€</td><td class="r">160,00&nbsp;€</td></tr></tbody>
+        </table>
+        <dl class="inv-tot">
+          <dt data-i18n="inv.net">Netto</dt><dd data-role="inv-net" data-amount="160">160,00&nbsp;€</dd>
+          <dt data-i18n="inv.vat">MwSt. 7&nbsp;%</dt><dd data-role="inv-vat" data-amount="11.2">11,20&nbsp;€</dd>
+          <dt class="gross" data-i18n="inv.gross">Brutto</dt><dd class="gross" data-role="inv-gross" data-amount="171.2">171,20&nbsp;€</dd>
+        </dl>
+        <section class="gp-stamp" aria-labelledby="gp-h">
+          <p class="stamp-h"><b id="gp-h" data-i18n="hero.stamp">Gegenprobe</b><span data-i18n="hero.stampSub">netto, auf den Cent</span></p>
+          <dl>
+            <div><dt data-i18n="hero.billed">Berechnet</dt><dd data-role="billed-net" data-amount="160">160,00&nbsp;€</dd></div>
+            <div><dt data-i18n="hero.owed">Geschuldet laut Lieferschein und Bestellung <small>20&nbsp;kg × 6,10&nbsp;€</small></dt><dd data-role="owed-net" data-amount="122" data-qty="20" data-price="6.1"><span class="op">−</span>122,00&nbsp;€</dd></div>
+            <div class="res"><dt data-i18n="res.over">Zu viel berechnet</dt><dd><span class="sum over" id="result" data-role="overcharge" data-amount="38">38,00&nbsp;€<i aria-hidden="true"></i><i aria-hidden="true"></i></span></dd></div>
+          </dl>
+          <p class="split" data-i18n="hero.split">Menge <b class="over" data-diff="butter-quantity" data-amount="32">32,00&nbsp;€</b> und Preis <b class="over" data-diff="butter-price" data-amount="6">6,00&nbsp;€</b></p>
+        </section>
+        <p class="s-foot" data-i18n="hero.footInv">Original, an den Kunden</p>
+      </article>
+
+      <article class="sheet note" aria-labelledby="t-note">
+        <div class="paper" aria-hidden="true"></div>
+        <header class="s-head"><h2 id="t-note" data-i18n="doc.note">Lieferschein</h2><p class="role" data-i18n="hero.roleNote">Gelb: was ankam</p></header>
+        <p class="meta" data-i18n="hero.metaNote"><span>Molkerei Beispiel</span><span>Nr. L-118, erfunden</span></p>
+        <table>
+          <colgroup><col class="c1"><col></colgroup>
+          <thead><tr><th scope="col" data-i18n="col.item">Artikel</th><th scope="col" class="r" data-i18n="col.delivered">Geliefert</th></tr></thead>
+          <tbody><tr><td data-i18n="item.butter">Butter</td><td class="r"><span class="press" aria-hidden="true">25&nbsp;kg</span><span class="ring"><strong class="typed" data-fig="delivered-qty">20&nbsp;kg</strong><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M22 7C50 0 92 2 97 17C102 31 74 39 46 38C18 37 0 31 3 19C6 8 24 3 47 1"/></svg></span></td></tr></tbody>
+        </table>
+        <p class="check" data-qty="5" data-price="6.4" data-amount="32" data-diff="butter-quantity"><span class="what" data-i18n="calc.qty">Berechnet, nicht geliefert</span><span class="eq">5&nbsp;kg × 6,40&nbsp;€ = <b class="over">32,00&nbsp;€</b></span></p>
+        <p class="s-foot" data-i18n="hero.footNote">Ware erhalten, Unterschrift</p>
+      </article>
+
+      <article class="sheet order" aria-labelledby="t-order">
+        <div class="paper" aria-hidden="true"></div>
+        <header class="s-head"><h2 id="t-order" data-i18n="doc.order">Bestellung</h2><p class="role" data-i18n="hero.roleOrder">Grün: was vereinbart war</p></header>
+        <p class="meta" data-i18n="hero.metaOrder"><span>Ihre Kopie</span><span>Nr. B-118, erfunden</span></p>
+        <table>
+          <colgroup><col class="c1"><col class="c2"><col></colgroup>
+          <thead><tr><th scope="col" data-i18n="col.item">Artikel</th><th scope="col" class="r" data-i18n="col.ordered">Bestellt</th><th scope="col" class="r" data-i18n="hero.perKgAgreed">je&nbsp;kg, vereinbart</th></tr></thead>
+          <tbody><tr><td data-i18n="item.butter">Butter</td><td class="r">20&nbsp;kg</td><td class="r"><span class="press" aria-hidden="true">6,40&nbsp;€</span><span class="ring"><strong class="typed" data-fig="agreed-price">6,10&nbsp;€</strong><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M26 5C54 -1 93 4 97 19C100 32 70 39 44 37C17 35 -1 29 3 17C7 6 25 2 50 2"/></svg></span></td></tr></tbody>
+        </table>
+        <p class="check" data-qty="20" data-price="0.3" data-amount="6" data-diff="butter-price"><span class="what" data-i18n="calc.priceShort">Über dem vereinbarten Preis</span><span class="eq">20&nbsp;kg × 0,30&nbsp;€ = <b class="over">6,00&nbsp;€</b></span><span class="why" data-i18n="hero.why">Nur die gelieferten 20&nbsp;kg zählen.</span></p>
+        <p class="s-foot" data-i18n="hero.footOrder">Bestellt am Telefon, notiert</p>
+      </article>
+      <div class="ruler" aria-hidden="true"></div>
+    </div>
+    <p class="sr" id="status" aria-live="polite" data-own-format></p>
+  </div>
+</section>
+
+<hr class="perf wrap-perf" aria-hidden="true">
+
+<section class="how" id="so" aria-labelledby="how-h">
+  <div class="wrap">
+    <header class="sec-head caption">
+      <h2 id="how-h" data-i18n="how.h">So wird nachgerechnet</h2>
+      <p data-i18n="how.p">In drei Feldern, wie auf einem Prüfstempel für eingehende Rechnungen. Zwei davon füllt Nachgezählt aus, das dritte bleibt Ihres.</p>
+    </header>
+    <ol class="stamp">
+      <li>
+        <p class="field-label"><span class="field-no">1</span> <span data-i18n="how.1h">Sachlich richtig?</span></p>
+        <p data-i18n="how.1p">Jede Zeile der Rechnung wird neben den Lieferschein gelegt (ist alles angekommen?) und neben die Bestellung (war das der vereinbarte Preis?). Online tippen Sie die Zeilen selbst ein oder nehmen ein Beispiel.</p>
+        <p class="field-fill"><span class="chip" data-i18n="doc.invoice">Rechnung</span><span class="chip note" data-i18n="doc.note">Lieferschein</span><span class="chip order" data-i18n="doc.order">Bestellung</span></p>
+      </li>
+      <li>
+        <p class="field-label"><span class="field-no">2</span> <span data-i18n="how.2h">Rechnerisch richtig?</span></p>
+        <p data-i18n="how.2p">Feste Regeln rechnen auf den Cent nach. Sie finden Mengen über der Lieferung, Preise über dem vereinbarten und Summen, die nicht aufgehen. Für jede Regel gibt es einen geprüften Testfall. Fehlt ein Beleg, schreibt das Programm „von Hand prüfen“ und rät nichts.</p>
+        <p class="field-fill num" aria-hidden="true"><span class="fig">25</span><span class="fig">−&nbsp;20</span><span class="fig r">5</span></p>
+      </li>
+      <li>
+        <p class="field-label"><span class="field-no">3</span> <span data-i18n="how.3h">Zur Zahlung freigegeben</span></p>
+        <p data-i18n="how.3p">Dieses Feld füllen Sie aus. Jeder Befund steht mit seiner Rechnung da; ob Sie zahlen, kürzen oder nachfragen, entscheiden Sie. Den Briefentwurf an den Lieferanten passen Sie an und schicken ihn selbst.</p>
+        <p class="field-fill sign"><span data-i18n="how.sign">Datum, Zeichen</span></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="finds wrap" id="beispiele" aria-labelledby="ex-h">
+  <header class="sec-head">
+    <h2 id="ex-h" data-i18n="ex.h">Was es findet</h2>
+    <p data-i18n="ex.p">Vier Fälle aus erfundenen Beispielbelegen. Was die Rechnung behauptet, drückt sich auf die Kopie darunter durch; wo die Kopie etwas anderes sagt, steht der Unterschied. Jeder Betrag kommt aus dem Prüfprogramm, das auch die Demo rechnet.</p>
+  </header>
+  <ul class="fsets">
+    <li class="fset" data-component-of="hospitality-9-lines">
+      <p class="tag" data-i18n="state.over">Zu viel berechnet</p>
+      <h3 data-i18n="ex.qty.h">Menge bei Zitronen</h3>
+      <div class="plies">
+        <div class="ply invoice"><p class="ply-h" data-i18n="doc.invoice">Rechnung</p><p class="ply-l"><span data-i18n="item.lemons">Zitronen</span><span class="num">60 <span data-i18n="u.pcs">Stk</span> × 0,35&nbsp;€</span></p></div>
+        <div class="ply note"><p class="ply-h" data-i18n="doc.note">Lieferschein</p><p class="ply-l"><span data-i18n="item.lemons">Zitronen</span><span class="num"><span class="press" aria-hidden="true">60 <span data-i18n="u.pcs">Stk</span></span><strong class="typed ringed">48 <span data-i18n="u.pcs">Stk</span></strong></span></p></div>
+      </div>
+      <p class="calc" data-qty="12" data-price="0.35" data-amount="4.2" data-diff="zitronen-quantity"><span class="what" data-i18n="calc.qty">Berechnet, nicht geliefert</span><span class="num">12 <span data-i18n="u.pcs">Stk</span> × 0,35&nbsp;€ = <b class="over">4,20&nbsp;€</b></span></p>
+    </li>
+    <li class="fset" data-component-of="hospitality-9-lines">
+      <p class="tag" data-i18n="state.over">Zu viel berechnet</p>
+      <h3 data-i18n="ex.price.h">Preis bei Rinderhüfte</h3>
+      <div class="plies">
+        <div class="ply invoice"><p class="ply-h" data-i18n="doc.invoice">Rechnung</p><p class="ply-l"><span data-i18n="item.beef">Rinderhüfte</span><span class="num">8&nbsp;kg × 26,00&nbsp;€</span></p></div>
+        <div class="ply order"><p class="ply-h" data-i18n="doc.order">Bestellung</p><p class="ply-l"><span data-i18n="ex.agreedKg">vereinbart je kg</span><span class="num"><span class="press" aria-hidden="true">26,00&nbsp;€</span><strong class="typed ringed">24,50&nbsp;€</strong></span></p></div>
+      </div>
+      <p class="calc" data-qty="8" data-price="1.5" data-amount="12" data-diff="rinderhufte-price"><span class="what" data-i18n="calc.priceShort">Über dem vereinbarten Preis</span><span class="num">8&nbsp;kg × 1,50&nbsp;€ = <b class="over">12,00&nbsp;€</b></span></p>
+    </li>
+    <li class="fset" data-case="correct-invoice">
+      <p class="tag ok" data-i18n="state.ok">Stimmt</p>
+      <h3 data-i18n="ex.ok.h">Eine Rechnung, die stimmt</h3>
+      <div class="plies three">
+        <div class="ply invoice"><p class="ply-h" data-i18n="doc.invoice">Rechnung</p><p class="ply-l"><span data-i18n="item.butter">Butter</span><span class="num">20&nbsp;kg × 6,10&nbsp;€</span></p></div>
+        <div class="ply note"><p class="ply-h" data-i18n="doc.note">Lieferschein</p><p class="ply-l"><span data-i18n="col.delivered">Geliefert</span><span class="num"><span class="press" aria-hidden="true">20&nbsp;kg</span><strong class="typed">20&nbsp;kg</strong></span></p></div>
+        <div class="ply order"><p class="ply-h" data-i18n="doc.order">Bestellung</p><p class="ply-l"><span data-i18n="ex.agreedKg">vereinbart je kg</span><span class="num"><span class="press" aria-hidden="true">6,10&nbsp;€</span><strong class="typed">6,10&nbsp;€</strong></span></p></div>
+      </div>
+      <dl class="subtract small">
+        <div><dt data-i18n="claim.billed">Rechnung, wie berechnet</dt><dd data-role="billed-net" data-amount="122">122,00&nbsp;€</dd></div>
+        <div><dt data-i18n="ex.owed">Geschuldet</dt><dd><span class="op">−</span><span data-role="owed-net" data-amount="122">122,00&nbsp;€</span></dd></div>
+        <div class="res"><dt data-i18n="res.over">Zu viel berechnet</dt><dd><span class="sum" data-role="overcharge" data-amount="0">0,00&nbsp;€</span></dd></div>
+      </dl>
+    </li>
+    <li class="fset" data-case="unresolved-no-delivery-note">
+      <p class="tag hand" data-i18n="state.hand">Von Hand prüfen</p>
+      <h3 data-i18n="ex.hand.h">Ohne Lieferschein</h3>
+      <div class="plies">
+        <div class="ply invoice"><p class="ply-h" data-i18n="doc.invoice">Rechnung</p><p class="ply-l"><span data-i18n="item.butter">Butter</span><span class="num">20&nbsp;kg × 6,10&nbsp;€</span></p></div>
+        <div class="ply missing"><p class="ply-h" data-i18n="doc.note">Lieferschein</p><p class="ply-l"><span data-i18n="ev.missing">liegt nicht vor</span></p></div>
+      </div>
+      <dl class="subtract small">
+        <div><dt data-i18n="claim.billed">Rechnung, wie berechnet</dt><dd data-role="billed-net" data-amount="122">122,00&nbsp;€</dd></div>
+        <div><dt data-i18n="ex.owed">Geschuldet</dt><dd class="open" data-i18n="ex.hand.open">offen</dd></div>
+      </dl>
+      <p class="fset-note" data-i18n="ex.hand.say">Kein bestätigter Betrag und keine Reklamation, solange der Lieferschein fehlt. Wer nachzählt, braucht alle drei Belege.</p>
+    </li>
+  </ul>
+
+  <article class="rich" data-case="hospitality-9-lines" aria-labelledby="rich-h">
+    <div class="rich-sum">
+      <p class="tag" data-i18n="state.over">Zu viel berechnet</p>
+      <h3 id="rich-h" data-i18n="rich.h">Restaurant, eine Rechnung mit 9&nbsp;Zeilen</h3>
+      <p class="rich-say" data-i18n="rich.say">Diese Rechnung verlangt mehr, als geliefert und vereinbart war. Sie hat 5&nbsp;Abweichungen in 4&nbsp;Zeilen.</p>
+      <dl class="subtract">
+        <div><dt data-i18n="claim.billed">Rechnung, wie berechnet</dt><dd data-role="billed-net" data-amount="631.9">631,90&nbsp;€</dd></div>
+        <div><dt data-i18n="claim.owed">Geschuldet laut Lieferschein und Bestellung</dt><dd><span class="op">−</span><span data-role="owed-net" data-amount="521.7">521,70&nbsp;€</span></dd></div>
+        <div class="res"><dt data-i18n="res.over">Zu viel berechnet</dt><dd><span class="sum over" data-role="overcharge" data-amount="110.2">110,20&nbsp;€</span></dd></div>
+      </dl>
+      <ol class="diffs">
+        <li class="calc" data-qty="5" data-price="6.4" data-amount="32" data-diff="butter-quantity"><span class="what" data-i18n="d.butterQ">Butter, nicht geliefert</span><span class="num">5&nbsp;kg × 6,40&nbsp;€ = <b class="over">32,00&nbsp;€</b></span></li>
+        <li class="calc" data-qty="20" data-price="0.3" data-amount="6" data-diff="butter-price"><span class="what" data-i18n="d.butterP">Butter, Preis</span><span class="num">20&nbsp;kg × 0,30&nbsp;€ = <b class="over">6,00&nbsp;€</b></span></li>
+        <li class="calc" data-qty="8" data-price="1.5" data-amount="12" data-diff="rinderhufte-price"><span class="what" data-i18n="d.beefP">Rinderhüfte, Preis</span><span class="num">8&nbsp;kg × 1,50&nbsp;€ = <b class="over">12,00&nbsp;€</b></span></li>
+        <li class="calc" data-qty="12" data-price="0.35" data-amount="4.2" data-diff="zitronen-quantity"><span class="what" data-i18n="d.lemonQ">Zitronen, nicht geliefert</span><span class="num">12 <span data-i18n="u.pcs">Stk</span> × 0,35&nbsp;€ = <b class="over">4,20&nbsp;€</b></span></li>
+        <li class="calc" data-qty="2" data-price="28" data-amount="56" data-diff="parmesan-24-monate-quantity"><span class="what" data-i18n="d.parmQ">Parmesan, nicht auf dem Lieferschein</span><span class="num">2&nbsp;kg × 28,00&nbsp;€ = <b class="over">56,00&nbsp;€</b></span></li>
+      </ol>
+      <p class="cta"><a class="btn ghost" href="demo.html?fall=hospitality-9-lines" data-i18n="rich.cta">Im Detail in der Demo</a></p>
+    </div>
+    <section class="rich-sheet" aria-labelledby="rich-lines">
+      <header class="sheet-head"><h4 id="rich-lines" data-i18n="rich.lines">Alle Zeilen der Rechnung</h4><p class="form-no" data-i18n="rich.form">Rechnung · 9 Zeilen</p></header>
+      <ul class="rlines">
+        <li data-qty="25" data-price="6.4" data-amount="160"><span class="it" data-i18n="item.butter">Butter</span><span class="qp num">25 kg × 6,40&nbsp;€</span><span class="lt num">160,00&nbsp;€</span><span class="st off" data-i18n="st.off">weicht ab</span></li>
+        <li data-qty="12" data-price="3.2" data-amount="38.4"><span class="it" data-i18n="item.cream">Sahne 30&nbsp;%</span><span class="qp num">12 l × 3,20&nbsp;€</span><span class="lt num">38,40&nbsp;€</span><span class="st" data-i18n="st.ok">stimmt</span></li>
+        <li data-qty="8" data-price="26" data-amount="208"><span class="it" data-i18n="item.beef">Rinderhüfte</span><span class="qp num">8 kg × 26,00&nbsp;€</span><span class="lt num">208,00&nbsp;€</span><span class="st off" data-i18n="st.off">weicht ab</span></li>
+        <li data-qty="180" data-price="0.25" data-amount="45"><span class="it" data-i18n="item.eggs">Eier, Freiland</span><span class="qp num">180 <span data-i18n="u.pcs">Stk</span> × 0,25&nbsp;€</span><span class="lt num">45,00&nbsp;€</span><span class="st" data-i18n="st.ok">stimmt</span></li>
+        <li data-qty="25" data-price="1.2" data-amount="30"><span class="it" data-i18n="item.potatoes">Kartoffeln, festkochend</span><span class="qp num">25 kg × 1,20&nbsp;€</span><span class="lt num">30,00&nbsp;€</span><span class="st" data-i18n="st.ok">stimmt</span></li>
+        <li data-qty="60" data-price="0.35" data-amount="21"><span class="it" data-i18n="item.lemons">Zitronen</span><span class="qp num">60 <span data-i18n="u.pcs">Stk</span> × 0,35&nbsp;€</span><span class="lt num">21,00&nbsp;€</span><span class="st off" data-i18n="st.off">weicht ab</span></li>
+        <li data-qty="10" data-price="7.8" data-amount="78"><span class="it" data-i18n="item.water">Mineralwasser 12&nbsp;×&nbsp;0,75&nbsp;l</span><span class="qp num">10 <span data-i18n="u.crates">Kisten</span> × 7,80&nbsp;€</span><span class="lt num">78,00&nbsp;€</span><span class="st" data-i18n="st.ok">stimmt</span></li>
+        <li data-qty="2" data-price="28" data-amount="56"><span class="it" data-i18n="item.parmesan">Parmesan, 24 Monate</span><span class="qp num">2 kg × 28,00&nbsp;€</span><span class="lt num">56,00&nbsp;€</span><span class="st off" data-i18n="st.off">weicht ab</span></li>
+        <li data-qty="-3" data-price="1.5" data-amount="-4.5"><span class="it" data-i18n="item.deposit">Pfand&nbsp;Kiste (Rückgabe)</span><span class="qp num">−3 <span data-i18n="u.crates">Kisten</span> × 1,50&nbsp;€</span><span class="lt num">−4,50&nbsp;€</span><span class="st" data-i18n="st.return">Rückgabe</span></li>
+      </ul>
+      <p class="rtotal"><span data-i18n="rich.net">Netto laut Rechnung</span><b class="num">631,90&nbsp;€</b></p>
+    </section>
+  </article>
+</section>
+
+<section class="calc-sec wrap" id="rechner" aria-labelledby="calc-h">
+  <header class="sec-head form-title">
+    <h2 id="calc-h" data-i18n="calc.h">Ihre Annahmen, nachgerechnet</h2>
+    <p data-i18n="calc.p">Dieser Rechner kennt Ihren Betrieb nicht. Er rechnet nur mit Ihren eigenen Schätzungen. Die Beispielwerte sind neutral gewählt und keine Statistik.</p>
+  </header>
+  <form class="calculator" id="calculator" novalidate>
+    <fieldset>
+      <legend class="sr" data-i18n="calc.legend">Ihre Schätzungen</legend>
+      <p class="field-head" aria-hidden="true"><span data-i18n="calc.colQ">Annahme</span><span data-i18n="calc.est">Ihre Schätzung</span></p>
+      <div class="field"><label for="c-invoices"><span data-i18n="calc.in1">Rechnungen von Lieferanten im Monat</span></label><input id="c-invoices" name="invoices" type="number" inputmode="numeric" min="0" max="10000" step="1" value="30" aria-describedby="c-invoices-msg"><p class="field-msg" id="c-invoices-msg" role="alert" hidden></p></div>
+      <div class="field"><label for="c-checked"><span data-i18n="calc.in2">Davon heute gegen Lieferschein und Bestellung geprüft, in&nbsp;%</span></label><input id="c-checked" name="checkedPct" type="number" inputmode="numeric" min="0" max="100" step="1" value="25" aria-describedby="c-checked-msg"><p class="field-msg" id="c-checked-msg" role="alert" hidden></p></div>
+      <div class="field"><label for="c-minutes"><span data-i18n="calc.in3">Minuten für eine Prüfung von Hand</span></label><input id="c-minutes" name="minutes" type="number" inputmode="decimal" min="0" max="600" step="1" value="6" aria-describedby="c-minutes-msg"><p class="field-msg" id="c-minutes-msg" role="alert" hidden></p></div>
+      <div class="field"><label for="c-error"><span data-i18n="calc.in4">Anteil der Rechnungen mit einer Abweichung, in&nbsp;%</span></label><input id="c-error" name="errorPct" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="5" aria-describedby="c-error-msg"><p class="field-msg" id="c-error-msg" role="alert" hidden></p></div>
+      <div class="field"><label for="c-amount"><span data-i18n="calc.in5">Durchschnittlicher Betrag einer Abweichung, in&nbsp;€</span></label><input id="c-amount" name="avgAmount" type="number" inputmode="decimal" min="0" max="100000" step="0.5" value="15" aria-describedby="c-amount-msg"><p class="field-msg" id="c-amount-msg" role="alert" hidden></p></div>
+    </fieldset>
+    <div class="calc-out" id="calc-out" aria-live="polite">
+      <p class="out-label"><span class="slip-no" aria-hidden="true">A</span><span data-i18n="calc.o1">Abweichende Beträge im Monat, bei diesen Annahmen</span></p>
+      <p class="out-stale" id="o-stale" hidden></p>
+      <p class="out-range num"><output id="o-low" for="c-invoices c-checked c-error c-amount">17&nbsp;€</output> <span data-i18n="calc.to">bis</span> <output id="o-high" for="c-invoices c-error c-amount">23&nbsp;€</output></p>
+      <p class="out-year"><span data-i18n="calc.year">Im Jahr, zwölf Monate wie oben:</span> <output id="o-year" class="num">204&nbsp;€ – 276&nbsp;€</output></p>
+      <p class="out-time"><span data-i18n="calc.time">Alle Rechnungen von Hand zu prüfen, dauerte bei diesen Annahmen</span> <output id="o-time-all" class="num">3,0&nbsp;Std.</output> <span data-i18n="calc.time2">im Monat; heute sind es etwa</span> <output id="o-time-now" class="num">0,8&nbsp;Std.</output></p>
+      <p class="out-note" data-i18n="calc.note">Die untere Grenze zählt nur Abweichungen in Rechnungen, die heute niemand prüft. Die obere Grenze zählt alle, falls auch geprüfte Rechnungen etwas übersehen. Was Sie davon zurückbekommen, hängt von Ihren Lieferanten ab, und nachfragen müssen Sie selbst.</p>
+      <noscript><p class="out-note" data-i18n="calc.nojs">In diesem Browser sind Skripte ausgeschaltet. Darum zeigt der Rechner nur das Ergebnis der Beispielwerte.</p></noscript>
+    </div>
+  </form>
+</section>
+
+<section class="trust" id="vertrauen" aria-labelledby="trust-h">
+  <div class="wrap">
+    <header class="sec-head lead-head">
+      <h2 id="trust-h" data-i18n="trust.h">Was es nicht kann und wo Ihre Daten bleiben</h2>
+      <p data-i18n="trust.p">Nachgezählt rechnet nach und begründet jede Zahl. Es schickt nichts ab, bucht nichts und meldet sich bei keinem Lieferanten.</p>
+    </header>
+    <div class="trust-cols">
+      <div class="limits">
+        <h3 class="field-label" data-i18n="trust.notH">Noch nicht zuverlässig</h3>
+        <ul class="nots">
+          <li data-i18n="trust.n1">Gutschriften, die sich auf eine andere Lieferung beziehen</li>
+          <li data-i18n="trust.n2">Sammelrechnungen mit mehreren Lieferscheinen</li>
+          <li data-i18n="trust.n3">Rabatte und Skonto</li>
+          <li data-i18n="trust.n4">Preise je 100 Stück oder andere Preiseinheiten</li>
+          <li data-i18n="trust.n5">Belege aus Fotos oder Dateien lesen. Auf dieser Seite tippen Sie die Zeilen selbst ein.</li>
+        </ul>
+        <p class="limits-note" data-i18n="trust.nP">In solchen Fällen prüfen Sie von Hand.</p>
+      </div>
+      <div class="data">
+        <h3 class="field-label" data-i18n="trust.dataH">Wohin Ihre Daten gehen</h3>
+        <p class="stamp-mark" data-stamp data-i18n="trust.stamp">Bleibt im Browser</p>
+        <p data-i18n="trust.dataP">Die Demo und die Prüfung eigener Zeilen laufen vollständig in Ihrem Browser. Die Seite sendet nichts, setzt keine Cookies und nutzt keine Analysedienste. Gemerkte Preise und die Sprachwahl bleiben, wenn Sie sie speichern, im Browser auf Ihrem Gerät.</p>
+        <p><a href="impressum.html#datenschutz" data-i18n="trust.link">Datenschutz im Detail</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq wrap" id="fragen" aria-labelledby="faq-h">
+  <h2 id="faq-h" data-i18n="faq.h">Fragen</h2>
+  <div class="ledger-form">
+  <p class="ledger-head" aria-hidden="true"><span data-i18n="faq.colNo">Nr.</span><span data-i18n="faq.colQ">Frage und Antwort</span></p>
+  <dl class="ledger">
+    <div><dt><span class="nr num">1</span><span data-i18n="faq.1q">Kann ich Nachgezählt kaufen oder abonnieren?</span></dt><dd data-i18n="faq.1a">Nein. Es ist ein unabhängiges Experimentierprojekt und nicht kommerziell. Es gibt keine Preise, keine Anmeldung und kein Angebot.</dd></div>
+    <div><dt><span class="nr num">2</span><span data-i18n="faq.2q">Woher kommen die Beträge auf dieser Seite?</span></dt><dd data-i18n="faq.2a">Aus erfundenen Beispielbelegen. Die Beträge stehen fest im Text der Seite. Vor jeder Veröffentlichung wird ein Prüfprogramm von Hand gestartet. Es rechnet jeden Betrag mit denselben festen Regeln nach, die auch die Demo nutzt, und meldet jede Abweichung.</dd></div>
+    <div><dt><span class="nr num">3</span><span data-i18n="faq.3q">Kann ich eine eigene Rechnung prüfen?</span></dt><dd data-i18n="faq.3a">Ja, wenn Sie die Zeilen von Bestellung, Lieferschein und Rechnung selbst eintippen. Fotos oder Dateien liest die öffentliche Seite nicht.</dd></div>
+    <div><dt><span class="nr num">4</span><span data-i18n="faq.4q">Warum zählt der Preisaufschlag nur für die gelieferte Menge?</span></dt><dd data-i18n="faq.4a">Die nicht gelieferte Menge ist schon ganz als Mengenabweichung gezählt. Den Aufschlag auch darauf zu rechnen, hieße dieselben Kilo doppelt zu zählen.</dd></div>
+    <div><dt><span class="nr num">5</span><span data-i18n="faq.5q">Was heißt „von Hand prüfen“?</span></dt><dd data-i18n="faq.5a">Das Programm rät nicht. Fehlt ein Beleg, ist eine Zahl unleserlich oder passen die Einheiten nicht zusammen, nennt es keinen bestätigten Betrag und schreibt keine Reklamation, höchstens eine Rückfrage. Es zeigt, welche Zeile betroffen ist.</dd></div>
+    <div><dt><span class="nr num">6</span><span data-i18n="faq.6q">Netto oder brutto?</span></dt><dd data-i18n="faq.6a">Abweichungen werden netto gerechnet, auf den Cent. Mehrwertsteuer und Bruttobetrag stehen im Ergebnis so, wie sie auf der Rechnung stehen. Die Prüfung eigener Zeilen rechnet außerdem nach, ob die Summen der Rechnung aufgehen. Gehen sie nicht auf, gilt nichts als bestätigt, und der Brief ist eine Rückfrage.</dd></div>
+  </dl>
+  </div>
+</section>
+
+<section class="closing" id="schluss" aria-labelledby="close-h" data-closing-of="butter-simple">
+  <div class="c-in">
+    <h2 id="close-h"><span class="l" data-i18n="close.h1">Drei Belege.</span> <span class="l l2" data-i18n="close.h2">Eine Gegenprobe.</span></h2>
+    <div class="c-mid">
+      <div class="c-stamp" role="group" aria-label="Eingangsstempel" data-i18n-attr="aria-label:close.stamp">
+        <div><span class="lab" data-i18n="close.s1">Sachlich richtig?</span><span class="val" data-i18n="close.s1v">Geliefert <span data-fig="delivered-qty">20&nbsp;kg</span>, vereinbart <span data-fig="agreed-price">6,10&nbsp;€</span> je&nbsp;kg</span></div>
+        <div><span class="lab" data-i18n="close.s2">Rechnerisch richtig?</span><span class="val" data-i18n="close.s2v">Geschuldet laut Lieferschein und Bestellung <b data-role="owed-net" data-amount="122">122,00&nbsp;€</b></span></div>
+        <div><span class="lab" data-i18n="close.s3">Zur Zahlung frei</span><span class="empty" data-i18n="close.s3v">Datum, Zeichen: Ihr Feld</span></div>
+      </div>
+      <div class="c-act">
+        <p class="lead" data-i18n="close.lead">Zeile für Zeile, auf den Cent. Ob Sie zahlen, kürzen oder nachfragen, entscheiden Sie.</p>
+        <div class="cta"><a class="btn" href="app.html" data-i18n="hero.cta2">Eigene Zeilen prüfen</a></div>
+        <p class="links"><a href="demo.html" data-i18n="hero.cta">Demo mit vier Beispielen</a></p>
+      </div>
+    </div>
+    <div class="c-low">
+      <section class="who" id="fuer-wen" aria-labelledby="who-h">
+        <h2 id="who-h" class="field-label" data-i18n="who.h">Für wen</h2>
+        <p class="who-p" data-i18n="who.p">Für Bäckereien, Cafés, Restaurants und Caterer, also für Betriebe, die mehrmals in der Woche Ware annehmen. Mehl und Butter kommen früh am Morgen, Fleisch nach Kilo, Getränke mit Pfand. Der Lieferschein wird an der Tür unterschrieben, die Rechnung kommt Tage später, und die Bestellung steht irgendwo dazwischen, im Telefon oder in einer Mail.</p>
+      </section>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site"><div class="wrap">
+  <div>
+    <img src="brand/wordmark-plain.svg" alt="Nachgezählt" width="120" height="22">
+    <p><strong data-i18n="notice.a">Ein unabhängiges Experimentierprojekt.</strong> <span data-i18n="foot.p">Nicht kommerziell. Alle Beispiele haben erfundene Zahlen; keine echte Rechnung, kein echter Lieferant.</span></p>
+  </div>
+  <nav aria-label="Fußzeile" data-i18n-attr="aria-label:foot.nav">
+    <a href="demo.html" data-i18n="foot.demo">Demo mit Beispielen</a>
+    <a href="app.html" data-i18n="foot.app">Eigene Zeilen prüfen</a>
+    <a href="impressum.html" data-i18n="foot.imp">Impressum und Datenschutz</a>
+    <a href="?lang=en" hreflang="en" lang="en" data-lang-switch>English</a>
+  </nav>
+</div></footer>
+<script type="module" src="i18n.js"></script>
+<script type="module" src="landing.js"></script>
+</body>
+</html>

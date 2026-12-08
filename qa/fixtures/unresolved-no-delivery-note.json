@@ -1,0 +1,41 @@
+{
+  "input": {
+    "lines": [
+      {
+        "item": "Butter",
+        "orderUnit": "kg",
+        "deliveryUnit": null,
+        "invoiceUnit": "kg",
+        "orderedQty": 20,
+        "agreedPrice": 6.1,
+        "deliveredQty": null,
+        "billedQty": 20,
+        "billedPrice": 6.1,
+        "vatRate": 0.07
+      }
+    ],
+    "invoice": {
+      "net": 122,
+      "vat": 8.54,
+      "gross": 130.54
+    }
+  },
+  "engineResult": {
+    "status": "check by hand",
+    "overcharge": 0,
+    "quantityOvercharge": 0,
+    "priceOvercharge": 0,
+    "invoiceMathsOk": true,
+    "linesToCheckByHand": 1,
+    "pricesFromMemory": 0,
+    "pricesToRemember": ""
+  },
+  "engineFindings": [
+    {
+      "item": "Butter",
+      "kind": "by hand",
+      "text": "Butter: there is no delivery note. Check this line by hand.",
+      "textDe": "Butter: es liegt kein Lieferschein vor. Bitte prüfen."
+    }
+  ]
+}

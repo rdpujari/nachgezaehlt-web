@@ -1,0 +1,161 @@
+{
+  "input": {
+    "lines": [
+      {
+        "item": "Butter",
+        "orderUnit": "kg",
+        "deliveryUnit": "kg",
+        "invoiceUnit": "kg",
+        "orderedQty": 20,
+        "agreedPrice": 6.1,
+        "deliveredQty": 20,
+        "billedQty": 25,
+        "billedPrice": 6.4,
+        "vatRate": 0.07
+      },
+      {
+        "item": "Sahne 30 %",
+        "orderUnit": "l",
+        "deliveryUnit": "l",
+        "invoiceUnit": "l",
+        "orderedQty": 12,
+        "agreedPrice": 3.2,
+        "deliveredQty": 12,
+        "billedQty": 12,
+        "billedPrice": 3.2,
+        "vatRate": 0.07
+      },
+      {
+        "item": "Rinderhüfte",
+        "orderUnit": "kg",
+        "deliveryUnit": "kg",
+        "invoiceUnit": "kg",
+        "orderedQty": 8,
+        "agreedPrice": 24.5,
+        "deliveredQty": 8,
+        "billedQty": 8,
+        "billedPrice": 26,
+        "vatRate": 0.07
+      },
+      {
+        "item": "Eier, Freiland",
+        "orderUnit": "Stk",
+        "deliveryUnit": "Stk",
+        "invoiceUnit": "Stk",
+        "orderedQty": 180,
+        "agreedPrice": 0.25,
+        "deliveredQty": 180,
+        "billedQty": 180,
+        "billedPrice": 0.25,
+        "vatRate": 0.07
+      },
+      {
+        "item": "Kartoffeln, festkochend",
+        "orderUnit": "kg",
+        "deliveryUnit": "kg",
+        "invoiceUnit": "kg",
+        "orderedQty": 25,
+        "agreedPrice": 1.2,
+        "deliveredQty": 25,
+        "billedQty": 25,
+        "billedPrice": 1.2,
+        "vatRate": 0.07
+      },
+      {
+        "item": "Zitronen",
+        "orderUnit": "Stk",
+        "deliveryUnit": "Stk",
+        "invoiceUnit": "Stk",
+        "orderedQty": 60,
+        "agreedPrice": 0.35,
+        "deliveredQty": 48,
+        "billedQty": 60,
+        "billedPrice": 0.35,
+        "vatRate": 0.07
+      },
+      {
+        "item": "Mineralwasser 12 × 0,75 l",
+        "orderUnit": "Kiste",
+        "deliveryUnit": "Kiste",
+        "invoiceUnit": "Kiste",
+        "orderedQty": 10,
+        "agreedPrice": 7.8,
+        "deliveredQty": 10,
+        "billedQty": 10,
+        "billedPrice": 7.8,
+        "vatRate": 0.19
+      },
+      {
+        "item": "Parmesan, 24 Monate",
+        "orderUnit": "kg",
+        "deliveryUnit": null,
+        "invoiceUnit": "kg",
+        "orderedQty": 2,
+        "agreedPrice": 28,
+        "deliveredQty": 0,
+        "billedQty": 2,
+        "billedPrice": 28,
+        "vatRate": 0.07
+      },
+      {
+        "item": "Pfand Kiste (Rückgabe)",
+        "orderUnit": "Kiste",
+        "deliveryUnit": "Kiste",
+        "invoiceUnit": "Kiste",
+        "orderedQty": null,
+        "agreedPrice": null,
+        "deliveredQty": null,
+        "billedQty": -3,
+        "billedPrice": 1.5,
+        "vatRate": 0.19
+      }
+    ],
+    "invoice": {
+      "net": 631.9,
+      "vat": 53.06,
+      "gross": 684.96
+    }
+  },
+  "engineResult": {
+    "status": "overcharged",
+    "overcharge": 110.2,
+    "quantityOvercharge": 92.2,
+    "priceOvercharge": 18,
+    "invoiceMathsOk": true,
+    "linesToCheckByHand": 0,
+    "pricesFromMemory": 0,
+    "pricesToRemember": ""
+  },
+  "engineFindings": [
+    {
+      "item": "Butter",
+      "kind": "quantity",
+      "text": "Butter: 25 kg billed, 20 kg delivered. 32,00 € too much.",
+      "textDe": "Butter: 25 kg berechnet, laut Lieferschein 20 kg geliefert. Differenz 32,00 € netto."
+    },
+    {
+      "item": "Butter",
+      "kind": "price",
+      "text": "Butter: 6,40 € per kg billed, 6,10 € agreed. 6,00 € too much.",
+      "textDe": "Butter: 6,40 € pro kg berechnet, vereinbart waren 6,10 €. Differenz 6,00 € netto."
+    },
+    {
+      "item": "Rinderhüfte",
+      "kind": "price",
+      "text": "Rinderhüfte: 26,00 € per kg billed, 24,50 € agreed. 12,00 € too much.",
+      "textDe": "Rinderhüfte: 26,00 € pro kg berechnet, vereinbart waren 24,50 €. Differenz 12,00 € netto."
+    },
+    {
+      "item": "Zitronen",
+      "kind": "quantity",
+      "text": "Zitronen: 60 Stk billed, 48 Stk delivered. 4,20 € too much.",
+      "textDe": "Zitronen: 60 Stk berechnet, laut Lieferschein 48 Stk geliefert. Differenz 4,20 € netto."
+    },
+    {
+      "item": "Parmesan, 24 Monate",
+      "kind": "quantity",
+      "text": "Parmesan, 24 Monate: 2 kg billed, 0 kg delivered. 56,00 € too much.",
+      "textDe": "Parmesan, 24 Monate: 2 kg berechnet, laut Lieferschein 0 kg geliefert. Differenz 56,00 € netto."
+    }
+  ]
+}

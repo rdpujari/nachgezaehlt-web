@@ -1,0 +1,141 @@
+/* Nachgezählt: shared tokens, type, header, footer and the paper components.
+   The palette is the multi-part form set: white original (Rechnung), canary copy (Lieferschein),
+   green copy (Bestellung). Red is used only on amounts billed too much. */
+@font-face{font-family:"Schibsted NZ";src:url(../fonts/schibsted-nz.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Archivo NZ";src:url(../fonts/archivo-nz.woff2) format("woff2");font-weight:500 700;font-display:swap}
+
+:root{
+  --paper:#F6F4EE;      /* page ground: warm office paper */
+  --white:#FFFFFF;      /* Rechnung */
+  --canary:#F3E27A;     /* Lieferschein */
+  --canary-sheet:#F6E895;
+  --green:#D3E6C6;      /* Bestellung */
+  --ink:#17150F;
+  --ink-2:#4A4535;      /* 8,6:1 on paper, 7,3:1 on canary */
+  --hair:rgba(23,21,15,.16);
+  --over:#9E1B24;       /* only amounts billed too much */
+  --carbon:#2E3A66;     /* carbon impressions, decorative only */
+  --display:"Archivo NZ","Arial Narrow",system-ui,sans-serif;
+  --text:"Schibsted NZ",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1240px;
+  --pad:40px;
+  --ease-paper:cubic-bezier(.2,.75,.25,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px;scroll-padding-bottom:24px}
+.i18n-wait body{visibility:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--text);text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:620;line-height:1.02;letter-spacing:-.01em;margin:0}
+/* Archivo NZ is cut at wdth 88 (qa/build-fonts.py): the h1 sets tight, as in the approved composition */
+h1{letter-spacing:-.028em;line-height:.94}
+h2,h3{text-wrap:balance}
+p{margin:0}
+.num,.tnum{font-variant-numeric:tabular-nums}
+.num{white-space:nowrap}
+.over{color:var(--over)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:12px;top:-100px;z-index:50;background:var(--ink);color:#fff;padding:12px 16px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+
+
+/* header */
+header.site{border-bottom:1.5px solid var(--ink)}
+header.site .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
+.mark{display:inline-flex;align-items:center;min-height:44px;margin-right:auto;text-decoration:none}
+.mark img{height:38px;width:auto}
+nav.main{display:flex;align-items:center;gap:4px}
+nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:16px;font-weight:500;text-decoration:none}
+nav.main a:hover{text-decoration:underline}
+nav.main a[aria-current]{box-shadow:inset 0 -3px 0 var(--ink)}
+.lang{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 10px;border:1.5px solid var(--ink);font-size:14px;font-weight:700;letter-spacing:.06em;text-decoration:none}
+.lang:hover{background:rgba(23,21,15,.07)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:2px solid var(--ink);background:var(--ink);color:#fff;font:600 17px/1.1 var(--text);text-decoration:none;cursor:pointer;border-radius:0;transition:background-color .15s,transform .12s}
+.btn:hover{background:#38342a;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:rgba(23,21,15,.07)}
+.btn.small{min-height:44px;padding:0 16px;font-size:16px}
+
+/* chips and state tags: each document keeps its paper colour */
+.chip{display:inline-block;min-width:104px;text-align:center;font-size:14px;font-weight:600;line-height:1.2;padding:4px 8px;border:1.5px solid var(--ink);background:var(--white);white-space:nowrap}
+.chip.note{background:var(--canary)}
+.chip.order{background:var(--green)}
+.chip.missing{background:var(--white);border-style:dashed}
+/* the perforation: where one form is torn from the next */
+.perf{height:9px;border:0;margin:0;background:radial-gradient(circle,var(--ink) 1.3px,transparent 1.8px) 0 50%/9px 9px repeat-x;opacity:.55}
+.tag{display:inline-block;font-size:15px;font-weight:700;line-height:1.2;padding:6px 10px;border:1.5px solid var(--ink);background:var(--white)}
+.tag.ok{background:var(--white)}
+.tag.hand{border-style:dashed}
+
+/* the Summenstrich: a double rule under a checked total */
+.sum{border-bottom:5px double var(--ink);padding-bottom:2px}
+
+/* subtraction block (billed − owed = too much). Each row is one element, so the rule above the result
+   runs as one unbroken line under both the label and the figure. */
+.subtract{margin:0;font-variant-numeric:tabular-nums}
+.subtract > div{display:flex;justify-content:space-between;align-items:baseline;gap:4px 20px;padding:8px 0}
+.subtract dt{color:var(--ink-2);font-size:15px;min-width:0}
+.subtract dd{margin:0;text-align:right;font-weight:700;font-size:20px;white-space:nowrap}
+.subtract .op{display:inline-block;width:1.1em;text-align:left;font-weight:500;color:var(--ink-2)}
+.subtract > .res{border-top:1.5px solid var(--ink);margin-top:2px;padding-top:12px}
+.subtract .res dd{font:620 34px/1 var(--display)}
+.subtract .res dd span.sum{display:inline-block}
+
+/* carbon: a figure the sheet above pressed through onto this copy. Blue-black, a little off register. */
+.press{display:inline-block;margin-right:12px;color:rgba(46,58,102,.8);text-shadow:.5px .3px 0 rgba(46,58,102,.2);transform:translate(2px,-2px) rotate(-1.2deg);font-weight:500;letter-spacing:.03em;user-select:none}
+/* the form set, shared by the landing page and the result sheet: plies of the three documents, a figure
+   pressed through from the sheet above, a ring on the difference (dashed: a person checks), the arithmetic row */
+.typed{font-weight:700;color:var(--ink)}
+.calc{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 16px;border-top:1.5px solid var(--ink);padding-top:9px;margin-top:10px;font-size:17px}
+.calc .what{font-size:15px;color:var(--ink-2)}
+.calc b{font-weight:700}
+.plies{position:relative;margin-bottom:4px}
+.ply{position:relative;padding:9px 16px 11px;border:1px solid rgba(23,21,15,.22);box-shadow:0 8px 18px -14px rgba(23,21,15,.4)}
+.ply + .ply{margin-top:-4px;margin-left:18px}
+.ply + .ply + .ply{margin-left:36px}
+.ply.invoice{background:var(--white);z-index:3}
+.ply.note{background:var(--canary-sheet);z-index:2}
+.ply.order{background:var(--green);z-index:1}
+.ply.note + .ply.order{z-index:1}
+.ply.missing{background:transparent;border:1.5px dashed var(--ink);box-shadow:none;z-index:1;color:var(--ink-2)}
+.ply-h{font:700 13px/1.2 var(--text);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin-bottom:4px}
+.ply.missing .ply-h{color:var(--ink)}
+.ply-l{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:17px}
+.ply-l > span:first-child{min-width:0}
+.ringed{display:inline-block;padding:0 7px;margin:-1px -2px;border:1.5px solid var(--ink);border-radius:999px}
+.ringed.hand{border-style:dashed}
+/* footer */
+footer.site{border-top:1.5px solid var(--ink);margin-top:0;padding:36px 0 48px;font-size:15px;color:var(--ink-2)}
+footer.site .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:start}
+footer.site img{height:22px;width:auto;margin-bottom:14px}
+footer.site p{max-width:62ch}
+footer.site p + p{margin-top:8px}
+footer.site nav{display:flex;flex-direction:column;align-items:flex-start}
+footer.site nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
+
+@media (max-width:980px){
+  nav.main a.opt{display:none}
+}
+@media (max-width:640px){
+  :root{--pad:18px}
+  header.site .wrap{gap:10px;min-height:64px}
+  .mark img{height:30px}
+  nav.main a.btn{padding:0 14px}
+  footer.site .wrap{grid-template-columns:1fr}
+  .subtract .res dd{font-size:28px}
+  .ply{padding:8px 12px 10px}
+  .ply + .ply{margin-left:10px}
+  .ply + .ply + .ply{margin-left:20px}
+  .ply-l{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:0s!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}

@@ -1,0 +1,25 @@
+/* Impressum and privacy: a plain document page. */
+.legal{max-width:880px;padding-top:56px;padding-bottom:88px}
+.legal h1{font-size:clamp(36px,4vw,52px);margin-bottom:36px}
+.legal h2{font-size:28px;padding-top:16px;border-top:1.5px solid var(--ink);margin:40px 0 16px}
+.legal section:first-of-type h2{margin-top:0}
+.legal p,.legal address{margin:0 0 12px;max-width:66ch}
+.legal address{font-style:normal}
+.legal a{display:inline-flex;align-items:center;min-height:44px}
+.legal mark{background:transparent;color:var(--ink);border:1.5px dashed var(--ink);padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.terms{margin:0;display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 32px}
+.terms dt{font-weight:700;padding:14px 0;border-top:1px solid var(--hair)}
+.terms dd{margin:0;padding:14px 0;border-top:1px solid var(--hair);max-width:66ch}
+@media (max-width:640px){
+  .legal{padding-top:36px}
+  .terms{grid-template-columns:1fr}
+  .terms dd{border-top:0;padding-top:0}
+}
+/* 404: the same paper, one large figure in carbon ink (a total it is not, so no double rule) */
+.missing-page .field-no-404{display:inline-block;font:620 96px/1 var(--display);color:var(--carbon);margin-bottom:20px}
+.missing-page h1{margin-bottom:24px}
+.nf-plies{max-width:480px;margin:0 0 28px}
+.nf-plies .ply-l .num{display:inline-flex;align-items:baseline}
+.go{list-style:none;margin:16px 0 0;padding:0;border-top:1.5px solid var(--ink);max-width:480px}
+.go li{border-bottom:1px solid var(--hair)}
+.go a{display:flex;min-height:48px;align-items:center;font-weight:600}
