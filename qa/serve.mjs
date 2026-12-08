@@ -25,6 +25,12 @@ export function start(port = 4173) {
     const file = normalize(join(site, path));
     const headers = {};
     for (const r of rules) if (r.re.test(path)) for (const h of r.headers) headers[h.key] = h.value;
+    // Vercel serves its Web Analytics script at this address in production; locally an empty script stands in,
+    // so the pages load exactly as they do live, without counting anything.
+    if (path === "/_vercel/insights/script.js") {
+      res.writeHead(200, { ...headers, "Content-Type": "text/javascript; charset=utf-8", "Content-Length": 0 });
+      return res.end();
+    }
     if (!file.startsWith(site) || !existsSync(file) || !statSync(file).isFile()) {
       res.writeHead(404, { ...headers, "Content-Type": "text/plain" });
       return res.end("not found");

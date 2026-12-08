@@ -20,8 +20,8 @@ const LABEL = { de: "Musterbeispiel · Fiktive Daten", en: "Illustrative example
 const MAIL = "pujarirohitdutt@gmail.com";
 const ADDRESS = ["Rohit Pujari", "Bahnstr. 13", "91058 Erlangen"];
 // Filled entries (8 Dec 2026): hosting and mail provider must be named; no placeholder may remain.
-const FILLED = { de: ["Vercel Inc.", "Google Ireland Limited", "Bayerische Landesamt für Datenschutzaufsicht"],
-  en: ["Vercel Inc.", "Google Ireland Limited", "Bavarian State Office for Data Protection Supervision"] };// A file input is allowed only for the price-memory file (.json); documents (images, e-invoices, text) are not read.
+const FILLED = { de: ["Vercel Inc.", "Google Ireland Limited", "Bayerische Landesamt für Datenschutzaufsicht", "Vercel Web Analytics"],
+  en: ["Vercel Inc.", "Google Ireland Limited", "Bavarian State Office for Data Protection Supervision", "Vercel Web Analytics"] };// A file input is allowed only for the price-memory file (.json); documents (images, e-invoices, text) are not read.
 // A mail link with an address and a subject is a sign-up; the complaint letter opens the mail program with no address.
 const FORBIDDEN = /type="file"(?![^>]*accept="\.json,application\/json")|mailto:[^"?`]+\?subject|data-interest|Register interest|Interesse bekunden|Pilot(phase)? anmelden|sign up for|Preis(e)? ab|€\s*\/\s*Monat|per month plan|Read the papers|Rewrite with AI|Mit KI umschreiben/i;
 

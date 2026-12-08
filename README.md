@@ -43,7 +43,7 @@ When a line cannot be compared honestly, for example with no delivery note, or k
 
 ## Privacy
 
-The public site reads no documents and uses no AI service. Everything is calculated in the browser and nothing you type is sent anywhere. There are no cookies, no analytics and no third-party requests; the Content Security Policy in [`vercel.json`](vercel.json) only allows the site's own files. The price memory and the language choice are kept in your browser's local storage, and only when you use them.
+The public site reads no documents and uses no AI service. Everything is calculated in the browser and nothing you type is sent anywhere. There are no cookies and no third-party requests; the Content Security Policy in [`vercel.json`](vercel.json) only allows the site's own files. Page views are counted with Vercel Web Analytics, which records the page address, the referring page, the country and the device type, but nothing you type. The price memory and the language choice are kept in your browser's local storage, and only when you use them.
 
 ## Built with
 
