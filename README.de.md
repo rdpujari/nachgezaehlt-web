@@ -26,24 +26,34 @@ Prüft eine Lieferantenrechnung gegen Lieferschein und Bestellung und zeigt auf 
   <img src="docs/hero.webp" width="800" alt="Die Startseite: Rechnung, Lieferschein und Bestellung liegen nebeneinander auf einer Linie. Die Rechnung berechnet 25 kg Butter zu 6,40 €, auf dem Lieferschein sind 20 kg geliefert eingekreist, auf der Bestellung 6,10 € vereinbart. Die Gegenprobe auf der Rechnung: berechnet 160,00 €, geschuldet 122,00 €, zu viel berechnet 38,00 €.">
 </p>
 
-## Was es macht
+## Das Problem
 
-Eine Bäckerei bestellt 20 kg Butter zu 6,10 € je kg. Der Fahrer bringt 20 kg, der Lieferschein wird an der Tür unterschrieben. Eine Woche später kommt die Rechnung über 25 kg zu 6,40 €. Niemand hat Zeit, drei Belege nebeneinanderzulegen, also wird die Rechnung bezahlt.
+Bäckereien, Cafés, Restaurants und Caterer nehmen mehrmals in der Woche Ware an. Mehl und Butter kommen früh am Morgen, Fleisch nach Kilo, Getränke mit Pfand. Der Lieferschein wird an der Tür unterschrieben, die Rechnung kommt Tage später, und die Bestellung steht irgendwo dazwischen, im Telefon oder in einer Mail. Für eine Lieferung gibt es also drei Belege, und niemand hat Zeit, sie nebeneinanderzulegen. Berechnet die Rechnung mehr, als ankam, oder einen höheren Preis als vereinbart, merkt das niemand, solange keiner die drei vergleicht.
 
-Nachgezählt legt sie nebeneinander:
+Ein Beispiel: Eine Bäckerei bestellt 20 kg Butter zu 6,10 € je kg. Der Fahrer bringt 20 kg, der Lieferschein wird an der Tür unterschrieben. Eine Woche später kommt die Rechnung über 25 kg zu 6,40 €. Bezahlt die Bäckerei sie, zahlt sie netto 38,00 € zu viel.
 
-| | |
+## Die Lösung
+
+In vielen Betrieben bekommt eine eingehende Rechnung vor der Zahlung einen Prüfstempel mit drei Feldern. Die ersten beiden füllt Nachgezählt aus, das dritte bleibt beim Betrieb.
+
+1. Sachlich richtig? Jede Zeile der Rechnung wird neben den Lieferschein gelegt (ist alles angekommen?) und neben die Bestellung (war das der vereinbarte Preis?). Auf der Website tippen Sie die Zeilen selbst ein oder nehmen ein Beispiel.
+2. Rechnerisch richtig? Feste Regeln rechnen jeden Betrag auf den Cent nach und zeigen den Rechenweg. Sie prüfen auch, ob die Summen der Rechnung (netto, MwSt., brutto) aufgehen. Fehlt ein Beleg oder passen die Einheiten nicht zusammen, steht dort „Von Hand prüfen“. Die Seite rät nie eine Zahl, deshalb wird für den Teil, der sich nicht beurteilen lässt, kein Betrag bestätigt.
+3. Zur Zahlung freigegeben? Jeder Befund steht mit seiner Rechnung da, und ob gezahlt, gekürzt oder nachgefragt wird, entscheidet der Betrieb. Den Brief an den Lieferanten entwirft die Seite, anpassen und abschicken muss ihn der Betrieb selbst. Gehen die Summen nicht auf oder bleibt eine Zeile zum Prüfen von Hand, gilt nichts als bestätigt, und der Brief ist nur eine Rückfrage.
+
+Für die Butter-Rechnung heißt das:
+
+| Butter | Netto |
 |---|---|
 | Berechnet | 25 kg × 6,40 € = 160,00 € |
 | Geschuldet für das, was ankam, zum vereinbarten Preis | 20 kg × 6,10 € = 122,00 € |
 | Zu viel berechnet | **38,00 €** |
 
-Die 38,00 € haben zwei Gründe, die ein Lieferant nachprüfen kann: 5 kg, die nie ankamen (32,00 €), und 0,30 € je kg über dem vereinbarten Preis auf die 20 kg, die ankamen (6,00 €). Ob beim Lieferanten nachgefragt wird, entscheidet der Betrieb. Den Brief dazu entwirft die Seite.
+Die 38,00 € haben zwei Gründe, die ein Lieferant nachprüfen kann: 5 kg, die nie ankamen (32,00 €), und 0,30 € je kg über dem vereinbarten Preis auf die 20 kg, die ankamen (6,00 €). Der Aufschlag zählt nur für die 20 gelieferten kg, weil die 5 fehlenden kg schon voll als Mengenabweichung zählen.
 
-Lässt sich eine Zeile nicht ehrlich vergleichen, etwa weil der Lieferschein fehlt oder ein Beleg in Kilogramm und ein anderer in Kisten zählt, steht dort „Von Hand prüfen“, und für den Teil, der sich nicht beurteilen lässt, gibt es keinen Betrag, denn die Seite rät nie eine Zahl.
+Noch nicht zuverlässig sind Gutschriften, die sich auf eine andere Lieferung beziehen, Sammelrechnungen mit mehreren Lieferscheinen, Rabatte und Skonto, Preise je 100 Stück oder andere Preiseinheiten sowie das Lesen von Belegen aus Fotos oder Dateien. In solchen Fällen prüfen Sie von Hand.
 
 > [!NOTE]
-> Nachgezählt ist ein unabhängiges, nicht kommerzielles Experiment und keine Finanz- oder Rechtsberatung. Alle Beispiele haben erfundene Zahlen. Keine echte Rechnung und kein echter Lieferant kommen vor. Die Seite liest keine Dokumente: Sie tippen die Zeilen selbst ein.
+> Nachgezählt ist ein unabhängiges, nicht kommerzielles Experiment und keine Finanz- oder Rechtsberatung. Alle Beispiele haben erfundene Zahlen. Keine echte Rechnung und kein echter Lieferant kommen vor.
 
 ## Ausprobieren
 

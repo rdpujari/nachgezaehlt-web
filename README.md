@@ -26,28 +26,38 @@ Checks a supplier invoice against the delivery note and the order, and shows to 
   <img src="docs/hero.webp" width="800" alt="The landing page in German. Invoice, delivery note and order lie side by side on one line. The invoice bills 25 kg of butter at 6,40 €, the delivery note circles 20 kg delivered, the order circles 6,10 € agreed. The check on the invoice reads: billed 160,00 €, owed 122,00 €, billed too much 38,00 €.">
 </p>
 
-## What it does
+## The problem
 
-A bakery orders 20 kg of butter at 6,10 € per kg. The driver brings 20 kg and the delivery note is signed at the door. A week later the invoice arrives for 25 kg at 6,40 €. Nobody has time to lay three papers side by side, so the invoice gets paid.
+Bakeries, cafés, restaurants and caterers take in goods several times a week. Flour and butter come early in the morning, meat by the kilo, drinks with a deposit. The delivery note is signed at the door, the invoice arrives days later, and the order was a phone call or an email. That makes three papers for one delivery, and nobody has time to lay them side by side. If the invoice bills more than arrived, or a higher price than was agreed, nobody notices unless someone compares the three.
 
-Nachgezählt lays them side by side:
+An example: a bakery orders 20 kg of butter at 6,10 € per kg. The driver brings 20 kg and the delivery note is signed at the door. A week later the invoice arrives for 25 kg at 6,40 €. If the bakery pays it, it pays 38,00 € net too much.
 
-| | |
+## The solution
+
+In many German businesses an incoming invoice gets an approval stamp with three fields before it is paid. Nachgezählt fills in the first two, and the third is left to the owner.
+
+1. Goods and prices correct? Each invoice line is laid next to the delivery note (did it all arrive?) and next to the order (was that the agreed price?). On the site you type the lines in yourself or pick an example.
+2. Arithmetic correct? Fixed rules work out every amount to the cent and show the working. They also test whether the invoice totals (net, VAT and gross) add up. If a paper is missing or the units do not match, the line is marked "Check by hand" ("Von Hand prüfen" on the German site), and no amount is confirmed for the part that cannot be judged, because the site never guesses a figure.
+3. Approved for payment? Every finding comes with its arithmetic, and the owner decides whether to pay, deduct or ask. The site drafts a letter to the supplier in German, and adapting and sending it is up to the owner. If the totals do not add up or a line is left to check by hand, nothing counts as confirmed and the letter only asks.
+
+For the butter invoice, the result is:
+
+| Butter | Net |
 |---|---|
 | Billed | 25 kg × 6,40 € = 160,00 € |
 | Owed for what arrived, at the agreed price | 20 kg × 6,10 € = 122,00 € |
 | Billed too much | **38,00 €** |
 
-The 38,00 € splits into two reasons a supplier can check: 5 kg that never arrived (32,00 €) and 0,30 € per kg above the agreed price on the 20 kg that did (6,00 €). The owner decides whether to ask the supplier about it, and the site drafts the letter.
+The 38,00 € splits into two reasons a supplier can check: 5 kg that never arrived (32,00 €) and 0,30 € per kg above the agreed price on the 20 kg that did (6,00 €). The surcharge counts only on the 20 kg delivered, because the 5 missing kilos are already counted in full.
 
-When a line cannot be compared honestly, for example because there is no delivery note, or one paper counts kilograms and another counts crates, it is marked "Von Hand prüfen" (check by hand) and gets no amount for the part that cannot be judged, because the site never guesses a figure.
+Some cases are not handled reliably yet: credits that refer to a different delivery, collective invoices covering several delivery notes, discounts and Skonto (discounts for paying early), prices per 100 pieces or other price units, and reading documents from photos or files. In those cases you check by hand.
 
 > [!NOTE]
-> Nachgezählt is an independent, non-commercial experiment and not financial or legal advice. Every example uses invented figures, and no real invoice or supplier appears anywhere. The site reads no documents: you type the lines in yourself.
+> Nachgezählt is an independent, non-commercial experiment and not financial or legal advice. Every example uses invented figures, and no real invoice or supplier appears anywhere.
 
 ## Try it
 
-- [Landing page](https://nachgezaehlt.vercel.app): the butter example on three papers. "Gegenprobe machen" runs the check in front of you in about five seconds, and a calculator further down works out what overbilling could cost you per month, from your own estimates.
+- [Landing page](https://nachgezaehlt.vercel.app): the butter example on three papers. The "Gegenprobe machen" button ("Run the check" in English) runs the check in front of you in about five seconds, and a calculator further down works out what overbilling could cost you per month, from your own estimates.
 - [Demo](https://nachgezaehlt.vercel.app/demo.html): four invented invoices (the butter case, a restaurant invoice with nine lines, one that is correct, and one with no delivery note).
 - [Check your own lines](https://nachgezaehlt.vercel.app/app.html): type in your own lines and get the result, a draft letter to the supplier and, if you want one, a price memory kept in your browser.
 
