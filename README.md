@@ -67,7 +67,7 @@ The site is in German. The EN button at the top right switches every page to Eng
 
 Everything is calculated in your browser. What you type is not sent to the operator or to any server, and no AI service is involved. If you pass the draft letter on by email or WhatsApp, the site hands it to your mail app or copies it for you to paste. The site sets no cookies. Page views are counted with Vercel Web Analytics, which records the page address, the referring page, the country or region, and the device type, operating system and browser, but nothing you type. The price memory and the language choice are kept in your browser's local storage, and only when you use them.
 
-The Content Security Policy in [`vercel.json`](vercel.json) lets a page load scripts, styles, fonts and images from the site itself and from nowhere else. The full notice is on the [Impressum and privacy page](https://nachgezaehlt.vercel.app/impressum.html).
+The security rules in [`vercel.json`](vercel.json) (its Content Security Policy) let the pages load scripts, styles, fonts and images only from the site itself. The full notice is on the [Impressum and privacy page](https://nachgezaehlt.vercel.app/impressum.html).
 
 ## How it calculates
 
@@ -125,7 +125,7 @@ The site is plain HTML, CSS and JavaScript, with no framework and no runtime dep
 
 ## Feedback
 
-If the site shows a wrong amount or a sentence that is hard to follow, please [open an issue](https://github.com/rdpujari/nachgezaehlt-web/issues/new/choose). Use invented figures, never a real invoice or personal data. Code contributions are not accepted yet. Security problems go through [`SECURITY.md`](SECURITY.md).
+If the site shows a wrong amount or a sentence that is hard to follow, please [open an issue](https://github.com/rdpujari/nachgezaehlt-web/issues/new/choose). Use invented figures, never a real invoice or personal data. Code contributions are not accepted yet; [`CONTRIBUTING.md`](CONTRIBUTING.md) says what helps instead. Security problems go through [`SECURITY.md`](SECURITY.md).
 
 ## Credits and licence
 

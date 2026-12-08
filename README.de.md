@@ -65,7 +65,7 @@ Noch nicht zuverlässig sind Gutschriften, die sich auf eine andere Lieferung be
 
 Alles wird in Ihrem Browser berechnet. Was Sie eintippen, geht weder an den Betreiber noch an einen Server, und kein KI-Dienst ist beteiligt. Geben Sie den Briefentwurf per E-Mail oder WhatsApp weiter, übergibt die Seite ihn an Ihr Mailprogramm oder kopiert ihn zum Einfügen. Die Seite setzt keine Cookies. Seitenaufrufe zählt Vercel Web Analytics. Erfasst werden die Adresse der Seite, die verweisende Seite, das Land oder die Region sowie Gerätetyp, Betriebssystem und Browser, aber nichts, was Sie eintippen. Preisgedächtnis und Sprachwahl liegen im lokalen Speicher Ihres Browsers, und nur, wenn Sie die Funktion nutzen.
 
-Die Content Security Policy in [`vercel.json`](vercel.json) erlaubt einer Seite, Skripte, Stylesheets, Schriften und Bilder nur von der Seite selbst zu laden. Die vollständigen Hinweise stehen unter [Impressum und Datenschutz](https://nachgezaehlt.vercel.app/impressum.html).
+Die Sicherheitsregeln in [`vercel.json`](vercel.json) (die Content Security Policy) erlauben den Seiten, Skripte, Stylesheets, Schriften und Bilder nur von der Website selbst zu laden. Die vollständigen Hinweise stehen unter [Impressum und Datenschutz](https://nachgezaehlt.vercel.app/impressum.html).
 
 ## Rechenregeln
 
@@ -83,7 +83,7 @@ Es gibt nichts zu installieren und keinen Build-Schritt, Node 24 genügt. `node 
 
 ## Rückmeldung
 
-Zeigt die Seite einen falschen Betrag oder einen unverständlichen Satz, legen Sie bitte ein [Issue](https://github.com/rdpujari/nachgezaehlt-web/issues/new/choose) an. Bitte nur erfundene Zahlen verwenden, nie eine echte Rechnung oder personenbezogene Daten. Code-Beiträge werden noch nicht angenommen. Sicherheitsprobleme melden Sie bitte wie in [`SECURITY.md`](SECURITY.md) beschrieben.
+Zeigt die Seite einen falschen Betrag oder einen unverständlichen Satz, legen Sie bitte auf GitHub eine Meldung (ein [Issue](https://github.com/rdpujari/nachgezaehlt-web/issues/new/choose)) an. Bitte nur erfundene Zahlen verwenden, nie eine echte Rechnung oder personenbezogene Daten. Code-Beiträge werden noch nicht angenommen; was stattdessen hilft, steht in [`CONTRIBUTING.md`](CONTRIBUTING.md#mitmachen). Sicherheitsprobleme melden Sie bitte wie in [`SECURITY.md`](SECURITY.md) beschrieben.
 
 ## Herkunft und Lizenz
 
