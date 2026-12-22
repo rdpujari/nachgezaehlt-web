@@ -8,10 +8,57 @@ async function checkFooter(p) {
   assert.doesNotMatch(await footer.innerText(), /Experimentierprojekt|experimental project|Nicht kommerziell|Non-commercial|erfundene Zahlen|invented figures/i);
 }
 
+// Check actual animation starts, including the pseudo-elements on the hero.
+// The English dictionary can arrive after the initial CSS has been applied.
+async function checkReplay(browser, base, width) {
+  const ctx = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: "no-preference" });
+  try {
+    const p = await ctx.newPage();
+    p.setDefaultTimeout(10000);
+    await p.addInitScript(() => {
+      window.entrances = [];
+      document.addEventListener("animationstart", e => {
+        if (e.animationName === "peek" || e.animationName === "pen-line") {
+          window.entrances.push([document.documentElement.lang, e.animationName]);
+        }
+      });
+    });
+    const entrance = async lang => {
+      await p.waitForFunction(l => ["peek", "pen-line"].every(name =>
+        window.entrances.some(([language, effect]) => language === l && effect === name)), lang);
+      assert(await p.evaluate(l => window.entrances.every(([language]) => language === l), lang));
+      await p.evaluate(() => { window.entrances.length = 0; });
+    };
+    const toggle = async lang => {
+      await p.locator("header .lang").click();
+      await p.waitForFunction(l => document.documentElement.lang === l, lang);
+      await entrance(lang);
+    };
+    await p.goto(base + "index.html?lang=en");
+    await entrance("en");
+    await toggle("de");
+    const button = p.locator("#run");
+    assert.equal(await button.textContent(), "Gegenprobe machen");
+    await button.click();
+    await button.click();
+    assert.equal(await button.textContent(), "Noch einmal");
+    await toggle("en");
+    await p.getByRole("button", { name: "Skip to the result", exact: true }).waitFor();
+    // Interrupt an active replay. Only the new sequence may announce a result.
+    await toggle("de");
+    await p.getByRole("button", { name: "Zum Ergebnis", exact: true }).waitFor();
+    await p.getByRole("button", { name: "Noch einmal", exact: true }).waitFor();
+    assert.match(await p.locator("#status").textContent(), /38,00/);
+    assert.equal(await p.locator("html").getAttribute("data-step"), null);
+    assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  } finally { await ctx.close(); }
+}
+
 (async () => {
   const srv = await serve();
   const browser = await launch();
   try {
+    for (const width of [390, 1440]) await checkReplay(browser, srv.base, width);
     for (const width of [320, 390, 640, 768, 1024, 1348, 1440]) {
       const ctx = await browser.newContext({ viewport: { width, height: 844 } });
       const p = await ctx.newPage();
@@ -80,6 +127,12 @@ async function checkFooter(p) {
       assert(await p.locator("h1").isVisible());
       assert(await p.locator(".hero .demo").isVisible());
       assert(await p.locator("#run").isHidden());
+      if (opts.reducedMotion) {
+        await p.locator("header .lang").click();
+        await p.waitForFunction(() => document.documentElement.lang === "en");
+        assert(await p.locator("#run").isHidden());
+        assert.equal(await p.locator("html").getAttribute("data-step"), null);
+      }
       await p.goto(srv.base + "demo.html?lang=de");
       assert(await p.locator("#ergebnis .summary").isVisible());
       await ctx.close();
@@ -92,10 +145,20 @@ async function checkFooter(p) {
     assert.equal(await p.locator("[data-fall][aria-current]").getAttribute("data-fall"), "butter-simple");
     await p.locator('[data-fall="hospitality-9-lines"]').click();
     assert.match(await p.locator(".lang").getAttribute("href"), /fall=hospitality-9-lines/);
+    await p.locator(".letter summary").click();
+    await p.locator("header .lang").click();
+    await p.waitForFunction(() => document.documentElement.lang === "de");
+    assert.equal(await p.locator(".letter details[open]").count(), 1);
+    assert.equal(await p.locator('[data-fall][aria-current]').getAttribute("data-fall"), "hospitality-9-lines");
     await p.goto(srv.base + "app.html?lang=de");
     await p.locator("#check").click();
     await p.locator("#resultStep").waitFor();
     assert(await p.locator("#lines input.off").count(), "Expected an example discrepancy");
+    await p.locator("#complaint").fill("Testentwurf");
+    await p.locator("header .lang").click();
+    await p.waitForFunction(() => document.documentElement.lang === "en");
+    assert.equal(await p.locator("#complaint").inputValue(), "Testentwurf");
+    assert.match(await p.locator("#resultBox .summary").innerText(), /€38\.00/);
     await p.locator("#net").fill("999");
     assert(await p.locator("#exampleBanner").isHidden());
     assert.equal(await p.locator('#demos [aria-pressed="true"]').count(), 0);

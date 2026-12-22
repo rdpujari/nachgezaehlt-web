@@ -121,7 +121,16 @@ function choreography() {
       observer.unobserve(entry.target);
     }
   },{threshold:.27});
-  all('.stamp li,.rich-sheet,.c-stamp').forEach(n=>observer.observe(n));
+  const targets = all('.stamp li,.rich-sheet,.c-stamp');
+  function observe() {
+    observer.disconnect();
+    for (const target of targets) {
+      target.classList.remove('impression');
+      if (!reduced.matches) observer.observe(target);
+    }
+  }
+  observe();
+  document.addEventListener('nz:lang', event => { if (event.detail.replay) observe(); });
 }
 questions();
 receipt();

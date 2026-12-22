@@ -112,6 +112,8 @@ export async function setLang(next, { save = true } = {}) {
       return;
     }
   }
+  const replay = save && next !== lang;
+  root.classList.add("lang-reset");
   lang = next;
   translate(document, en);
   localiseNumbers(document, !!en);
@@ -124,7 +126,11 @@ export async function setLang(next, { save = true } = {}) {
   }
   updateSwitches();
   root.classList.remove("i18n-wait");
-  document.dispatchEvent(new CustomEvent("nz:lang", { detail: { lang } }));
+  document.dispatchEvent(new CustomEvent("nz:lang", { detail: { lang, replay } }));
+  // Commit the translated layout without motion, then start the same CSS
+  // entrances as on first paint. Keep inputs, focus and scroll position.
+  void root.offsetWidth;
+  root.classList.remove("lang-reset");
 }
 
 // Text a script adds later (a rendered result) is translated by the script itself;
