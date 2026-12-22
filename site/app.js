@@ -633,3 +633,11 @@ showRules();
 addEventListener("hashchange", showRules);
 // A click on a #rules link while the address already ends in #rules fires no hashchange.
 for (const link of document.querySelectorAll('a[href="#rules"]')) link.addEventListener("click", () => setTimeout(showRules));
+
+// Compact the sample picker on a phone. Keep reset outside the disclosure.
+const sampleList = document.querySelector('.sample-list');
+const phonePicker = matchMedia('(max-width:760px)');
+if (sampleList) {
+  sampleList.open = !phonePicker.matches;
+  phonePicker.addEventListener('change', () => {sampleList.open = !phonePicker.matches;});
+}

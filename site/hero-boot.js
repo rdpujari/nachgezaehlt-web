@@ -15,6 +15,7 @@
     setTimeout(fail, 3000);
     addEventListener("error", function (e) {
       var t = e.target;
+      if ((e.filename && e.filename.includes("/_vercel/")) || t && t.tagName === "SCRIPT" && t.src && new URL(t.src,location.href).pathname.startsWith("/_vercel/")) return;
       if (t === window || (t && t.tagName === "SCRIPT" && /\.js(\?|$)/.test(t.src || ""))) fail();
     }, true);
   } catch (e) { /* no matchMedia: the completed state stays */ }

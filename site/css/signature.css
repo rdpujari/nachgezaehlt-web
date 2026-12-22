@@ -1,0 +1,15 @@
+/* Schibsted Grotesk, outlined at 800. The two rules clear the g descender. */
+@media screen{
+ header.site a.mark img{width:clamp(144px,15.5vw,196px);height:auto}
+ body footer.site .wrap img{width:147px;height:auto}
+ header.site a.mark{flex-shrink:0}
+ header.site .lang{border:1.5px solid var(--ink);font-weight:680;min-width:44px}
+ header.site .lang:hover{background:var(--ink);color:var(--butter)}
+ @media(max-width:640px){
+  header.site a.mark img{width:clamp(102px,36vw,162px)}
+  header.site nav.main a{padding:0 6px}
+  header.site .wrap{gap:4px;padding-inline:16px}
+  header.site a.lang{margin:0;padding:0 6px}
+ }
+ @media(max-width:368px){header.site nav.main a{font-size:13px;padding:0 2px}}
+}

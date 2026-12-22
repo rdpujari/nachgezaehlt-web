@@ -139,3 +139,25 @@ footer.site nav a{display:inline-flex;align-items:center;min-height:44px;color:v
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:0s!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
 }
+
+/* Die Gegenprobe • screen edition. Leave document inks and print rules intact. */
+@media screen{
+ :root{--butter:#ffda3d;--paper:#faf8f1;--ink:#18160f;--sun:#ffed9d}
+ header.site{background:var(--butter);border:0}
+ .mark img{height:31px}
+ nav.main a{font-size:15px;font-weight:580;letter-spacing:-.025em}
+ nav.main a:hover{text-underline-offset:.35em}
+ header.site .lang{border:1.5px solid var(--ink);border-radius:100px;min-width:45px;padding:0 10px;justify-content:center;letter-spacing:0;font-size:14px}
+ header.site .lang:hover{color:white;background:var(--ink);text-decoration:none}
+ .btn,.btn.small{border-radius:100px;letter-spacing:-.025em}
+ .btn.ghost:hover{background:var(--sun)}
+ .chip,.tag{border-radius:4px}
+ footer.site{background:var(--butter);border:0}
+ @media(max-width:640px){.mark img{height:clamp(18px,5.9vw,28px)} header.site .wrap{gap:5px} nav.main a{font-size:14px;padding:0 6px}}
+ @media(prefers-reduced-motion:no-preference){
+ .mark img,.lang,.btn{transition:transform .24s var(--ease-paper),background-color .2s,color .2s}
+ .mark:hover img{transform:rotate(-2.2deg)}
+ .btn:hover{transform:translateY(-2px)}
+ .btn:active{transform:translateY(1px)}
+ }
+}
