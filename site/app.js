@@ -661,6 +661,7 @@ document.addEventListener("nz:lang", () => {
 
 showMemory();
 loadDemo(DEMOS[0]);
+byId("main").dataset.ready = "true";
 
 // Linked from the start page as app.html#sample: run the dairy example end to end and show the findings.
 if (location.hash === "#sample") byId("check").click();

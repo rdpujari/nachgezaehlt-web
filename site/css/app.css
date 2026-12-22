@@ -8,7 +8,7 @@
 .form{border:1.5px solid var(--ink);background:var(--paper)}
 .table-scroll{position:relative;overflow-x:auto}
 /* room for the first rows before the script draws them, and no blank band after */
-.table-scroll:has(tbody:empty){min-height:278px}
+.app:not([data-ready]) .form .table-scroll{min-height:278px}
 /* fixed column widths: the head never shifts when the fonts arrive */
 #lines{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed}
 #lines col.c-q{width:8%}#lines col.c-u{width:7.6%}#lines col.c-p{width:10%}#lines col.c-v{width:9%}
@@ -336,6 +336,9 @@
  .entry-help .cap{max-width:66%;font-size:15px}
  .sample-list summary{width:100%;background:white;border:1.5px solid var(--ink);border-radius:12px;min-height:50px;justify-content:space-between;padding:10px 16px;box-shadow:0 2px var(--ink);font-size:16px}
  .sample-list:not([open]){border:0;padding:0}
+ /* Reserve the collapsed state before the invoice module initializes on phones. */
+ .app:not([data-ready]) .sample-list .demos{display:none}
+ .app:not([data-ready]) .sample-list summary:after{transform:rotate(45deg);margin-bottom:3px}
  .sample-list[open] .demos{margin-top:10px}
  .demos .btn{gap:8px;padding:10px}
  .demos .btn:before{width:24px}
@@ -382,6 +385,6 @@
  .demos .btn:before{transition:transform .23s var(--ease-paper)}
  .demos .btn:hover:before{transform:rotate(-8deg) translateY(-2px)}
  #lines tbody tr{animation:desk-in .22s var(--ease-paper)}
- @keyframes desk-in{from{opacity:.55;transform:translateY(4px)}}
+ @keyframes desk-in{from{opacity:.55}}
 }
 @media print{.mascot,.samples,.entry-help,#newCheck,.add-row,#check,.letter-actions,.next-check,.memory-card,.fold{display:none}}

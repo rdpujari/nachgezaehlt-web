@@ -50,7 +50,7 @@ async function checkFooter(p) {
           if (path === "app.html") {
             assert.equal(await p.locator('#demos [aria-pressed="true"]').getAttribute("data-demo"), "overcharged");
             assert(await p.locator("#exampleBanner").isVisible());
-            assert.equal(await p.locator(".table-scroll").evaluate(el => el.scrollWidth <= el.clientWidth + 1), true, "Invoice fields overflow at " + width);
+            assert.equal(await p.locator(".form .table-scroll").evaluate(el => el.scrollWidth <= el.clientWidth + 1), true, "Invoice fields overflow at " + width);
             await p.locator("#check").click();
             await p.locator("#resultStep").waitFor();
           }
