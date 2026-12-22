@@ -628,3 +628,8 @@ html.instant *{transition:none!important}
 @media screen and (max-width:1109px){
  html[data-step="0"] .hero .sheet:is(.note,.order) .meta{margin-top:20px}
 }
+
+/* Use the smaller transparent WebP at phone widths, matching the HTML preload. */
+@media screen and (max-width:640px){
+ .hero .stage-col::before{background-image:url(../brand/butter-mobile.webp)}
+}

@@ -1,6 +1,6 @@
 // The demo page: picks one of the four invented invoices and runs it live through match.js.
 // The chosen example lives in the address (?fall=…), so a reload, a shared link or a language switch keeps it.
-import { getLang } from "./i18n.js";
+import { getLang, updateSwitches } from "./i18n.js";
 import { render } from "./result-view.js";
 import { FIXTURES } from "./fixtures.js";
 
@@ -8,7 +8,7 @@ const box = document.getElementById("ergebnis");
 const links = [...document.querySelectorAll("[data-fall]")];
 const fromAddress = () => {
   const name = new URL(location.href).searchParams.get("fall");
-  return FIXTURES[name] ? name : "butter-simple";
+  return Object.prototype.hasOwnProperty.call(FIXTURES, name) ? name : "butter-simple";
 };
 let current = fromAddress();
 
@@ -25,10 +25,13 @@ function show(name, { focus = false } = {}) {
 
 for (const a of links) {
   a.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const url = new URL(location.href);
     url.searchParams.set("fall", a.dataset.fall);
+    if (/^#(?:finding-\d+|quantity|price)$/.test(url.hash)) url.hash = "";
     history.replaceState(history.state, "", url.search + url.hash);
+    updateSwitches();
     show(a.dataset.fall, { focus: true });
   });
 }

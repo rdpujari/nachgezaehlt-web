@@ -27,12 +27,15 @@ if (stage) {
   addEventListener("resize", measure);
   document.addEventListener("nz:lang", () => requestAnimationFrame(measure));
 
-  if (btn && h.dataset.step !== undefined) {
+  // A slow module can arrive after the fallback has shown the finished
+  // papers. Keep them in place and let the visitor replay the sequence.
+  if (btn && !reduced.matches) {
+    h.classList.add("run");
     row.hidden = false;
     hint.hidden = false;
     const sheets = [...stage.querySelectorAll(".sheet")];
     let timers = [];
-    let mode = "idle"; // idle | playing | done
+    let mode = h.dataset.step === undefined ? "done" : "idle"; // idle | playing | done
     let said = -1;
     const T = { align: 1400, qty: 1300, price: 1300 };
     // Live-region sentences, one per step. Amounts use the format of the language.

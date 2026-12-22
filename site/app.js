@@ -71,7 +71,16 @@ function markCells(lines) {
   });
 }
 
+function edited() {
+  byId("exampleBanner").hidden = true;
+  showError(null);
+  hideResult();
+}
+
 function hideResult() {
+  if (last) {
+    for (const cell of byId("lines").querySelectorAll("[data-key].off, [data-key].hand")) cell.classList.remove("off", "hand");
+  }
   byId("resultStep").hidden = true;
   last = null;
 }
@@ -112,7 +121,7 @@ function addRow(line = {}) {
   remove.type = "button";
   remove.className = "rm-btn";
   remove.textContent = "×";
-  remove.addEventListener("click", () => { tr.remove(); nameRows(); hideResult(); byId("exampleBanner").hidden = true; });
+  remove.addEventListener("click", () => { tr.remove(); nameRows(); edited(); updateMemoNote(); });
   td.append(remove);
   byId("lines").tBodies[0].append(tr);
   labelCells();
@@ -227,6 +236,11 @@ const isEmptyLine = (l) => FIELDS.every(([k]) => l[k] === null || l[k] === undef
 
 function runCheck() {
   showError(null);
+  // A partially typed number (e.g. "1e") reads as an empty string.
+  // Never silently treat that as a missing amount.
+  for (const input of document.querySelectorAll('#lines input[type="number"], #net, #vat, #gross')) {
+    if (input.validity.badInput) { hideResult(); input.reportValidity(); return; }
+  }
   try {
     const typed = readLines().filter((l) => !isEmptyLine(l));
     if (typed.length === 0) throw new Error("empty");
@@ -269,14 +283,12 @@ for (const b of byId("demos").querySelectorAll("button")) {
 }
 byId("newCheck").addEventListener("click", clearAll);
 byId("nextCheck").addEventListener("click", clearAll);
-byId("addLine").addEventListener("click", () => { addRow(); hideResult(); });
+byId("addLine").addEventListener("click", () => { addRow(); edited(); });
 // Any change to the lines or the invoice fields makes the shown result old: hide it until the next check.
 for (const id of ["lines", "net", "vat", "gross", "supplierName", "invoiceNumber"]) {
-  if (id === "lines") byId(id).addEventListener("change", hideResult);
-  byId(id).addEventListener("input", hideResult);
+  if (id === "lines") byId(id).addEventListener("change", edited);
+  byId(id).addEventListener("input", edited);
 }
-// Changing a line means the lines are no longer the invented example.
-byId("lines").addEventListener("input", () => { byId("exampleBanner").hidden = true; });
 byId("check").addEventListener("click", runCheck);
 // Sending the letter: each button only opens the owner's own app with the letter filled in, or saves a file.
 // Nothing leaves the page by itself; the owner picks the supplier and presses send. The letter text is the

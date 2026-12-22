@@ -5,6 +5,22 @@
 // fails to load, "run" and the step are taken away again: the completed state and the solid demo link show.
 (function () {
   var h = document.documentElement;
+  // Suppress offscreen photos before the first style calculation. Leave them
+  // visible by default for print, no JS and browsers without an observer.
+  if ("IntersectionObserver" in window) {
+    h.classList.add("defer-examples");
+    document.addEventListener("DOMContentLoaded", function () {
+      try {
+        const observer = new IntersectionObserver(function (entries) {
+          for (const entry of entries) if (entry.isIntersecting) {
+            entry.target.classList.add("in-range");
+            observer.unobserve(entry.target);
+          }
+        }, { rootMargin: "480px 0px" });
+        document.querySelectorAll(".fsets .fset").forEach(card => observer.observe(card));
+      } catch { h.classList.remove("defer-examples"); }
+    }, { once: true });
+  }
   try {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     h.classList.add("run"); h.dataset.step = "0";
