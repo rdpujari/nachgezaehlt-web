@@ -3,90 +3,110 @@
 <h1>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/wordmark-dark.svg">
-  <img src="docs/wordmark.svg" alt="Nachgezählt" width="300">
+  <img src="docs/wordmark.svg" alt="Nachgezählt" width="270">
 </picture>
 </h1>
 
 [English](README.md) · Deutsch
 
-Prüft eine Lieferantenrechnung gegen Lieferschein und Bestellung und zeigt auf den Cent, was zu viel berechnet wurde.
+**Vergleichen Sie die Rechnung Ihres Lieferanten mit Bestellung und Lieferschein.**
 
-[Zur Website](https://nachgezaehlt.vercel.app) · [Demo mit vier Rechnungen](https://nachgezaehlt.vercel.app/demo.html) · [Eigene Zeilen prüfen](https://nachgezaehlt.vercel.app/app.html)
+[Zur Website](https://nachgezaehlt.vercel.app/?lang=de) · [Vier Rechnungen ausprobieren](https://nachgezaehlt.vercel.app/demo.html?lang=de) · [Eigene Zeilen prüfen](https://nachgezaehlt.vercel.app/app.html?lang=de)
 
 [![Prüfungen](https://github.com/rdpujari/nachgezaehlt-web/actions/workflows/checks.yml/badge.svg)](https://github.com/rdpujari/nachgezaehlt-web/actions/workflows/checks.yml)
 [![MIT-Lizenz](https://img.shields.io/badge/Lizenz-MIT-17150F)](LICENSE)
 
-<sub>Entstanden als Siegerprojekt von Team Parkour beim #INNOHACK 2026 im ZOLLHOF Nürnberg.</sub>
-
 </div>
 
-<br>
+[![Startseite von Nachgezählt mit Kuh und drei übereinanderliegenden Belegen für eine Butterlieferung mit 38 Euro Differenz.](docs/hero.webp)](https://nachgezaehlt.vercel.app/?lang=de)
 
-<p align="center">
-  <img src="docs/hero.webp" width="800" alt="Die Startseite: Rechnung, Lieferschein und Bestellung liegen nebeneinander auf einer Linie. Die Rechnung berechnet 25 kg Butter zu 6,40 €, auf dem Lieferschein sind 20 kg geliefert eingekreist, auf der Bestellung 6,10 € vereinbart. Die Gegenprobe auf der Rechnung: berechnet 160,00 €, geschuldet 122,00 €, zu viel berechnet 38,00 €.">
-</p>
+## Warum zahlt die Bäckerei 38 Euro zu viel?
 
-## Das Problem
+Eine Bäckerei bestellt **20 kg Butter zu 6,10 € je kg**. Laut Lieferschein sind alle 20 kg angekommen. Ein paar Tage später berechnet die Molkerei **25 kg zu 6,40 € je kg**. Die einzelnen Beträge ergeben die angegebene Summe. Trotzdem verlangt die Molkerei 160 € statt 122 €.
 
-Bäckereien, Cafés, Restaurants und Caterer nehmen mehrmals in der Woche Ware an. Mehl und Butter kommen früh am Morgen, Fleisch nach Kilo, Getränke mit Pfand. Der Lieferschein wird an der Tür unterschrieben, die Rechnung kommt Tage später, und die Bestellung steht irgendwo dazwischen, im Telefon oder in einer Mail. Für eine Lieferung gibt es also drei Belege, und niemand hat Zeit, sie nebeneinanderzulegen. Berechnet die Rechnung mehr, als ankam, oder einen höheren Preis als vereinbart, merkt das niemand, solange keiner die drei vergleicht.
+| Abweichung | Rechnung | Differenz netto |
+|---|---|---:|
+| Berechnet, aber nicht geliefert | 5 kg × 6,40 € | 32,00 € |
+| Preisaufschlag auf die gelieferte Butter | 20 kg × 0,30 € | 6,00 € |
+| **Insgesamt zu viel berechnet** | **160,00 € − 122,00 €** | **38,00 €** |
 
-Ein Beispiel: Eine Bäckerei bestellt 20 kg Butter zu 6,10 € je kg. Die 20 kg kommen an, der Lieferschein wird an der Tür unterschrieben. Tage später kommt die Rechnung über 25 kg zu 6,40 €. Bezahlt die Bäckerei sie, zahlt sie netto 38,00 € zu viel.
+Die fehlenden 5 kg sind bereits zum vollen Rechnungspreis erfasst. Der Preisaufschlag zählt deshalb nur für die 20 kg, die tatsächlich ankamen. So geht er kein zweites Mal in die Differenz ein.
 
-## Die Lösung
+[![Die Butter-Demo zeigt 32 Euro Mengendifferenz, 6 Euro Preisdifferenz und den aufklappbaren Brief an den Lieferanten.](docs/demo-de.webp)](https://nachgezaehlt.vercel.app/demo.html?lang=de&fall=butter-simple)
 
-In vielen Betrieben bekommt eine eingehende Rechnung vor der Zahlung einen Prüfstempel mit drei Feldern. Die ersten beiden füllt Nachgezählt aus, das dritte bleibt beim Betrieb.
+### Weitere Rechnungen ausprobieren
 
-1. Sachlich richtig? Jede Zeile der Rechnung wird neben den Lieferschein gelegt (ist alles angekommen?) und neben die Bestellung (war das der vereinbarte Preis?). Auf der Website tippen Sie die Zeilen selbst ein oder nehmen ein Beispiel.
-2. Rechnerisch richtig? Feste Regeln rechnen jeden Betrag auf den Cent nach und zeigen den Rechenweg. Sie prüfen auch, ob die Summen der Rechnung (netto, MwSt., brutto) aufgehen. Fehlt ein Beleg oder passen die Einheiten nicht zusammen, steht dort „Von Hand prüfen“. Die Seite rät nie eine Zahl, deshalb wird für den Teil, der sich nicht beurteilen lässt, kein Betrag bestätigt.
-3. Zur Zahlung freigegeben? Jeder Befund steht mit seiner Rechnung da, und ob gezahlt, gekürzt oder nachgefragt wird, entscheidet der Betrieb. Den Brief an den Lieferanten entwirft die Seite, anpassen und abschicken muss ihn der Betrieb selbst. Gehen die Summen nicht auf oder bleibt eine Zeile zum Prüfen von Hand, gilt nichts als bestätigt, und der Brief ist nur eine Rückfrage.
-
-Für die Butter-Rechnung heißt das:
-
-| Butter | Netto |
+| Beispiel | Ergebnis |
 |---|---|
-| Berechnet | 25 kg × 6,40 € = 160,00 € |
-| Geschuldet für das, was ankam, zum vereinbarten Preis | 20 kg × 6,10 € = 122,00 € |
-| Zu viel berechnet | **38,00 €** |
+| [Lieferung an ein Restaurant](https://nachgezaehlt.vercel.app/demo.html?lang=de&fall=hospitality-9-lines) | Bei neun Positionen wurden insgesamt 110,20 € zu viel berechnet, davon 56 € für nicht gelieferten Parmesan. |
+| [Korrekte Rechnung](https://nachgezaehlt.vercel.app/demo.html?lang=de&fall=correct-invoice) | Mengen und Preise stimmen überein. Die Differenz beträgt 0,00 €. |
+| [Fehlender Lieferschein](https://nachgezaehlt.vercel.app/demo.html?lang=de&fall=unresolved-no-delivery-note) | Nachgezählt zeigt **Von Hand prüfen**. Eine unbekannte Liefermenge ist etwas anderes als eine bestätigte Menge von null. |
 
-Die 38,00 € haben zwei Gründe, die ein Lieferant nachprüfen kann: 5 kg, die nie ankamen (32,00 €), und 0,30 € je kg über dem vereinbarten Preis auf die 20 kg, die ankamen (6,00 €). Der Aufschlag zählt nur für die 20 gelieferten kg, weil die 5 fehlenden kg schon voll als Mengenabweichung zählen.
+Mit dem [Rechner](https://nachgezaehlt.vercel.app/?lang=de#rechner) können Sie anhand eigener Annahmen abschätzen, wie viel Sie solche Abweichungen im Monat kosten und wie lange die Prüfung von Hand dauert.
 
-Noch nicht zuverlässig sind Gutschriften, die sich auf eine andere Lieferung beziehen, Sammelrechnungen mit mehreren Lieferscheinen, Rabatte und Skonto, Preise je 100 Stück oder andere Preiseinheiten sowie das Lesen von Belegen aus Fotos oder Dateien. In solchen Fällen prüfen Sie von Hand.
+## Eigene Rechnung prüfen
 
-> [!NOTE]
-> Nachgezählt ist ein unabhängiges, nicht kommerzielles Experiment und keine Finanz- oder Rechtsberatung. Alle Beispiele haben erfundene Zahlen. Keine echte Rechnung und kein echter Lieferant kommen vor.
+Unter [Eigene Zeilen prüfen](https://nachgezaehlt.vercel.app/app.html?lang=de) ist eine Molkereirechnung mit drei Artikeln vorausgefüllt. Auf dem Smartphone hat jeder Artikel eine eigene Karte. Bestellung, Lieferschein und Rechnung stehen dort untereinander.
 
-## Ausprobieren
+[![Eingabe für Butter, Vollmilch und Quark. Die Bestellung ist grün hinterlegt, der Lieferschein gelb und die Rechnung weiß.](docs/editor-de.webp)](https://nachgezaehlt.vercel.app/app.html?lang=de)
 
-- [Startseite](https://nachgezaehlt.vercel.app): das Butter-Beispiel auf drei Belegen. „Gegenprobe machen“ rechnet es in etwa fünf Sekunden vor. Weiter unten schätzt ein Rechner mit Ihren eigenen Annahmen, was zu viel Berechnetes im Monat kosten könnte.
-- [Demo](https://nachgezaehlt.vercel.app/demo.html): vier erfundene Rechnungen (der Butter-Fall, eine Restaurant-Rechnung mit neun Zeilen, eine Rechnung, die stimmt, und eine ohne Lieferschein).
-- [Eigene Zeilen prüfen](https://nachgezaehlt.vercel.app/app.html): Zeilen selbst eintippen und das Ergebnis, einen Briefentwurf an den Lieferanten und auf Wunsch ein Preisgedächtnis im Browser bekommen.
+1. Wählen Sie **Alles leeren**, um eine neue Rechnung zu prüfen, oder ändern Sie das Beispiel.
+2. Tragen Sie jeden Artikel mit Einheiten und MwSt.-Satz in eine eigene Zeile ein. Lassen Sie ein Feld frei, wenn die Angabe auf dem Beleg fehlt. Tragen Sie `0` ein, wenn Sie sicher wissen, dass nichts geliefert wurde.
+3. Übernehmen Sie Netto-, MwSt.- und Bruttobetrag von der Rechnung. Wählen Sie **Prüfung starten**, um den Rechenweg für jede Abweichung zu sehen.
+4. Bei einer Abweichung können Sie den **Brief an den Lieferanten** bearbeiten, als PDF herunterladen, kopieren oder im E-Mail-Programm öffnen. Die WhatsApp-Funktion kopiert den Entwurf zum Einfügen in den Chat. Sie entscheiden, ob Sie ihn abschicken.
+
+**Für wiederkehrende Bestellungen** können Sie nach der Prüfung einzelne Preise speichern. Fehlt bei der nächsten Bestellung der Preis, kann Nachgezählt ihn für denselben Lieferanten, Artikel und dieselbe Einheit einsetzen. Ein gestrichelter Rahmen kennzeichnet den gespeicherten Preis. Sie können ihn ändern und die Preisliste als JSON-Datei exportieren oder importieren.
+
+## Was die Prüfung aussagen kann
+
+Die [Rechenregeln](site/match.js) vergleichen Mengen und Preise. Anschließend prüfen sie die Summe der Positionen, die MwSt. je Steuersatz und den Bruttobetrag. Bei der MwSt. ist ein Cent Rundungsabweichung je Rechnungszeile zulässig. Für die Berechnung gilt der von Ihnen eingegebene Steuersatz.
+
+Fehlen Summen, passen Einheiten nicht zusammen oder bleibt eine Position ungeklärt, lässt sich der Betrag unter Umständen nicht bestätigen. Der Brief bittet dann um Klärung, statt eine Gutschrift zu fordern. Die [zehn Prüffälle](https://nachgezaehlt.vercel.app/app.html?lang=de#rules) erläutern die einzelnen Entscheidungen.
+
+Rechnungszeilen geben Sie von Hand ein. Die Seite liest keine Rechnungen aus Fotos oder PDFs aus. Prüfen Sie Sammelrechnungen, Rabatte, Skonto, Gutschriften für andere Lieferungen und Preise je 100 Stück gesondert.
 
 ## Datenschutz
 
-Alles wird in Ihrem Browser berechnet. Was Sie eintippen, geht weder an den Betreiber noch an einen Server, und kein KI-Dienst ist beteiligt. Geben Sie den Briefentwurf per E-Mail oder WhatsApp weiter, übergibt die Seite ihn an Ihr Mailprogramm oder kopiert ihn zum Einfügen. Die Seite setzt keine Cookies. Seitenaufrufe zählt Vercel Web Analytics. Erfasst werden die Adresse der Seite, die verweisende Seite, das Land oder die Region sowie Gerätetyp, Betriebssystem und Browser, aber nichts, was Sie eintippen. Preisgedächtnis und Sprachwahl liegen im lokalen Speicher Ihres Browsers, und nur, wenn Sie die Funktion nutzen.
+Nachgezählt rechnet im Browser. Die eingegebenen Rechnungsdaten bleiben bei der Prüfung auf Ihrem Gerät. Der Browser speichert Ihre Sprachwahl und die Preise, die Sie ausdrücklich übernehmen. Die Website zählt Seitenaufrufe mit Vercel Web Analytics. Weitere Angaben finden Sie unter [Impressum und Datenschutz](https://nachgezaehlt.vercel.app/impressum.html?lang=de).
 
-Die Sicherheitsregeln in [`vercel.json`](vercel.json) (die Content Security Policy) erlauben den Seiten, Skripte, Stylesheets, Schriften und Bilder nur von der Website selbst zu laden. Die vollständigen Hinweise stehen unter [Impressum und Datenschutz](https://nachgezaehlt.vercel.app/impressum.html).
+## Lokal starten
 
-## Rechenregeln
+Sie benötigen Node.js 24 und Git. Die Website besteht aus HTML, CSS und JavaScript. Zum Start sind weder ein Build noch zusätzliche Pakete nötig.
 
-Jeder Betrag kommt aus wenigen Regeln in [`site/match.js`](site/match.js):
+```sh
+git clone https://github.com/rdpujari/nachgezaehlt-web.git
+cd nachgezaehlt-web
+node qa/serve.mjs
+```
 
-- berechnet = Rechnungsmenge × Rechnungspreis
-- geschuldet = gelieferte Menge (nie mehr als berechnet) × vereinbarter Preis
-- zu viel = berechnet − geschuldet (nie unter null), aufgeteilt in einen Mengen- und einen Preisanteil
+Öffnen Sie die [lokale Website](http://127.0.0.1:4173/?lang=de). Der Server verwendet die Header aus [vercel.json](vercel.json). Die Webanalyse ist lokal deaktiviert.
 
-Alle Beträge sind netto, auf den Cent.
+### Tests
 
-## Für Entwicklerinnen und Entwickler
+Führen Sie die folgenden Befehle in einem zweiten Terminal im Projektverzeichnis aus.
 
-Es gibt nichts zu installieren und keinen Build-Schritt, Node 24 genügt. `node qa/serve.mjs` startet die Seite unter http://127.0.0.1:4173, `node checks/all.mjs` rechnet die 40 Prüffälle nach. Die Browser-Prüfungen und der Aufbau des Projekts stehen in der englischen README unter [Checks](README.md#checks) und [Layout](README.md#layout).
+```sh
+npm run check
+node --test qa/*.test.mjs
+node qa/engine-check.mjs
+```
 
-## Rückmeldung
+Die Tests prüfen [40 Rechnungsfälle](cases/cases.json), suchen nach Platzhaltern, testen den Rechner und die Ergebnisansicht und vergleichen die Rechenregeln mit [vier gespeicherten Beispielen](qa/fixtures).
 
-Zeigt die Seite einen falschen Betrag oder einen unverständlichen Satz, legen Sie bitte auf GitHub eine Meldung (ein [Issue](https://github.com/rdpujari/nachgezaehlt-web/issues/new/choose)) an. Bitte nur erfundene Zahlen verwenden, nie eine echte Rechnung oder personenbezogene Daten. Code-Beiträge werden noch nicht angenommen; was stattdessen hilft, steht in [`CONTRIBUTING.md`](CONTRIBUTING.md#mitmachen). Sicherheitsprobleme melden Sie bitte wie in [`SECURITY.md`](SECURITY.md) beschrieben.
+Für dieselben Browsertests wie in [GitHub Actions](.github/workflows/checks.yml) beenden Sie zunächst den lokalen Server, damit Port 4173 frei ist.
 
-## Herkunft und Lizenz
+```sh
+npm install --no-save --package-lock=false playwright@1.62.1
+npx playwright install chromium
+node qa/release-reliability.cjs
+```
 
-Nachgezählt entstand beim #INNOHACK 2026 im ZOLLHOF Nürnberg, wo Team Parkour (Rohit Pujari, Kushal Chandani, Prem Sangle und Jibin) den ersten Preis gewann. Diese Website ist eine spätere Fassung, gestaltet und gebaut von [Rohit Pujari](https://github.com/rdpujari).
+Mit `npm run qa` laufen weitere Prüfungen, unter anderem zur Barrierefreiheit. Dabei entstehen auch Bildschirmaufnahmen. Die Einstellungen für Browser und Port stehen in [qa/browser.cjs](qa/browser.cjs).
 
-Der Code steht unter der MIT-Lizenz, siehe [`LICENSE`](LICENSE). Das Projekt begann mit dem Starter-Kit von Daniel Burns, dessen Copyright-Hinweis die Lizenz beibehält.
+## Rückmeldung und Mitwirkende
+
+[Melden Sie falsche Ergebnisse](https://github.com/rdpujari/nachgezaehlt-web/issues/new/choose) bitte mit erfundenen Zahlen. Echte Rechnungen, Lieferantennamen und personenbezogene Daten gehören nicht in öffentliche Meldungen. Beachten Sie die [Hinweise zur Mitarbeit](CONTRIBUTING.md#mitmachen) und [melden Sie Sicherheitsprobleme vertraulich](SECURITY.md).
+
+Team Parkour (Rohit Pujari, Kushal Chandani, Prem Sangle und Jibin) gewann beim #INNOHACK 2026 im ZOLLHOF Nürnberg den ersten Preis. [Rohit Pujari](https://github.com/rdpujari) gestaltete und entwickelte die heutige Version von Nachgezählt. Ausgangspunkt war das Starter-Kit von Daniel Burns.
+
+[MIT-Lizenz](LICENSE) · [Schriftlizenzen für Archivo und Schibsted Grotesk](site/fonts)
