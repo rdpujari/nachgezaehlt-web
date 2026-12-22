@@ -13,3 +13,18 @@
  }
  @media(max-width:368px){header.site nav.main a{font-size:13px;padding:0 2px}}
 }
+
+/* Compact navigation shared by all five pages. */
+@media screen{
+ body footer.site{padding-block:26px}
+ body footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 32px}
+ body footer.site .wrap img{margin:0}
+ body footer.site nav{flex-flow:row wrap;gap:0 clamp(16px,2.2vw,34px);align-items:center}
+ body footer.site nav a{font-weight:560;letter-spacing:-.02em;text-decoration:none}
+ body footer.site nav a:hover{text-decoration:underline}
+ @media(max-width:760px){
+  body footer.site .wrap{align-items:flex-start;flex-direction:column}
+  body footer.site nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;width:100%}
+  body footer.site nav a{line-height:1.28;overflow-wrap:anywhere}
+ }
+}

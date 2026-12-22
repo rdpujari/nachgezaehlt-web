@@ -2,6 +2,12 @@
 // Run with the same Playwright setup as qa/a11y-responsive.cjs.
 const assert = require("node:assert/strict");
 const { launch, serve } = require("./browser.cjs");
+async function checkFooter(p) {
+  const footer = p.locator("footer.site");
+  assert(await footer.locator("nav a").first().isVisible(), "Missing footer navigation");
+  assert.doesNotMatch(await footer.innerText(), /Experimentierprojekt|experimental project|Nicht kommerziell|Non-commercial|erfundene Zahlen|invented figures/i);
+}
+
 (async () => {
   const srv = await serve();
   const browser = await launch();
@@ -15,6 +21,7 @@ const { launch, serve } = require("./browser.cjs");
       await p.locator("#run").waitFor();
       await p.waitForFunction(() => document.documentElement.lang === "en" && document.documentElement.dataset.ready);
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), true, "Landing overflows at " + width);
+      await checkFooter(p);
       assert(images.includes(width <= 640 ? "butter-mobile.webp" : "butter.webp"), "Wrong hero asset at " + width);
       assert(!images.some(x => x.startsWith("example-")), "Offscreen photos loaded eagerly at " + width);
       await p.locator("#run").click();
@@ -39,7 +46,11 @@ const { launch, serve } = require("./browser.cjs");
         for (const path of ["demo.html", "app.html", "impressum.html", "404.html"]) {
           await p.goto(srv.base + path + "?lang=" + lang + (path === "demo.html" ? "&fall=hospitality-9-lines" : ""));
           await p.waitForFunction(l => document.documentElement.lang === l && !document.documentElement.classList.contains("i18n-wait"), lang);
+          await checkFooter(p);
           if (path === "app.html") {
+            assert.equal(await p.locator('#demos [aria-pressed="true"]').getAttribute("data-demo"), "overcharged");
+            assert(await p.locator("#exampleBanner").isVisible());
+            assert.equal(await p.locator(".table-scroll").evaluate(el => el.scrollWidth <= el.clientWidth + 1), true, "Invoice fields overflow at " + width);
             await p.locator("#check").click();
             await p.locator("#resultStep").waitFor();
           }
@@ -86,13 +97,24 @@ const { launch, serve } = require("./browser.cjs");
     await p.locator("#resultStep").waitFor();
     assert(await p.locator("#lines input.off").count(), "Expected an example discrepancy");
     await p.locator("#net").fill("999");
+    assert(await p.locator("#exampleBanner").isHidden());
+    assert.equal(await p.locator('#demos [aria-pressed="true"]').count(), 0);
     assert(await p.locator("#resultStep").isHidden());
     assert.equal(await p.locator("#lines input.off, #lines input.hand").count(), 0);
+    await p.locator('[data-demo="next-week"]').click();
+    assert.equal(await p.locator('#demos [aria-pressed="true"]').getAttribute("data-demo"), "next-week");
+    assert((await p.locator("#exampleNote").innerText()).trim().length > 0);
     await p.locator("#newCheck").click();
+    assert.equal(await p.locator("#exampleNote").innerText(), "");
+    assert.equal(await p.locator('#lines [data-key="item"]:focus').count(), 1);
     await p.locator("#check").click();
     assert(await p.locator("#error").isVisible());
     await p.locator("#addLine").click();
     assert(await p.locator("#error").isHidden());
+    assert.equal(await p.locator('#lines tbody tr:last-child [data-key="item"]:focus').count(), 1);
+    await p.locator("#lines .rm-btn").last().click();
+    assert.equal(await p.locator("#lines tbody tr").count(), 1);
+    assert.equal(await p.locator('#lines [data-key="item"]:focus').count(), 1);
     await ctx.close();
 
     const failure = await browser.newContext();

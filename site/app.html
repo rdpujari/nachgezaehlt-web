@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/signature.css">
 <link rel="stylesheet" href="css/result.css">
+<link rel="stylesheet" href="css/proof.css">
 <link rel="stylesheet" href="css/app.css">
 <script src="i18n-boot.js"></script>
 </head>
@@ -41,27 +42,30 @@
     <div class="intro">
       <h1 data-i18n="app.h1">Eigene Zeilen prüfen</h1>
       <p class="lead" data-i18n="app.lead">Tippen Sie die Zeilen aus Bestellung, Lieferschein und Rechnung ein. Die Prüfung läuft in Ihrem Browser und sendet nichts.</p>
-      <p class="cap" data-i18n="app.cap">Diese Seite liest keine Fotos, Dateien oder eingefügten Texte. Sie tippen die Zeilen selbst ein oder laden ein Beispiel.</p>
+      <details class="entry-help"><summary data-i18n="app.help">Was kann ich eingeben?</summary>
+      <p class="cap" data-i18n="app.cap">Diese Seite liest keine Fotos, Dateien oder eingefügten Texte. Sie tippen die Zeilen selbst ein oder laden ein Beispiel.</p></details>
     </div>
-    <div class="samples" role="group" aria-labelledby="ex-label">
-      <details class="sample-list"><summary class="field-label" id="ex-label" data-i18n="app.ex">Beispiel laden (erfundene Belege)</summary>
-      <div class="demos" id="demos">
-        <button type="button" class="btn ghost small" data-demo="overcharged" data-i18n="app.d.overcharged">Molkerei: zu viel berechnet</button>
-        <button type="button" class="btn ghost small" data-demo="correct" data-i18n="app.d.correct">Bäckerei: alles korrekt</button>
-        <button type="button" class="btn ghost small" data-demo="next-week" data-i18n="app.d.next-week">Molkerei, eine Woche später: ohne Preise</button>
-        <button type="button" class="btn ghost small" data-demo="units" data-i18n="app.d.units">Gemüse: kg bestellt, Kisten berechnet</button>
-      </div>
-      </details><button id="newCheck" type="button" class="btn ghost small" data-i18n="app.new">Neue Prüfung: alles leeren</button>
-    </div>
+    <div class="mascot" aria-hidden="true"><img src="brand/butter-mobile.webp" alt="" width="550" height="550" fetchpriority="high"></div>
   </header>
-
-  <p id="exampleBanner" class="banner" role="note"><span data-i18n="app.banner">Musterbeispiel · Fiktive Daten. Nichts davon ist eine echte Rechnung.</span> <span id="exampleNote"></span></p>
+  <div class="samples" role="group" aria-labelledby="ex-label">
+      <details class="sample-list" open><summary class="field-label" id="ex-label" data-i18n="app.ex">Beispiel laden</summary>
+      <div class="demos" id="demos">
+        <button type="button" class="btn ghost small" data-demo="overcharged" aria-pressed="true"><span><b data-i18n="app.d.overcharged">Molkerei</b><span data-i18n="app.d.overcharged.detail">Zu viel berechnet</span></span></button>
+        <button type="button" class="btn ghost small" data-demo="correct" aria-pressed="false"><span><b data-i18n="app.d.correct">Bäckerei</b><span data-i18n="app.d.correct.detail">Alles korrekt</span></span></button>
+        <button type="button" class="btn ghost small" data-demo="next-week" aria-pressed="false"><span><b data-i18n="app.d.next-week">Molkerei, eine Woche später</b><span data-i18n="app.d.next-week.detail">Ohne Preise</span></span></button>
+        <button type="button" class="btn ghost small" data-demo="units" aria-pressed="false"><span><b data-i18n="app.d.units">Gemüse</b><span data-i18n="app.d.units.detail">kg bestellt, Kisten berechnet</span></span></button>
+      </div>
+      </details>
+  </div>
 
   <section class="block" aria-labelledby="lines-title">
     <div class="block-head">
-      <h2 id="lines-title"><span class="step" aria-hidden="true">1</span><span data-i18n="app.s1">Zeilen eintippen</span></h2>
+      <h2 id="lines-title"><span data-i18n="app.s1">Zeilen eintippen</span></h2>
+      <p id="exampleBanner" class="banner" role="note"><span data-i18n="app.banner">Musterbeispiel · Fiktive Daten</span></p>
+      <button id="newCheck" type="button" class="btn ghost small" aria-label="Neue Prüfung: alles leeren" data-i18n-attr="aria-label:app.new"><span class="reset-long" data-i18n="app.new">Neue Prüfung: alles leeren</span><span class="reset-short" data-i18n="app.clear">Alles leeren</span></button>
       <p class="muted" data-i18n="app.s1p">Eine Zeile je Artikel. Ein leeres Feld heißt: Der Beleg sagt dazu nichts.</p>
     </div>
+    <p id="exampleNote" role="status"></p>
     <div class="form">
       <div class="table-scroll">
         <table id="lines">
@@ -111,10 +115,10 @@
 
   <section class="block" id="resultStep" aria-labelledby="result-title" hidden>
     <div class="block-head">
-      <h2 id="result-title"><span class="step" aria-hidden="true">2</span><span data-i18n="app.s2">Ergebnis</span></h2>
+      <h2 id="result-title"><span data-i18n="app.s2">Ergebnis</span></h2>
       <p class="muted" data-i18n="app.s2p">Nachgerechnet nach den festen Regeln, die unten stehen.</p>
     </div>
-    <div class="sheetwrap" id="resultBox" data-own-format tabindex="-1"></div>
+    <div class="sheetwrap demo" id="resultBox" data-own-format tabindex="-1"></div>
 
     <div class="letter-card" id="letterCard">
       <div class="card-head">
@@ -198,7 +202,6 @@
 <footer class="site"><div class="wrap">
   <div>
     <img src="brand/wordmark-plain.svg" alt="Nachgezählt" width="120" height="22">
-    <p><strong data-i18n="notice.a">Ein unabhängiges Experimentierprojekt.</strong> <span data-i18n="foot.p">Nicht kommerziell. Alle Beispiele haben erfundene Zahlen; keine echte Rechnung, kein echter Lieferant.</span></p>
   </div>
   <nav aria-label="Fußzeile" data-i18n-attr="aria-label:foot.nav">
     <a href="./" data-i18n="foot.start">Startseite</a>

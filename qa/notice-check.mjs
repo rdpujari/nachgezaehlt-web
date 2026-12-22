@@ -1,9 +1,9 @@
-// Disclosure check (founder's decision, 4 Dec 2026: no banner at the top; the disclosure lives in the footer and the Impressum).
+// The project disclosure lives in the Impressum. Keep the footer for navigation.
 // Per page, in German and in English, at 390 and 1440 px:
 //   - the page is really in that language (html lang);
-//   - no top banner (.notice) any more, and the footer shows the independent, non-commercial disclosure, rendered;
+//   - no top banner (.notice) any more, and the footer contains navigation without repeated project copy;
 //   - the landing page shows the "Musterbeispiel · Fiktive Daten" label in the first view; demo and app example carry it;
-//   - the Impressum body repeats the disclosure, shows the name and the contact link to the repository's issues, has no
+//   - the Impressum body retains the disclosure, shows the name and the contact link to the repository's issues, has no
 //     mail link and no .invalid address, names hosting, the contact provider and the supervisory authority, and shows no placeholder;
 //   - no mail address of a mail provider (gmail and the like) anywhere in site/ (founder's decision, 8 Dec 2026: no private contact details);
 //   - every data-i18n key on the German-first pages has an English text; no "university" anywhere in site/;
@@ -30,7 +30,7 @@ let fails = 0;
 const fail = (msg) => { fails++; console.log(`FAIL  ${msg}`); };
 
 // Static: English for every key, nothing forbidden in the public pages.
-for (const page of ["index.html", "demo.html", "impressum.html", "app.html"]) {
+for (const page of [...PAGES, "404.html"]) {
   const html = readFileSync(new URL(`../site/${page}`, import.meta.url), "utf8");
   const keys = [...html.matchAll(/data-i18n="([^"]+)"/g)].map((m) => m[1]);
   const attrKeys = [...html.matchAll(/data-i18n-attr="([^"]+)"/g)].flatMap((m) => m[1].split(";").map((p) => p.split(":")[1]));
@@ -53,7 +53,7 @@ for (const page of [...PAGES, ...scripts]) {
 
 const srv = await serve();
 const b = await launch();
-for (const page of PAGES) for (const lang of ["de", "en"]) for (const width of [390, 1440]) {
+for (const page of [...PAGES, "404.html"]) for (const lang of ["de", "en"]) for (const width of [390, 1440]) {
   const ctx = await b.newContext({ viewport: { width, height: width === 390 ? 844 : 900 } });
   const p = await ctx.newPage();
   await p.goto(`${srv.base}${page}?lang=${lang}`);
@@ -64,7 +64,7 @@ for (const page of PAGES) for (const lang of ["de", "en"]) for (const width of [
     const foot = document.querySelector("footer");
     const labels = [...document.querySelectorAll("body *")].filter((e) => e.children.length === 0 && e.textContent.includes(label));
     return { lang: document.documentElement.lang, banner: !!document.querySelector(".notice"),
-      footer: seen(foot) && foot.textContent.includes(want) && foot.textContent.includes(nc),
+      footer: seen(foot) && seen(foot.querySelector("nav a")) && !foot.textContent.includes(want) && !foot.textContent.includes(nc),
       label: labels.some(seen), labelFirst: labels.some(inFirst),
       main: (document.querySelector("main")?.innerText || "").replace(/\s+/g, " ") };
   }, { want: NOTICE[lang], nc: NONCOM[lang], label: LABEL[lang] });
@@ -72,7 +72,7 @@ for (const page of PAGES) for (const lang of ["de", "en"]) for (const width of [
   const problems = [];
   if (r.lang !== lang) problems.push(`html lang is ${r.lang}`);
   if (r.banner) problems.push("the top banner is still there");
-  if (!r.footer) problems.push("the footer does not show the disclosure");
+  if (!r.footer) problems.push("missing footer navigation or repeated project disclosure");
   if (page === "index.html" && !r.labelFirst) problems.push(`"${LABEL[lang]}" not in the first view`);
   if ((page === "demo.html" || page === "app.html") && !r.label) problems.push(`"${LABEL[lang]}" missing`);
   if (page === "impressum.html") {
@@ -89,5 +89,5 @@ for (const page of PAGES) for (const lang of ["de", "en"]) for (const width of [
   if (problems.length) problems.forEach((x) => fail(`${where}: ${x}`)); else console.log(`ok    ${where}`);  await ctx.close();
 }
 await b.close(); await srv.close();
-console.log(fails ? `RESULT: ${fails} disclosure problem(s)` : "RESULT: the disclosure is in the footer of every page and in the Impressum in both languages, the example label is in place, the Impressum and privacy entries are complete with no placeholder, English complete");
+console.log(fails ? `RESULT: ${fails} disclosure problem(s)` : "RESULT: the footer is compact and the Impressum retains its disclosure in both languages, the example label is in place, the Impressum and privacy entries are complete with no placeholder, English complete");
 process.exitCode = fails ? 1 : 0;
