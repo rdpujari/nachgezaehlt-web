@@ -26,6 +26,54 @@ const { launch, serve } = require("./browser.cjs");
       await p.waitForFunction(() => document.querySelector(".fsets .fset:last-child").classList.contains("in-range"));
       await ctx.close();
     }
+    // Every public route in both languages, including the longest illustrated demo.
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      const ctx = await browser.newContext({ viewport: { width, height: 844 } });
+      const p = await ctx.newPage();
+      const pageErrors = [], policyErrors = [];
+      p.on("pageerror", e => pageErrors.push(e.message));
+      p.on("console", m => {
+        if (/Content Security Policy|Refused to load/i.test(m.text())) policyErrors.push(m.text());
+      });
+      for (const lang of ["de", "en"]) {
+        for (const path of ["demo.html", "app.html", "impressum.html", "404.html"]) {
+          await p.goto(srv.base + path + "?lang=" + lang + (path === "demo.html" ? "&fall=hospitality-9-lines" : ""));
+          await p.waitForFunction(l => document.documentElement.lang === l && !document.documentElement.classList.contains("i18n-wait"), lang);
+          if (path === "app.html") {
+            await p.locator("#check").click();
+            await p.locator("#resultStep").waitFor();
+          }
+          if (path === "demo.html") {
+            await p.locator(".letter details").evaluate(el => { el.open = true; });
+          }
+          const dimensions = await p.evaluate(() => ({
+            viewport: document.documentElement.clientWidth, page: document.documentElement.scrollWidth,
+            missingImages: [...document.images].filter(el => el.complete && el.naturalWidth === 0).length,
+            duplicateIds: document.querySelectorAll("[id]").length !== new Set([...document.querySelectorAll("[id]")].map(e => e.id)).size,
+          }));
+          assert(dimensions.page <= dimensions.viewport + 1, path + " overflows at " + width + " (" + lang + "): " + JSON.stringify(dimensions));
+          assert.equal(dimensions.missingImages, 0, path + " has broken images");
+          assert.equal(dimensions.duplicateIds, false, path + " has duplicate element IDs");
+        }
+      }
+      assert.deepEqual(pageErrors, [], "Script errors at " + width);
+      assert.deepEqual(policyErrors, [], "CSP errors at " + width);
+      await ctx.close();
+    }
+
+    // Accessibility and graceful degradation: the static documents remain readable.
+    for (const opts of [{ reducedMotion: "reduce" }, { javaScriptEnabled: false }]) {
+      const ctx = await browser.newContext(opts);
+      const p = await ctx.newPage();
+      await p.goto(srv.base + "index.html?lang=de");
+      assert(await p.locator("h1").isVisible());
+      assert(await p.locator(".hero .demo").isVisible());
+      assert(await p.locator("#run").isHidden());
+      await p.goto(srv.base + "demo.html?lang=de");
+      assert(await p.locator("#ergebnis .summary").isVisible());
+      await ctx.close();
+    }
+
     const ctx = await browser.newContext();
     const p = await ctx.newPage();
     await p.goto(srv.base + "demo.html?lang=en&fall=constructor");
