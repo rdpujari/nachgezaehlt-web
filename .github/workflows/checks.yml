@@ -46,12 +46,8 @@ jobs:
           - step: notice-check.mjs
           - step: release-reliability.cjs
           - step: screens.cjs
-          # These two fail on main since the V3 redesign: they still expect parts of the earlier design.
-          # They run and report, but do not block. Remove "known: true" once the owner has settled each point.
           - step: evidence-check.cjs
-            known: true
           - step: a11y-responsive.cjs
-            known: true
     env:
       NZ_SCREENS: /tmp/screens
     steps:
@@ -66,18 +62,4 @@ jobs:
           npm install --no-save --package-lock=false playwright@1.62.1
           npx playwright install --with-deps chromium
       - name: Run qa/${{ matrix.step }}
-        env:
-          STEP: ${{ matrix.step }}
-          KNOWN: ${{ matrix.known }}
-        run: |
-          set +e
-          node "qa/$STEP" 2>&1 | tee /tmp/step.log
-          code=${PIPESTATUS[0]}
-          if [ "$KNOWN" != "true" ]; then exit "$code"; fi
-          if [ "$code" -eq 0 ]; then
-            echo "::notice title=$STEP passes now::Remove 'known: true' in checks.yml so that it blocks again."
-          else
-            echo "::warning title=$STEP fails, known since V3::$(grep -c FAIL /tmp/step.log) failing lines, see the log."
-            { echo "### $STEP fails (known since V3, not blocking)"; echo '```'; grep FAIL /tmp/step.log | cut -c1-300; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          fi
-          exit 0
+        run: node "qa/${{ matrix.step }}"

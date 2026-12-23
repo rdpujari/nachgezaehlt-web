@@ -292,7 +292,7 @@
  .pocket-proof div+div{background:var(--green)}
  .pocket-proof strong{font-weight:690;font-variant-numeric:tabular-nums;transition:opacity .28s,transform .36s var(--ease-paper)}
  html[data-step="1"] .pocket-proof strong,html[data-step="2"] .pocket-proof div+div strong{opacity:0;transform:translateX(-12px)}
- html:not([data-step="0"]) .hero .stage{padding-top:104px}
+ html.run:not([data-step="0"]) .hero .stage{padding-top:var(--pile)}
  .hero .cta #run{touch-action:manipulation}
 }
 @media screen and (max-width:380px){

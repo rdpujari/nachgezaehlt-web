@@ -183,6 +183,7 @@ function judge(d, parts, wantClosing) {
     const ctx = await b.newContext(v); const p = await ctx.newPage(); const errs = [];
     p.on("pageerror", (e) => errs.push("JS " + e.message));
     await p.goto(srv.base + "app.html"); await p.waitForTimeout(400);
+    if (!(await p.isVisible("[data-demo=overcharged]"))) await p.click(".sample-list summary"); // folded on a phone since V3
     await p.click("[data-demo=overcharged]"); await p.waitForTimeout(150);
     await p.evaluate(() => { const n = document.getElementById("net"); n.value = "228.50"; n.dispatchEvent(new Event("input", { bubbles: true })); });
     await p.click("#check"); await p.waitForTimeout(500);

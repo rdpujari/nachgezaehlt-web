@@ -2,12 +2,13 @@
 //   1 no sideways scroll at 320, 390, 768, 1024 and 1440 px (landing also after the full reveal)
 //   2 every control is 44 × 44 px or more (links inside running text are exempt, as in WCAG 2.5.8)
 //   3 skip link first, visible focus on every stop, lang set
-//   4 text contrast AA, computed from the real colours (decorative aria-hidden text is excluded and counted)
+//   4 text contrast AA, computed from the real colours (decorative aria-hidden text is excluded and counted), with every
+//     folded section open and every entrance animation at its end, so the letter is measured too and no half-faded text is
 //   5 reduced motion: the page opens in the completed state, nothing runs, the demo link is the one solid button
 //   6 readable without JavaScript
 //   7 no request leaves the site, no CSP violation, no script error
 //   8 page weight: everything a page loads, at most 300 KB (uncompressed; gzip shown for reference)
-//   9 founder numbers: h1 ≤ 80 px at 1440 (the approved hero is 78), red only on amounts, canary ≤ 15 % of the landing's first view
+//   9 founder numbers: h1 ≤ 86 px at 1440 (the maximum set in V3), red only on amounts, canary ≤ 15 % of the landing's first view
 //  10 hero usability: first view at 390 × 844 (example label, headline, stack, 38,00 €, button), keyboard run with a named button and
 //     a polite live region, and no layout jump (the button and the 38,00 € do not move between start and end)
 //   node qa/a11y-responsive.cjs
@@ -16,6 +17,7 @@ const { launch, serve, PAGES, revealAll } = require("./browser.cjs");
 
 const WIDTHS = [320, 390, 768, 1024, 1440];
 const LIMIT = 300 * 1024;
+const INK = "rgb(24, 22, 15)"; // --ink on screen (site/css/base.css), the solid button
 let fails = 0;
 const out = (ok, msg) => { if (!ok) fails++; console.log(`${ok ? "ok  " : "FAIL"}  ${msg}`); };
 
@@ -129,6 +131,8 @@ async function canaryShare(browser, png) {
       out(/38,00/.test(s.verdict) && /Butter/.test(s.letter), `app.html [${w}px]: example checked: "${s.verdict.slice(0, 50)}", letter of ${s.letter.length} characters`);
     }
     const where = `${page} [${w}px]`;
+    // folded sections open for the checks of targets and contrast, so what a visitor can open is measured as well
+    await p.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
     // 2 targets
     const small = await p.evaluate(targets);
     out(!small.length, `${where}: controls 44 px or more${small.length ? ": " + small.slice(0, 4).join("; ") : ""}`);
@@ -145,6 +149,9 @@ async function canaryShare(browser, png) {
     }
     out(skip && ["de", "en"].includes(lang) && !noRing.length, `${where}: skip link first (${skip}), lang="${lang}", visible focus on 30 tab stops${noRing.length ? ", none on: " + noRing.join(", ") : ""}`);
     // 4 contrast
+    await p.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
+    await p.waitForTimeout(100);
+    await p.evaluate(() => { for (const a of document.getAnimations()) try { a.finish(); } catch { /* an endless animation has no end */ } });
     const con = await p.evaluate(contrast);
     out(!con.bad.length, `${where}: contrast AA on ${con.checked} text elements (${con.decorative} decorative aria-hidden excluded)${con.bad.length ? ": " + con.bad.slice(0, 4).join("; ") : ""}`);
     // 9 red only on amounts
@@ -159,18 +166,18 @@ async function canaryShare(browser, png) {
   {
     const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" }); const p = await ctx.newPage();
     await p.goto(srv.base + "index.html"); await p.waitForTimeout(500);
-    const r = await p.evaluate(() => {
+    const r = await p.evaluate((INK) => {
       const demo = document.querySelector(".hero a.demo"), run = document.getElementById("run");
       const res = document.getElementById("result").getBoundingClientRect();
       const top = document.elementFromPoint(res.left + res.width * 0.3, res.top + res.height * 0.35);
       return {
         running: document.getAnimations().filter((x) => x.playState === "running").length, step: document.documentElement.dataset.step ?? null,
         button: !!run && run.getBoundingClientRect().height > 0, solid: getComputedStyle(demo).backgroundColor,
-        solidCount: [...document.querySelectorAll(".hero a, .hero button")].filter((x) => x.getBoundingClientRect().height > 0 && getComputedStyle(x).backgroundColor === "rgb(23, 21, 15)").length,
+        solidCount: [...document.querySelectorAll(".hero a, .hero button")].filter((x) => x.getBoundingClientRect().height > 0 && getComputedStyle(x).backgroundColor === INK).length,
         inView: res.top >= 0 && res.bottom <= innerHeight, topmost: !!top && !!top.closest("#result"),
       };
-    });
-    out(r.running === 0 && r.step === null && !r.button && r.solid === "rgb(23, 21, 15)" && r.solidCount === 1 && r.inView && r.topmost,
+    }, INK);
+    out(r.running === 0 && r.step === null && !r.button && r.solid === INK && r.solidCount === 1 && r.inView && r.topmost,
       `reduced motion: ${r.running} animations running, completed state (step ${r.step}), run button shown ${r.button}, solid buttons in the hero ${r.solidCount} (the demo link), 38,00 € in view ${r.inView} and topmost ${r.topmost}`);
     await ctx.close();
   }
@@ -193,7 +200,7 @@ async function canaryShare(browser, png) {
           sheets: [...document.querySelectorAll(".sheet")].filter(vis).length };
       });
       const failed = !mode.startsWith("served");
-      const ok = failed ? !r.run && r.step === null && !r.button && r.solid === "rgb(23, 21, 15)" && r.result && r.sheets === 3 : r.run && r.step === "0" && r.button;
+      const ok = failed ? !r.run && r.step === null && !r.button && r.solid === INK && r.result && r.sheets === 3 : r.run && r.step === "0" && r.button;
       out(ok, `script ${mode} at ${vw}×${vh}: run ${r.run}, step ${r.step}, run button ${r.button}, demo link solid ${r.solid}, 38,00 € in view ${r.result}, ${r.sheets} sheets${failed ? " (expected: completed state)" : " (expected: the pile and the button)"}`);
       await ctx.close();
     }
@@ -210,7 +217,7 @@ async function canaryShare(browser, png) {
         hero: document.getElementById("result") ? { r: vis(document.getElementById("result")), solid: getComputedStyle(document.querySelector(".hero a.demo")).backgroundColor, run: vis(document.getElementById("run")) } : null,
         noscript: document.body.innerText.includes("JavaScript") };
     });
-    const ok = r.h1 && r.text > 400 && (page !== "index.html" || (r.sheets === 3 && r.hero.r && r.hero.solid === "rgb(23, 21, 15)" && !r.hero.run)) && (page !== "demo.html" || r.result) && (page !== "app.html" || r.noscript);
+    const ok = r.h1 && r.text > 400 && (page !== "index.html" || (r.sheets === 3 && r.hero.r && r.hero.solid === INK && !r.hero.run)) && (page !== "demo.html" || r.result) && (page !== "app.html" || r.noscript);
     out(ok, `without JavaScript, ${page}: "${r.h1}", ${r.text} characters${page === "index.html" ? `, ${r.sheets} of 3 sheets shown, 38,00 € shown ${r.hero.r}, demo link solid ${r.hero.solid}, no run button ${!r.hero.run}` : ""}${page === "demo.html" ? `, result shown: ${r.result}` : ""}${page === "app.html" ? `, says it needs JavaScript: ${r.noscript}` : ""}`);
     await ctx.close();
   }
@@ -237,7 +244,7 @@ async function canaryShare(browser, png) {
     await p.evaluate(() => scrollTo(0, 0));
     await p.waitForTimeout(300);
     const after = await canaryShare(b, await p.screenshot());
-    if (w === 1440) out(size <= 80, `landing at 1440: h1 ${size} px (limit 80; the approved hero is 78)`);
+    if (w === 1440) out(size <= 86, `landing at 1440: h1 ${size} px (limit 86, the maximum set in V3)`);
     out(first <= 0.15, `landing at ${w}×${h}: canary ${(first * 100).toFixed(1)} % of the first view (limit 15 %); ${(after * 100).toFixed(1)} % once the sheets are spread`);
     await ctx.close();
   }

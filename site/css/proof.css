@@ -43,6 +43,8 @@
  .demo .vat{margin-top:7px;font-size:14px}
  .demo .split{max-width:none;color:var(--ink);font-size:16px;line-height:1.52;letter-spacing:-.016em}
  .demo .split a,.demo .llist a{font-weight:660;text-decoration-thickness:1.5px;text-underline-offset:3px;border-radius:3px}
+ /* 44 px targets. The negative margin keeps the lines where they are. */
+ .demo .split a,.demo .llist a{display:inline-flex;align-items:center;min-height:44px;margin-block:-13px}
  .demo .split a:hover,.demo .llist a:hover{background:var(--butter)}
  .demo .result .letter{padding:0;margin:-12px 0 6px;background:var(--sun);border-color:#e4cc67;border-radius:14px;box-shadow:none}
  .demo .letter summary{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:5px 16px;align-items:center;margin:0;padding:17px var(--gutter);font:695 20px/1.2 var(--text);letter-spacing:-.04em;border:0;border-radius:14px}
@@ -170,10 +172,8 @@
  .demo .subtract>div.res{padding-block:8px 0;margin-top:6px}
  .demo .verdict{font-size:clamp(20px,5vw,25px)}
  .demo .split{margin:8px 0 0}
- .demo .split a{display:inline-block;padding-block:2px}
  .demo .letter summary span{font-size:14px}
  .demo .calc:focus{outline-offset:3px}
- .demo .llist a{display:inline-flex;align-items:center;min-height:28px}
 }
 @media screen and (max-width:365px){
  .demo .summary .subtract .res dd{font-size:clamp(31px,10.7vw,39px)}

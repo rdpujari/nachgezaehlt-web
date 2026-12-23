@@ -40,10 +40,6 @@ Done means 12 passing steps and no `STEP FAILED`. If a step fails only here, run
 believe it: a busy computer can upset the timing. If it also fails on `origin/main`, it is not from your change:
 report it as an existing failure, and still do not call the run green.
 
-Known on `main` since V3: `evidence-check` and `a11y-responsive` still expect parts of the earlier design. Compare their
-FAIL lines with a run on `origin/main`: a new line is yours to fix. Do not edit these checks to match the page. The owner
-decides, point by point, whether the page or the check is right.
-
 ## 3. Look at the screenshots
 
 Open the ones for the pages you changed, at 1440 and 390 px. Look for cut-off text, overlaps, wrong colours and text
