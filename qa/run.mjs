@@ -17,6 +17,7 @@ const steps = [
   ["App letter, founder's rule", "qa/app-letter.cjs"],
   ["Notice", "qa/notice-check.mjs"],
   ["Accessibility, layout, weight", "qa/a11y-responsive.cjs"],
+  ["V3 release reliability", "qa/release-reliability.cjs"],
   ["Screenshots", "qa/screens.cjs"],
 ];
 let failed = 0;

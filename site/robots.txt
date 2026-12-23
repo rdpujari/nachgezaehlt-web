@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://nachgezaehlt.vercel.app/sitemap.xml

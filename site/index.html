@@ -5,22 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="meta.title">Nachgezählt – Rechnung, Lieferschein und Bestellung nachrechnen</title>
 <meta name="description" data-i18n-attr="content:meta.desc" content="Nachgezählt legt Rechnung, Lieferschein und Bestellung übereinander und zeigt auf den Cent, was zu viel berechnet ist. Ein unabhängiges Experimentierprojekt für Bäckereien, Cafés und Restaurants.">
-<meta name="theme-color" content="#F6F4EE">
+<meta name="theme-color" content="#ffda3d">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nachgezählt">
 <meta property="og:title" data-i18n-attr="content:meta.title" content="Nachgezählt – Rechnung, Lieferschein und Bestellung nachrechnen">
 <meta property="og:description" data-i18n-attr="content:meta.desc" content="Nachgezählt legt Rechnung, Lieferschein und Bestellung übereinander und zeigt auf den Cent, was zu viel berechnet ist. Ein unabhängiges Experimentierprojekt für Bäckereien, Cafés und Restaurants.">
-<!-- og:image stays relative until the site has its own domain. Then write the full address here and in demo.html, e.g. https://<domain>/og-image.png. -->
-<meta property="og:image" content="og-image.png">
+<link rel="canonical" href="https://nachgezaehlt.vercel.app/">
+<meta property="og:url" content="https://nachgezaehlt.vercel.app/">
+<meta property="og:image" content="https://nachgezaehlt.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="de_DE">
 <meta property="og:locale:alternate" content="en_GB">
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo-nz.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/schibsted-nz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="brand/butter.webp" as="image" type="image/webp" media="(min-width:641px) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
+<link rel="preload" href="brand/butter-mobile.webp" as="image" type="image/webp" media="(max-width:640px) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
+<link rel="modulepreload" href="landing.js">
+<link rel="modulepreload" href="atelier.js">
+<link rel="modulepreload" href="i18n.js">
+<link rel="modulepreload" href="numfmt.js">
+<link rel="modulepreload" href="calculator.js">
 <link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/signature.css">
 <link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/atelier.css">
 <script src="i18n-boot.js"></script>
 <script src="hero-boot.js"></script>
 </head>
@@ -327,7 +338,6 @@
 <footer class="site"><div class="wrap">
   <div>
     <img src="brand/wordmark-plain.svg" alt="Nachgezählt" width="120" height="22">
-    <p><strong data-i18n="notice.a">Ein unabhängiges Experimentierprojekt.</strong> <span data-i18n="foot.p">Nicht kommerziell. Alle Beispiele haben erfundene Zahlen; keine echte Rechnung, kein echter Lieferant.</span></p>
   </div>
   <nav aria-label="Fußzeile" data-i18n-attr="aria-label:foot.nav">
     <a href="demo.html" data-i18n="foot.demo">Demo mit Beispielen</a>
@@ -338,6 +348,7 @@
 </div></footer>
 <script type="module" src="i18n.js"></script>
 <script type="module" src="landing.js"></script>
+<script type="module" src="atelier.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

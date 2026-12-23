@@ -71,7 +71,24 @@ function markCells(lines) {
   });
 }
 
+function selectExample(id) {
+  byId("exampleBanner").hidden = !id;
+  setDyn(byId("exampleNote"), DEMO_NOTE[id]);
+  for (const button of byId("demos").querySelectorAll("[data-demo]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.demo === id));
+  }
+}
+
+function edited() {
+  if (!byId("exampleBanner").hidden) selectExample(null);
+  showError(null);
+  hideResult();
+}
+
 function hideResult() {
+  if (last) {
+    for (const cell of byId("lines").querySelectorAll("[data-key].off, [data-key].hand")) cell.classList.remove("off", "hand");
+  }
   byId("resultStep").hidden = true;
   last = null;
 }
@@ -112,11 +129,16 @@ function addRow(line = {}) {
   remove.type = "button";
   remove.className = "rm-btn";
   remove.textContent = "×";
-  remove.addEventListener("click", () => { tr.remove(); nameRows(); hideResult(); byId("exampleBanner").hidden = true; });
+  remove.addEventListener("click", () => {
+    const sibling = tr.nextElementSibling || tr.previousElementSibling;
+    tr.remove(); nameRows(); edited(); updateMemoNote();
+    (sibling?.querySelector('[data-key="item"]') || byId("addLine")).focus();
+  });
   td.append(remove);
   byId("lines").tBodies[0].append(tr);
   labelCells();
   nameRows();
+  return tr;
 }
 
 // A screen reader hears which row a control belongs to: the remove button and every field name the row's item,
@@ -170,12 +192,9 @@ function readLines() {
 
 // The public site has no document reader and no upload: the owner types the lines, and the rules check them.
 
-let currentDemo = DEMOS[0];
 function loadDemo(demo) {
-  currentDemo = demo;
   setParty(demo.supplier, demo.invoiceNumber);
-  byId("exampleBanner").hidden = !demo.id;
-  setDyn(byId("exampleNote"), DEMO_NOTE[demo.id]);
+  selectExample(demo.id);
   setLines(demo.lines, demo.invoice);
   showError(null);
 }
@@ -184,7 +203,8 @@ function loadDemo(demo) {
 function clearAll() {
   loadDemo({ supplier: "", invoiceNumber: "", lines: [], invoice: null });
   addRow();
-  window.scrollTo({ top: 0, behavior });
+  byId("lines").querySelector('[data-key="item"]').focus({ preventScroll: true });
+  byId("lines-title").scrollIntoView({ block: "start", behavior });
 }
 
 // Supplier and invoice number for the letter: shown in the form, so the owner can correct them.
@@ -227,6 +247,11 @@ const isEmptyLine = (l) => FIELDS.every(([k]) => l[k] === null || l[k] === undef
 
 function runCheck() {
   showError(null);
+  // A partially typed number (e.g. "1e") reads as an empty string.
+  // Never silently treat that as a missing amount.
+  for (const input of document.querySelectorAll('#lines input[type="number"], #net, #vat, #gross')) {
+    if (input.validity.badInput) { hideResult(); input.reportValidity(); return; }
+  }
   try {
     const typed = readLines().filter((l) => !isEmptyLine(l));
     if (typed.length === 0) throw new Error("empty");
@@ -264,19 +289,35 @@ function runCheck() {
   }
 }
 
+// Compact the sample picker on a phone. Keep reset outside the disclosure.
+const sampleList = document.querySelector('.sample-list');
+const phonePicker = matchMedia('(max-width:760px)');
+if (sampleList) {
+  sampleList.open = !phonePicker.matches;
+  phonePicker.addEventListener('change', () => {sampleList.open = !phonePicker.matches;});
+}
+
 for (const b of byId("demos").querySelectorAll("button")) {
-  b.addEventListener("click", () => loadDemo(DEMOS.find((d) => d.id === b.dataset.demo)));
+  b.addEventListener("click", () => {
+    loadDemo(DEMOS.find((d) => d.id === b.dataset.demo));
+    if (phonePicker.matches) {
+      sampleList.open = false;
+      sampleList.querySelector("summary").focus({ preventScroll: true });
+    }
+  });
 }
 byId("newCheck").addEventListener("click", clearAll);
 byId("nextCheck").addEventListener("click", clearAll);
-byId("addLine").addEventListener("click", () => { addRow(); hideResult(); });
+byId("addLine").addEventListener("click", () => {
+  const row = addRow();
+  edited();
+  row.querySelector('[data-key="item"]').focus();
+});
 // Any change to the lines or the invoice fields makes the shown result old: hide it until the next check.
 for (const id of ["lines", "net", "vat", "gross", "supplierName", "invoiceNumber"]) {
-  if (id === "lines") byId(id).addEventListener("change", hideResult);
-  byId(id).addEventListener("input", hideResult);
+  if (id === "lines") byId(id).addEventListener("change", edited);
+  byId(id).addEventListener("input", edited);
 }
-// Changing a line means the lines are no longer the invented example.
-byId("lines").addEventListener("input", () => { byId("exampleBanner").hidden = true; });
 byId("check").addEventListener("click", runCheck);
 // Sending the letter: each button only opens the owner's own app with the letter filled in, or saves a file.
 // Nothing leaves the page by itself; the owner picks the supplier and presses send. The letter text is the
@@ -620,6 +661,7 @@ document.addEventListener("nz:lang", () => {
 
 showMemory();
 loadDemo(DEMOS[0]);
+byId("main").dataset.ready = "true";
 
 // Linked from the start page as app.html#sample: run the dairy example end to end and show the findings.
 if (location.hash === "#sample") byId("check").click();

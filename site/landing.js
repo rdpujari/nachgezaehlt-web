@@ -27,12 +27,16 @@ if (stage) {
   addEventListener("resize", measure);
   document.addEventListener("nz:lang", () => requestAnimationFrame(measure));
 
-  if (btn && h.dataset.step !== undefined) {
+  // A slow module can arrive after the fallback has shown the finished
+  // papers. Keep them in place and let the visitor replay the sequence.
+  if (btn && !reduced.matches) {
+    h.classList.add("run");
     row.hidden = false;
     hint.hidden = false;
     const sheets = [...stage.querySelectorAll(".sheet")];
     let timers = [];
-    let mode = "idle"; // idle | playing | done
+    let replayTimer, replayObserver;
+    let mode = h.dataset.step === undefined ? "done" : "idle"; // idle | playing | done
     let said = -1;
     const T = { align: 1400, qty: 1300, price: 1300 };
     // Live-region sentences, one per step. Amounts use the format of the language.
@@ -73,16 +77,26 @@ if (stage) {
       });
     }
     function finish() { mode = "done"; render(); }
+    function cancelReplay() {
+      clearTimeout(replayTimer);
+      replayObserver?.disconnect();
+      replayTimer = replayObserver = undefined;
+    }
     function play() {
+      cancelReplay();
       mode = "playing"; render();
       spread(); say(1);
       timers.push(setTimeout(() => { set(2); say(2); }, T.align));
       timers.push(setTimeout(() => { set(3); say(3); }, T.align + T.qty));
       timers.push(setTimeout(() => { set(4); say(4); timers.push(setTimeout(finish, 900)); }, T.align + T.qty + T.price));
     }
-    function jump(n) {
+    function stop() {
+      cancelReplay();
       timers.forEach(clearTimeout); timers = [];
       sheets.forEach((s) => s.getAnimations().forEach((a) => a.cancel()));
+    }
+    function jump(n) {
+      stop();
       h.classList.add("instant");
       set(n);
       void h.offsetWidth;
@@ -93,7 +107,37 @@ if (stage) {
       if (step() === 0) { play(); return; }
       jump(0); say(0); mode = "idle"; render();
     });
-    document.addEventListener("nz:lang", () => { render(); if (said >= 0) say(said); });
+    document.addEventListener("nz:lang", ({ detail }) => {
+      if (detail.replay && !reduced.matches) {
+        const resume = mode !== "idle" || replayTimer !== undefined || !!replayObserver;
+        stop();
+        set(0);
+        mode = "idle";
+        said = -1;
+        status.textContent = "";
+        // Let the cow and underline enter first. A click during the entrance
+        // starts the check immediately and cancels this scheduled replay.
+        if (resume) {
+          const schedule = () => {
+            replayTimer = setTimeout(() => {
+              replayTimer = undefined;
+              if (!reduced.matches) play();
+            }, 800);
+          };
+          // A footer switch should not run the comparison out of sight.
+          if ("IntersectionObserver" in window) {
+            replayObserver = new IntersectionObserver(([entry], observer) => {
+              if (observer !== replayObserver) return;
+              clearTimeout(replayTimer);
+              if (entry.isIntersecting) schedule();
+            });
+            replayObserver.observe(btn);
+          } else schedule();
+        }
+      }
+      render();
+      if (said >= 0) say(said);
+    });
     render();
     h.dataset.ready = "1"; // tells hero-boot.js the sequence is wired; without it the page falls back to the completed state
   }
@@ -103,25 +147,32 @@ if (stage) {
 // The copies in "Was es findet" settle under their invoice; "Bleibt im Browser" is stamped. Nothing is armed
 // before the first scroll, so a page that is never scrolled (or printed, or captured whole) shows the end state.
 if (!reduced.matches && "IntersectionObserver" in window) {
-  const arm = () => {
-    removeEventListener("scroll", arm);
+  const fsets = document.querySelector(".fsets");
+  const cards = [...fsets.querySelectorAll(".fset")];
+  const stampMark = document.querySelector("[data-stamp]");
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }, { threshold: 0.6 });
+  function arm(replay) {
+    removeEventListener("scroll", firstScroll);
+    io.disconnect();
+    fsets.classList.remove("armed");
+    for (const card of cards) card.classList.remove("in");
+    stampMark?.classList.remove("armed", "in");
     if (reduced.matches) return;
-    const fsets = document.querySelector(".fsets");
     const below = (el) => el.getBoundingClientRect().top > innerHeight * 0.9;
-    const items = [...document.querySelectorAll(".fset")].filter(below);
-    const stampMark = document.querySelector("[data-stamp]");
-    const targets = [...items, ...(stampMark && below(stampMark) ? [stampMark] : [])];
+    const items = replay ? cards : cards.filter(below);
+    const targets = [...items, ...(stampMark && (replay || below(stampMark)) ? [stampMark] : [])];
     if (!targets.length) return;
     if (items.length) fsets.classList.add("armed");
-    for (const fset of [...document.querySelectorAll(".fset")].filter((f) => !items.includes(f))) fset.classList.add("in");
+    for (const card of cards) if (!items.includes(card)) card.classList.add("in");
     if (targets.includes(stampMark)) stampMark.classList.add("armed");
     void document.body.offsetHeight; // the armed state is drawn before anything settles
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    }, { threshold: 0.6 });
     targets.forEach((t) => io.observe(t));
-  };
-  addEventListener("scroll", arm, { passive: true });
+  }
+  const firstScroll = () => arm(false);
+  addEventListener("scroll", firstScroll, { passive: true });
+  document.addEventListener("nz:lang", ({ detail }) => { if (detail.replay) arm(true); });
 }
 
 /* ---------- the calculator ---------- */

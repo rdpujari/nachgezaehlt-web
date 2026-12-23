@@ -141,3 +141,15 @@
   .summary .subtract .res dd{font-size:34px}
   .cases a{padding:10px 12px}
 }
+
+@media screen{
+ .demo-head h1{font:760 clamp(34px,4.5vw,63px)/1.01 var(--text);letter-spacing:-.063em;text-wrap:balance;margin-bottom:18px}
+ .demo-head p{letter-spacing:-.013em}
+ .cases{border-radius:12px;background:white}
+ .cases a{border-radius:10px;transition:background .16s}
+ .cases a b{font:700 16px/1.15 var(--text);letter-spacing:-.028em}
+ .cases a:hover{background:var(--sun)}
+ .cases a[aria-current]{background:var(--ink);color:var(--butter)}
+ .result{border-color:var(--hair);box-shadow:0 3px 4px #18160f0a,0 18px 52px -25px #18160f45}
+ .result h2,.verdict{font-family:var(--text);letter-spacing:-.045em;font-weight:720;line-height:1.13}
+}

@@ -11,7 +11,7 @@ const site = join(root, "site");
 const config = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8"));
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
-  ".mjs": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2",
+  ".mjs": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2",
   ".woff": "font/woff", ".txt": "text/plain; charset=utf-8", ".json": "application/json", ".xml": "application/xml",
 };
 // vercel.json sources use "(.*)" groups only; every matching rule applies, a later rule wins on the same key.

@@ -75,7 +75,16 @@ function localiseNumbers(scope, en) {
   }
 }
 
-function updateSwitches() {
+export function updateSwitches() {
+  // Keep the selected language across page loads even with storage disabled.
+  for (const a of document.querySelectorAll("a[href]:not([data-lang-switch])")) {
+    if (a.getAttribute("href").startsWith("#")) continue;
+    const url = new URL(a.href);
+    if (url.origin !== location.origin || !/^\/(?:index|demo|app|impressum)\.html$|^\/$/.test(url.pathname)) continue;
+    if (lang === "en") url.searchParams.set("lang", lang);
+    else url.searchParams.delete("lang");
+    a.href = url.href;
+  }
   const other = lang === "en" ? "de" : "en";
   for (const a of document.querySelectorAll("[data-lang-switch]")) {
     const short = a.textContent.trim().length <= 2;
@@ -92,7 +101,19 @@ function updateSwitches() {
 
 export async function setLang(next, { save = true } = {}) {
   if (next !== "en" && next !== "de") return;
-  const en = next === SOURCE ? null : await load();
+  let en = null;
+  if (next !== SOURCE) {
+    try { en = await load(); }
+    catch {
+      // The dictionary is optional. Leave the working German page and
+      // any entered invoice in place. Keep the saved preference for next time.
+      root.classList.remove("i18n-wait");
+      updateSwitches();
+      return;
+    }
+  }
+  const replay = save && next !== lang;
+  root.classList.add("lang-reset");
   lang = next;
   translate(document, en);
   localiseNumbers(document, !!en);
@@ -105,7 +126,11 @@ export async function setLang(next, { save = true } = {}) {
   }
   updateSwitches();
   root.classList.remove("i18n-wait");
-  document.dispatchEvent(new CustomEvent("nz:lang", { detail: { lang } }));
+  document.dispatchEvent(new CustomEvent("nz:lang", { detail: { lang, replay } }));
+  // Commit the translated layout without motion, then start the same CSS
+  // entrances as on first paint. Keep inputs, focus and scroll position.
+  void root.offsetWidth;
+  root.classList.remove("lang-reset");
 }
 
 // Text a script adds later (a rendered result) is translated by the script itself;
@@ -116,12 +141,18 @@ export function translateWithin(scope) {
 
 document.addEventListener("click", (event) => {
   const a = event.target.closest("[data-lang-switch]");
-  if (!a) return;
+  if (!a || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   setLang(lang === "en" ? "de" : "en");
 });
 
 const first = wanted();
-if (first !== SOURCE) await setLang(first, { save: false });
-else { updateSwitches(); root.classList.remove("i18n-wait"); }
-export const ready = Promise.resolve();
+export const ready = first !== SOURCE ? setLang(first, { save: false }) : Promise.resolve();
+if (first === SOURCE) { updateSwitches(); root.classList.remove("i18n-wait"); }
+// A stalled translation must not block checking invoices. Late translations
+// use the same nz:lang redraw as a manual switch.
+else {
+  let timer;
+  await Promise.race([ready, new Promise(resolve => { timer = setTimeout(resolve, 700); })]);
+  clearTimeout(timer);
+}
