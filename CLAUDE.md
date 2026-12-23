@@ -8,6 +8,8 @@ costs a business money, so the bar is "the checks pass", not "it looks finished"
 - Run the `verify` skill (`.claude/skills/verify/SKILL.md`). For a change that touches nothing under `site/`,
   `cases/`, `checks/` or `qa/`, `node checks/all.mjs` is enough.
 - Report what ran and its RESULT lines. If a check could not run, say so.
+- A hook (`.claude/settings.json`, `checks/hook.mjs`) runs `checks/all.mjs` after every edit and before you finish. Do not work around it.
+- Before a pull request, run the `pre-pr-review` skill.
 
 ## Changing how amounts are worked out
 
@@ -18,6 +20,7 @@ costs a business money, so the bar is "the checks pass", not "it looks finished"
 ## Do not
 
 - Push to `main`: it deploys the live site at once. Work on a branch. The owner decides on push and merge.
+  `.claude/settings.json` asks before a push that could reach `main`. Do not remove that rule.
 - Change an `expected` value, a `confirmedBy` entry or `cases/retired.json`, or delete a case. Ask the owner.
 - Invent a price, a rule, a source or a confirmation.
 - Weaken or remove a check to make it pass.

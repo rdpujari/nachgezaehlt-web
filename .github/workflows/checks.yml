@@ -1,5 +1,6 @@
 name: Checks
 
+# Runs the same 12 steps as qa/run.mjs and the verify skill. The browser steps run side by side.
 on:
   push:
     branches: [main]
@@ -8,6 +9,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   checks:
@@ -25,9 +30,54 @@ jobs:
         run: node checks/all.mjs
       - name: Calculator and result-view regression tests
         run: node --test qa/*.test.mjs && node qa/engine-check.mjs
+      - name: Static demo result up to date
+        run: node qa/build-static.mjs --check
+
+  browser:
+    name: Browser (${{ matrix.step }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - step: text-match.cjs
+          - step: app-letter.cjs
+          - step: notice-check.mjs
+          - step: release-reliability.cjs
+          - step: screens.cjs
+          # These two fail on main since the V3 redesign: they still expect parts of the earlier design.
+          # They run and report, but do not block. Remove "known: true" once the owner has settled each point.
+          - step: evidence-check.cjs
+            known: true
+          - step: a11y-responsive.cjs
+            known: true
+    env:
+      NZ_SCREENS: /tmp/screens
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
       - name: Install browser test runner
         run: |
           npm install --no-save --package-lock=false playwright@1.62.1
           npx playwright install --with-deps chromium
-      - name: V3 loading and responsive regression tests
-        run: node qa/release-reliability.cjs
+      - name: Run qa/${{ matrix.step }}
+        env:
+          STEP: ${{ matrix.step }}
+          KNOWN: ${{ matrix.known }}
+        run: |
+          set +e
+          node "qa/$STEP" 2>&1 | tee /tmp/step.log
+          code=${PIPESTATUS[0]}
+          if [ "$KNOWN" != "true" ]; then exit "$code"; fi
+          if [ "$code" -eq 0 ]; then
+            echo "::notice title=$STEP passes now::Remove 'known: true' in checks.yml so that it blocks again."
+          else
+            echo "::warning title=$STEP fails, known since V3::$(grep -c FAIL /tmp/step.log) failing lines, see the log."
+            { echo "### $STEP fails (known since V3, not blocking)"; echo '```'; grep FAIL /tmp/step.log | cut -c1-300; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit 0
