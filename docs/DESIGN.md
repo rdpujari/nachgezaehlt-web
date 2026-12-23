@@ -11,15 +11,11 @@
 4. **Colours, rings and rules carry meaning.** What each one means is not written down here until the owner has
    confirmed it. Keep their present use, and ask before giving one a new use.
 
-## Limits the QA enforces
+## Limits
 
-`qa/a11y-responsive.cjs` holds the exact list. In short:
+`qa/a11y-responsive.cjs` holds the limits for sideways scroll, control size, focus, contrast, reduced motion, pages
+without JavaScript, page weight and heading size. `qa/release-reliability.cjs` covers loading, languages, phone
+layout and the invoice editor.
 
-- no sideways scroll from 320 to 1440 px
-- controls at least 44 × 44 px, a visible focus on every stop, a skip link first
-- WCAG AA text contrast
-- with reduced motion the page opens in its finished state; it is readable without JavaScript
-- at most 300 KB per page, uncompressed
-- red only on amounts, and an h1 of at most 80 px at 1440 px
-
-If a design needs a limit changed, ask the owner; do not edit the check to fit.
+If a page misses a limit, tell the owner, who decides whether the page or the limit changes. Do not edit the check
+to fit.

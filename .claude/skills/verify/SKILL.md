@@ -5,7 +5,7 @@ description: Check a change to the Nachgezählt site end to end before calling i
 
 # Verify a change
 
-`qa/run.mjs` lists every step and is the authority. In one go it takes about three minutes, so run its steps
+`qa/run.mjs` lists every step and is the authority. In one go it takes several minutes, so run its steps
 side by side as below. If its list has a step that is missing here, run that step too and update this file.
 
 ## 1. Find Playwright
@@ -29,15 +29,16 @@ out=$(mktemp -d); export NZ_SCREENS="$out/screens"
 (for s in checks/all.mjs qa/calculator.test.mjs qa/result-view.test.mjs qa/engine-check.mjs "qa/build-static.mjs --check"; do
   node $s || echo "STEP FAILED: $s"; done) > "$out/quick.log" 2>&1 &
 port=4181
-for s in evidence-check text-match app-letter notice-check a11y-responsive screens; do
+for s in evidence-check text-match app-letter notice-check a11y-responsive release-reliability screens; do
   f=$(ls qa/$s.*); (NZ_PORT=$port node "$f" || echo "STEP FAILED: $f") > "$out/$s.log" 2>&1 &
   port=$((port+1))
 done
 wait; grep -H "^RESULT\|STEP FAILED\|^FAIL" "$out"/*.log; echo "Logs and screenshots: $out"
 ```
 
-Done means 11 RESULT lines and no `STEP FAILED`. If a step fails only here, run it again alone before you
-believe it: a busy computer can upset the timing.
+Done means 12 passing steps and no `STEP FAILED`. If a step fails only here, run it again alone before you
+believe it: a busy computer can upset the timing. If it also fails on `origin/main`, it is not from your change:
+report it as an existing failure, and still do not call the run green.
 
 ## 3. Look at the screenshots
 
