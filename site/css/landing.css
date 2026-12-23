@@ -606,7 +606,8 @@ html.instant *{transition:none!important}
  .stage-col::before{right:-37px;bottom:calc(100% - 41px);clip-path:polygon(0 0,100% 0,100% 45%,72% 93%,0 100%)}
  .hero .cta{max-width:64%}
  /* Once the sheets are spread the cow is gone: the hint keeps to one line, so nothing below it moves.
-    Under 323 px it takes two lines from the start and keeps them. */
+    Under 323 px it always has room for two lines instead. */
+ @media(max-width:322.98px){.hero .hint{min-height:2.8em}}
  @media(min-width:323px){html:not([data-step="0"]) .hero .cta{max-width:none}}
  .hero .hint{max-width:100%;text-wrap:pretty}
  .hero .cta .btn{min-height:48px}
