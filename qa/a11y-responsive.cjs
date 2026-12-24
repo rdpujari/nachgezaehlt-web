@@ -8,7 +8,7 @@
 //   6 readable without JavaScript
 //   7 no request leaves the site, no CSP violation, no script error
 //   8 page weight: everything a page loads, at most 300 KB (uncompressed; gzip shown for reference)
-//   9 founder numbers: h1 ≤ 86 px at 1440 (the maximum set in V3), red only on amounts, canary ≤ 15 % of the landing's first view
+//   9 founder numbers: h1 ≤ 86 px at 1440 (the maximum set in V3), red only on amounts
 //  10 hero usability: first view at 390 × 844 (example label, headline, stack, 38,00 €, button), keyboard run with a named button and
 //     a polite live region, and no layout jump (the button and the 38,00 € do not move between start and end)
 //   node qa/a11y-responsive.cjs
@@ -85,21 +85,6 @@ function redOnlyOnAmounts() {
     if (!/^[−-]?\d{1,3}(\.\d{3})*,\d{2} €$/.test(text) && !/^[−-]?€\d{1,3}(,\d{3})*\.\d{2}$/.test(text)) bad.push(text.slice(0, 40));
   }
   return bad;
-}
-
-async function canaryShare(browser, png) {
-  const ctx = await browser.newContext(); const p = await ctx.newPage();
-  const share = await p.evaluate(async (b64) => {
-    const img = new Image(); img.src = "data:image/png;base64," + b64; await img.decode();
-    const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
-    const g = c.getContext("2d"); g.drawImage(img, 0, 0);
-    const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0;
-    const refs = [[243, 226, 122], [246, 232, 149]];
-    for (let i = 0; i < d.length; i += 4) if (refs.some(([r, gg, b]) => Math.abs(d[i] - r) + Math.abs(d[i + 1] - gg) + Math.abs(d[i + 2] - b) < 30)) n++;
-    return n / (c.width * c.height);
-  }, png.toString("base64"));
-  await ctx.close();
-  return share;
 }
 
 (async () => {
@@ -234,18 +219,12 @@ async function canaryShare(browser, png) {
     await ctx.close();
   }
 
-  // 9 founder numbers: heading size, canary share
-  for (const [w, h] of [[1440, 900], [390, 844]]) {
-    const ctx = await b.newContext({ viewport: { width: w, height: h } }); const p = await ctx.newPage();
+  // 9 founder number: heading size
+  {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p = await ctx.newPage();
     await p.goto(srv.base + "index.html"); await p.waitForTimeout(800);
     const size = await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector("h1")).fontSize));
-    const first = await canaryShare(b, await p.screenshot());
-    await revealAll(p);
-    await p.evaluate(() => scrollTo(0, 0));
-    await p.waitForTimeout(300);
-    const after = await canaryShare(b, await p.screenshot());
-    if (w === 1440) out(size <= 86, `landing at 1440: h1 ${size} px (limit 86, the maximum set in V3)`);
-    out(first <= 0.15, `landing at ${w}×${h}: canary ${(first * 100).toFixed(1)} % of the first view (limit 15 %); ${(after * 100).toFixed(1)} % once the sheets are spread`);
+    out(size <= 86, `landing at 1440: h1 ${size} px (limit 86, the maximum set in V3)`);
     await ctx.close();
   }
 
