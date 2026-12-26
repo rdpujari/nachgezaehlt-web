@@ -304,3 +304,29 @@
  .rlines .st.off:has(~.pair-toggle):before{content:"";background:none;border-radius:0;border-bottom:1.6px solid;border-right:1.6px solid;transform:rotate(45deg);width:6px;height:6px;vertical-align:3px;margin-right:8px}
  .rlines .picked .st.off:has(~.pair-toggle):before{transform:rotate(225deg);vertical-align:0}
 }
+
+/* V4: mark the billed figures, keeping their source rows readable throughout. */
+.hero .inspect-price{display:inline-block;min-width:46px;height:46px;vertical-align:middle;margin-block:-13px;font:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;background:transparent;border:0;padding:0;position:relative;text-decoration:underline dotted;text-underline-offset:4px;text-decoration-thickness:1px}
+.inspect-price:before{content:"";position:absolute;inset:10px 0}
+.inspect-price:after{content:"";position:absolute;inset:9px -4px;border:1.75px solid #aa371c;border-radius:52% 43% 55% 44%;transform:rotate(-7deg);opacity:0;pointer-events:none}
+.hero .inspect-price:is(:hover,:focus-visible),.hero .invoice .inspect-price:focus-visible{background:#ffdf72}
+.hero .inspect-price:is(:hover,:focus-visible):after,html[data-step="2"] [data-fig="billed-qty"] button:after,html[data-step="3"] [data-fig="billed-price"] button:after{opacity:1}
+.hero .check:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media screen and (prefers-reduced-motion:no-preference){
+ .hero::before,.hero .stage-col::before{rotate:var(--cow-lean,0deg);transform-origin:85% 90%;transition:rotate .38s ease,opacity .32s ease,transform .52s var(--ease-paper)}
+ html[data-step="1"] .hero::before,html[data-step="1"] .hero .stage-col::before{animation:nz-nod .68s ease both}
+ @keyframes nz-nod{0%{opacity:1;transform:none}38%{opacity:1;transform:translate(-1%,1%) rotate(-5deg)}100%{opacity:0;transform:translate(12%,8%) rotate(9deg)}}
+ .hero .sheet .paper:after{transition:scale .28s ease;transform-origin:bottom right}
+ .hero .sheet:hover .paper:after{scale:1.28}
+ .hero .paper{overflow:hidden}
+ .hero .sheet .paper:after{background:linear-gradient(315deg,#0002 8%,#fff9 9%,#fff4 14%,transparent 34%)}
+ html[data-step="1"] .sheet .paper:after{animation:nz-curl 1s both}
+ @keyframes nz-curl{0%,100%{scale:1}38%{scale:2.2}}
+ html[data-step="2"] [data-fig="billed-qty"] button,html[data-step="3"] [data-fig="billed-price"] button,.hero .inspect-price:is(:hover,:focus-visible){background-image:linear-gradient(transparent 8%,#ffde55 8% 94%,transparent 94%);background-repeat:no-repeat;animation:nz-marker .46s ease-out both}
+ html[data-step="2"] [data-fig="billed-qty"] button:after,html[data-step="3"] [data-fig="billed-price"] button:after{animation:nz-circle .45s .14s both}
+ @keyframes nz-marker{from{background-size:0 100%}to{background-size:100% 100%}}
+ @keyframes nz-circle{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ html.run:not([data-step]):not(.instant) .hero .gp-stamp .res{animation:nz-press .53s var(--ease-paper)}
+ @keyframes nz-press{from{scale:1.08;rotate:-2deg}65%{scale:.98}to{scale:1;rotate:0deg}}
+}
+@media print{.hero .inspect-price{text-decoration:none}.hero .inspect-price:after{display:none}}

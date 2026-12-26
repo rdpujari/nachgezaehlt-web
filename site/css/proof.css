@@ -179,3 +179,9 @@
  .demo .summary .subtract .res dd{font-size:clamp(31px,10.7vw,39px)}
  .demo .res dt{max-width:10ch}
 }
+@media screen and (prefers-reduced-motion:no-preference){
+ .demo .result .letter-sheet{transform-origin:0 0;animation:nz-letter .48s var(--ease-paper)}
+ @keyframes nz-letter{from{transform:perspective(1100px) rotateX(-20deg);opacity:1}to{transform:none;opacity:1}}
+ .demo .result .trace{background-image:linear-gradient(90deg,#ffdf6077,transparent);background-repeat:no-repeat;animation:trace 1.8s ease-out,nz-light 1.8s ease both}
+ @keyframes nz-light{0%{background-size:0 100%}32%,65%{background-size:100% 100%}100%{background-size:0 100%}}
+}
