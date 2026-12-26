@@ -68,12 +68,21 @@ if (stage) {
     function spread() {
       const first = sheets.map((s) => ({ x: s.offsetLeft, y: s.offsetTop, t: getComputedStyle(s).transform }));
       set(1);
+      window.dispatchEvent(new Event("nz:spread"));
       sheets.forEach((s, i) => {
         const to = getComputedStyle(s).transform;
         // layout offsets ignore transforms: the old transform is replayed from the old box
         const dx = first[i].x - s.offsetLeft, dy = first[i].y - s.offsetTop;
         const from = `translate(${dx}px,${dy}px) ${first[i].t === "none" ? "" : first[i].t}`;
-        s.animate([{ transform: from }, { transform: to || "none" }], { duration: 900, delay: (2 - i) * 80, easing: "cubic-bezier(.22,.8,.24,1)", fill: "backwards" });
+        // A page pivots near its binding, then settles on the original baseline.
+        const end = to === "none" ? "" : to;
+        const turn = [42,-58,-66][i] * (innerWidth < 1110 ? .72 : 1);
+        s.animate([
+          {transform: from},
+          {transform: `translate(${dx*.52}px,${dy*.55-14}px) perspective(1150px) rotateY(${turn}deg) rotateZ(${i-1}deg)`,offset:.42},
+          {transform: `translate(0,-3px) perspective(1150px) rotateY(${-turn*.055}deg) ${end}`,offset:.82},
+          {transform: to}
+        ], {duration:1080,delay:i*92,easing:"cubic-bezier(.27,.63,.36,1)",fill:"backwards"});
       });
     }
     function finish() { mode = "done"; render(); }
@@ -83,6 +92,7 @@ if (stage) {
       replayTimer = replayObserver = undefined;
     }
     function play() {
+      if(reduced.matches){jump(4);say(4);finish();return;}
       cancelReplay();
       mode = "playing"; render();
       spread(); say(1);
@@ -91,6 +101,7 @@ if (stage) {
       timers.push(setTimeout(() => { set(4); say(4); timers.push(setTimeout(finish, 900)); }, T.align + T.qty + T.price));
     }
     function stop() {
+      window.dispatchEvent(new Event("nz:cancel"));
       cancelReplay();
       timers.forEach(clearTimeout); timers = [];
       sheets.forEach((s) => s.getAnimations().forEach((a) => a.cancel()));
@@ -137,6 +148,10 @@ if (stage) {
       }
       render();
       if (said >= 0) say(said);
+    });
+    reduced.addEventListener("change", () => {
+      if(reduced.matches){jump(4);finish();row.hidden=true;hint.hidden=true;}
+      else {row.hidden=false;hint.hidden=false;}
     });
     render();
     h.dataset.ready = "1"; // tells hero-boot.js the sequence is wired; without it the page falls back to the completed state

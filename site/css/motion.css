@@ -1,0 +1,82 @@
+@media screen{
+ html{scroll-padding-top:96px}
+ header.site{position:sticky;top:0;z-index:45}
+ header.site.glass{background:rgba(255,251,232,.88);backdrop-filter:blur(19px) saturate(1.6);-webkit-backdrop-filter:blur(19px) saturate(1.6);box-shadow:0 1px 0 #35200622,0 6px 24px #2417090d,inset 0 2px 0 #ffffffa1}
+ header.site.glass .lang{background:#ffdf4a}
+ .rich .rich-sheet{top:100px}
+ @media(max-width:640px){html{scroll-padding-top:76px}}
+ @media(max-height:500px){header.site{position:relative}html{scroll-padding-top:0}}
+ .hero .sheet.turning > :not(.page-bend){visibility:hidden}
+ .hero .sheet.turning:before{opacity:0}
+ .page-bend{position:absolute;inset:0;perspective:980px;pointer-events:none;filter:drop-shadow(6px 11px 12px #37110021)}
+ .page-bend>div{height:100%;position:absolute;top:0;left:0;overflow:hidden;transform-origin:0 50%;backface-visibility:hidden}
+ .page-bend>div:after{content:"";position:absolute;inset:0;background:#5a3714;opacity:var(--shade);z-index:6}
+ .page-bend .sheet:before{box-shadow:none}
+ .search-beam{position:absolute;pointer-events:none;z-index:9;inset:0;background:radial-gradient(circle at var(--x) var(--y),transparent 0 38px,#ffdd3930 39px,#ffc514a6 41px,#ffef7044 44px,#27190225 72px,#241c1338 190px)}
+ .mail-fold{pointer-events:none;display:block;position:absolute;z-index:12;overflow:hidden;filter:drop-shadow(0 10px 10px #24150626)}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ header.site{transition:background .28s,box-shadow .3s}
+ .hero{--sun:color-mix(in srgb,var(--butter),#ffb369 calc(var(--warmth,0)*45%));background:var(--sun);box-shadow:0 0 0 100vmax var(--sun)}
+ .how{background:linear-gradient(#fff0cc,#fffcf4 52%)}
+ .hero::before,.hero .stage-col::before{translate:var(--lean-x,0) var(--lean-y,0);transition:translate .5s ease-out,rotate .4s ease}
+ html[data-step="0"] .hero.nuzzle .stage-col::before{animation:nuzzle .66s both}
+ @keyframes nuzzle{0%,100%{opacity:1;transform:none}48%{opacity:1;transform:translate(-8px,-9px) rotate(-8deg)}}
+ html[data-step="0"] .hero .sheet{animation:deal .43s cubic-bezier(.16,.76,.26,1) both}
+ html[data-step="0"] .hero .sheet.note{animation-delay:.11s}
+ html[data-step="0"] .hero .sheet.invoice{animation-delay:.14s}
+ @keyframes deal{from{translate:36px 68px;rotate:9deg;opacity:0}70%{translate:-3px -6px;rotate:-1deg;opacity:1}to{translate:0;rotate:0deg;opacity:1}}
+ .hero .sheet .paper:after{background:linear-gradient(315deg,#0002 0 10%,#eee5cf 10.5%,#fffdf4 15%,#59350c2c 15.5%,transparent 21%);transition:scale .38s}
+ html[data-step="0"] .sheet:hover .paper:after{scale:1.75}
+ .hero #result{display:inline-block}
+ html.run:not([data-step]):not(.instant) #result:after{content:"";position:absolute;inset:-.2em -.39em -.17em;border:2px solid currentColor;transform:rotate(-8deg);border-radius:54% 46% 52% 43%;animation:ink41 .72s both;pointer-events:none}
+ @keyframes ink41{from{clip-path:polygon(0 0,0 0,0 0,0 0)}to{clip-path:polygon(0 0,200% 0,200% 200%,0 200%)}}
+ .fset.float-food h3:before{animation:food41 1.15s ease both}
+ .fsets .fset h3:before{translate:var(--drift,0px) 0;transition:translate .36s ease-out,rotate .4s,scale .4s}
+ @keyframes food41{0%{transform:translateY(25px) rotate(-12deg) scale(.8)}45%{transform:translateY(-13px) rotate(7deg) scale(1.08)}75%{transform:translateY(4px) rotate(-3deg)}100%{transform:none}}
+ .rlines.read-lines>li{animation:pass41 .54s calc(.32s + var(--line)*.22s) both}
+ .rlines.read-lines>li:has(.st.off){animation-name:flag41}
+ @keyframes pass41{0%,100%{box-shadow:inset 0 0 transparent}45%{box-shadow:inset 0 -3px #27634b}}
+ @keyframes flag41{0%{background-color:transparent}35%{background-color:#ffdc43;box-shadow:inset 4px 0 #b03421}100%{background-color:#ffdc4326;box-shadow:inset 0 0 transparent}}
+ .calc-out .out-range{position:relative;isolation:isolate}
+ .out-range.pouring:before{content:"";position:absolute;inset:-3px -6px;z-index:-1;background:#ffdd40;border-radius:6px;animation:pour41 1.12s both}
+ @keyframes pour41{
+   0%{clip-path:polygon(0 100%,25% 100%,50% 100%,75% 100%,100% 100%,100% 100%,0 100%)}
+   40%{clip-path:polygon(0 58%,25% 39%,50% 60%,75% 42%,100% 49%,100% 100%,0 100%)}
+   70%{clip-path:polygon(0 8%,25% 15%,50% 2%,75% 17%,100% 6%,100% 100%,0 100%)}
+   100%{clip-path:polygon(0 64%,25% 64%,50% 64%,75% 64%,100% 64%,100% 100%,0 100%)}
+ }
+ .mail-fold{animation:envelope41 1.08s ease-in-out forwards}
+ .mail-fold:before,.mail-fold:after{content:"";position:absolute;inset:0;background:linear-gradient(32deg,#f3bd38 49.7%,transparent 50%),linear-gradient(-32deg,#ffdf66 49.7%,transparent 50%)}
+ .mail-fold:after{background:linear-gradient(160deg,#ffe579,#ffce24);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;animation:flap41 .51s forwards}
+ @keyframes flap41{to{transform:perspective(800px) rotateX(115deg)}}
+ @keyframes envelope41{0%{opacity:0;translate:0 24px}16%,45%{opacity:1;translate:0 0}100%{opacity:0;translate:0 120px}}
+ .mail-fold+.letter-sheet,.demo .result .mail-fold+.letter-sheet{transform-origin:top;animation:paper41 .95s both}
+ @keyframes paper41{0%,18%{opacity:0;transform:perspective(900px) rotateX(-62deg) translateY(28px)}68%{opacity:1;transform:perspective(900px) rotateX(4deg)}100%{transform:none}}
+}
+@media print{.page-bend,.mail-fold,.search-beam{display:none!important}}
+/* V5. The stamp rests beside the papers, then lands on the live total. */
+@media screen and (prefers-reduced-motion:no-preference){
+ .press-tool{position:absolute;width:164px;height:164px;left:51.5%;top:66%;z-index:11;background:url(../objects/stamp.webp) center/contain no-repeat;opacity:0;pointer-events:none;filter:drop-shadow(3px 12px 6px #37190340)}
+ html[data-step="0"] .press-tool{opacity:1;rotate:9deg;animation:set-down .75s .42s backwards}
+ @keyframes set-down{from{translate:18px -56px;opacity:0}70%{translate:0 3px}to{translate:0 0;opacity:1}}
+ @media(max-width:1109px){.press-tool{width:128px;height:128px}html[data-step="0"] .press-tool{display:none}}
+ html.run:not([data-step]):not(.instant) #result:after{animation:imprint .26s .38s both}
+ html.run:not([data-step]):not(.instant) .hero .gp-stamp .res{animation-delay:.38s}
+ @keyframes imprint{0%{opacity:0;scale:1.18}25%{opacity:1;scale:.96}100%{opacity:1;scale:1}}
+ .mail-fold{background:url(../objects/letters.webp) 0 0/400% 400% no-repeat;animation:open-mail 1.4s both;filter:drop-shadow(1px 10px 7px #35200c38)}
+ .mail-fold:before,.mail-fold:after{display:none}
+ .mail-fold+.letter-sheet,.demo .result .mail-fold+.letter-sheet{animation:paper41 .71s .61s both}
+ .mail-fold+.letter-sheet:focus-within{animation:none}
+ @keyframes open-mail{0%{opacity:0;translate:0 16px;rotate:-6deg}13%,69%{opacity:1;translate:0;rotate:0deg}100%{opacity:0;translate:0 90px;scale:.86}}
+}
+@media screen{
+ .finds .fsets>.fset:nth-child(-n+3) h3:after{content:"";position:absolute;z-index:-2;bottom:2%;right:1%;width:47%;height:62%;background:var(--prop) center bottom/contain no-repeat;filter:drop-shadow(3px 8px 4px #38220d2b)}
+ .finds .fsets>.fset:nth-child(1){--prop:url(../objects/scale.webp)}
+ .finds .fsets>.fset:nth-child(2){--prop:url(../objects/board.webp)}
+ .finds .fsets>.fset:nth-child(3){--prop:url(../objects/dish.webp)}
+ .finds .fsets>.fset:nth-child(1) h3:before{width:31%;height:47%;top:auto;bottom:45%;right:8%;background-position:center bottom}
+ .finds .fsets>.fset:is(:nth-child(2),:nth-child(3)) h3:after{bottom:6%;height:61%}
+ .finds .fsets>.fset:is(:nth-child(2),:nth-child(3)) h3:before{width:34%;height:61%;right:8%;top:auto;bottom:26%;background-position:center bottom}
+ html.defer-examples .finds .fsets>.fset:not(.in-range) h3:after{background-image:none}
+}
