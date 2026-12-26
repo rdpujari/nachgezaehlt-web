@@ -13,7 +13,6 @@
  .page-bend>div:after{content:"";position:absolute;inset:0;background:#5a3714;opacity:var(--shade);z-index:6}
  .page-bend .sheet:before{box-shadow:none}
  .search-beam{position:absolute;pointer-events:none;z-index:9;inset:0;background:radial-gradient(circle at var(--x) var(--y),transparent 0 38px,#ffdd3930 39px,#ffc514a6 41px,#ffef7044 44px,#27190225 72px,#241c1338 190px)}
- .mail-fold{pointer-events:none;display:block;position:absolute;z-index:12;overflow:hidden;filter:drop-shadow(0 10px 10px #24150626)}
 }
 @media screen and (prefers-reduced-motion:no-preference){
  header.site{transition:background .28s,box-shadow .3s}
@@ -46,13 +45,6 @@
    70%{clip-path:polygon(0 8%,25% 15%,50% 2%,75% 17%,100% 6%,100% 100%,0 100%)}
    100%{clip-path:polygon(0 64%,25% 64%,50% 64%,75% 64%,100% 64%,100% 100%,0 100%)}
  }
- .mail-fold{animation:envelope41 1.08s ease-in-out forwards}
- .mail-fold:before,.mail-fold:after{content:"";position:absolute;inset:0;background:linear-gradient(32deg,#f3bd38 49.7%,transparent 50%),linear-gradient(-32deg,#ffdf66 49.7%,transparent 50%)}
- .mail-fold:after{background:linear-gradient(160deg,#ffe579,#ffce24);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;animation:flap41 .51s forwards}
- @keyframes flap41{to{transform:perspective(800px) rotateX(115deg)}}
- @keyframes envelope41{0%{opacity:0;translate:0 24px}16%,45%{opacity:1;translate:0 0}100%{opacity:0;translate:0 120px}}
- .mail-fold+.letter-sheet,.demo .result .mail-fold+.letter-sheet{transform-origin:top;animation:paper41 .95s both}
- @keyframes paper41{0%,18%{opacity:0;transform:perspective(900px) rotateX(-62deg) translateY(28px)}68%{opacity:1;transform:perspective(900px) rotateX(4deg)}100%{transform:none}}
 }
 @media print{.page-bend,.mail-fold,.search-beam{display:none!important}}
 /* V5. The stamp rests beside the papers, then lands on the live total. */
@@ -64,11 +56,6 @@
  html.run:not([data-step]):not(.instant) #result:after{animation:imprint .26s .38s both}
  html.run:not([data-step]):not(.instant) .hero .gp-stamp .res{animation-delay:.38s}
  @keyframes imprint{0%{opacity:0;scale:1.18}25%{opacity:1;scale:.96}100%{opacity:1;scale:1}}
- .mail-fold{background:url(../objects/letters.webp) 0 0/400% 400% no-repeat;animation:open-mail 1.4s both;filter:drop-shadow(1px 10px 7px #35200c38)}
- .mail-fold:before,.mail-fold:after{display:none}
- .mail-fold+.letter-sheet,.demo .result .mail-fold+.letter-sheet{animation:paper41 .71s .61s both}
- .mail-fold+.letter-sheet:focus-within{animation:none}
- @keyframes open-mail{0%{opacity:0;translate:0 16px;rotate:-6deg}13%,69%{opacity:1;translate:0;rotate:0deg}100%{opacity:0;translate:0 90px;scale:.86}}
 }
 @media screen{
  .finds .fsets>.fset:nth-child(-n+3) h3:after{content:"";position:absolute;z-index:-2;bottom:2%;right:1%;width:47%;height:62%;background:var(--prop) center bottom/contain no-repeat;filter:drop-shadow(3px 8px 4px #38220d2b)}

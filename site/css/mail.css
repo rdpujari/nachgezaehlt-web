@@ -1,0 +1,24 @@
+@media screen{
+ html{scroll-padding-top:96px}
+ header.site{position:sticky;top:0;z-index:45}
+ header.site.glass{background:rgba(255,251,232,.88);backdrop-filter:blur(19px) saturate(1.6);-webkit-backdrop-filter:blur(19px) saturate(1.6);box-shadow:0 1px 0 #35200622,0 6px 24px #2417090d,inset 0 2px 0 #ffffffa1}
+ header.site.glass .lang{background:#ffdf4a}
+ .rich .rich-sheet{top:100px}
+ @media(max-width:640px){html{scroll-padding-top:76px}}
+ @media(max-height:500px){header.site{position:relative}html{scroll-padding-top:0}}
+ .mail-fold{pointer-events:none;display:block;position:absolute;z-index:12;overflow:hidden;filter:drop-shadow(0 10px 10px #24150626)}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ header.site{transition:background .28s,box-shadow .3s}
+ .rlines.read-lines>li{animation:pass41 .54s calc(.32s + var(--line)*.22s) both}
+ .rlines.read-lines>li:has(.st.off){animation-name:flag41}
+ @keyframes pass41{0%,100%{box-shadow:inset 0 0 transparent}45%{box-shadow:inset 0 -3px #27634b}}
+ @keyframes flag41{0%{background-color:transparent}35%{background-color:#ffdc43;box-shadow:inset 4px 0 #b03421}100%{background-color:#ffdc4326;box-shadow:inset 0 0 transparent}}
+ @keyframes paper41{0%,18%{transform:perspective(900px) rotateX(-62deg) translateY(28px)}68%{opacity:1;transform:perspective(900px) rotateX(4deg)}100%{transform:none}}
+ .mail-fold{background:url(../objects/letters.webp) 0 0/400% 400% no-repeat;animation:open-mail 1.4s both;filter:drop-shadow(1px 10px 7px #35200c38)}
+ .mail-fold:before,.mail-fold:after{display:none}
+ .mail-fold+.letter-sheet,.demo .result .mail-fold+.letter-sheet{transform-origin:top;animation:paper41 .71s .61s both}
+ .mail-fold+.letter-sheet:focus-within{animation:none}
+ @keyframes open-mail{0%{opacity:0;translate:0 16px;rotate:-6deg}13%,69%{opacity:1;translate:0;rotate:0deg}100%{opacity:0;translate:0 90px;scale:.86}}
+}
+@media print{.page-bend,.mail-fold,.search-beam{display:none!important}}
