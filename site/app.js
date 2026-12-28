@@ -85,7 +85,13 @@ function edited() {
   hideResult();
 }
 
+let delivery;
+function clearDelivery() {
+  delivery?.destroy();
+  delivery = null;
+}
 function hideResult() {
+  clearDelivery();
   if (last) {
     for (const cell of byId("lines").querySelectorAll("[data-key].off, [data-key].hand")) cell.classList.remove("off", "hand");
   }
@@ -245,7 +251,8 @@ function showResult() {
 // A line with nothing typed in it says nothing; without any such line there is nothing to check.
 const isEmptyLine = (l) => FIELDS.every(([k]) => l[k] === null || l[k] === undefined);
 
-function runCheck() {
+function runCheck(live = false) {
+  if (!live) clearDelivery();
   showError(null);
   // A partially typed number (e.g. "1e") reads as an empty string.
   // Never silently treat that as a missing amount.
@@ -253,7 +260,8 @@ function runCheck() {
     if (input.validity.badInput) { hideResult(); input.reportValidity(); return; }
   }
   try {
-    const typed = readLines().filter((l) => !isEmptyLine(l));
+    const raw = readLines();
+    const typed = raw.filter((l) => !isEmptyLine(l));
     if (typed.length === 0) throw new Error("empty");
     const input = {
       supplier: party().supplier,
@@ -278,6 +286,21 @@ function runCheck() {
     showMemoryChoices(input);
     byId("resultStep").hidden = false;
     fitLetter();
+    if (live) return;
+    const entries = raw.map((line, index) => ({ line, index })).filter(({ line, index }) =>
+      line.deliveredQty == null && !isEmptyLine(line) && checkLine(line, index).reason === "no delivery note");
+    if (entries.length) {
+      import("./delivery.js").then(({ mountDelivery }) => {
+        if (last !== input) return;
+        delivery = mountDelivery(byId("resultBox"), entries, (index, value, unit) => {
+          const row = byId("lines").tBodies[0].rows[index];
+          row.querySelector('[data-key="deliveredQty"]').value = value ?? "";
+          row.querySelector('[data-key="deliveryUnit"]').value = unit;
+          runCheck(true);
+        });
+        if (document.activeElement === byId("resultBox")) delivery.focus();
+      }).catch(() => { /* The original table remains editable offline. */ });
+    }
     byId("resultBox").focus({ preventScroll: true });
     byId("resultStep").scrollIntoView({ behavior, block: "start" });
   } catch (problem) {
@@ -318,7 +341,7 @@ for (const id of ["lines", "net", "vat", "gross", "supplierName", "invoiceNumber
   if (id === "lines") byId(id).addEventListener("change", edited);
   byId(id).addEventListener("input", edited);
 }
-byId("check").addEventListener("click", runCheck);
+byId("check").addEventListener("click", () => runCheck());
 // Sending the letter: each button only opens the owner's own app with the letter filled in, or saves a file.
 // Nothing leaves the page by itself; the owner picks the supplier and presses send. The letter text is the
 // one in the box, so any change the owner made goes with it.
@@ -338,6 +361,8 @@ function showSubject(text) {
   const n = party().invoiceNumber, i = n ? text.lastIndexOf(n) : -1;
   byId("letterSubj").replaceChildren(...(i < 0 ? [text] : [text.slice(0, i), Object.assign(document.createElement("span"), { className: "nowrap", textContent: n })]));
 }
+// Do not regenerate a manually edited letter from the shortcut.
+byId("complaint").addEventListener("input", () => delivery?.lock());
 if (!fitsItself) {
   byId("complaint").addEventListener("input", fitLetter);
   new ResizeObserver(fitLetter).observe(byId("letterCard"));
@@ -654,6 +679,7 @@ document.addEventListener("nz:lang", () => {
   showMemory();
   redrawChoices();
   if (last) showResult();
+  delivery?.translate();
   const copy = byId("copy");
   if (copy.dataset.copied) copy.textContent = t("Kopiert", "Copied");
   byId("memoryClear").textContent = clearArmed ? clearAgain() : clearLabel();
