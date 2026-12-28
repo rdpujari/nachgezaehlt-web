@@ -4,6 +4,8 @@ import { getLang, updateSwitches } from "./i18n.js";
 import { render } from "./result-view.js";
 import { FIXTURES } from "./fixtures.js";
 
+import { mountDelivery } from "./delivery.js";
+
 const box = document.getElementById("ergebnis");
 const links = [...document.querySelectorAll("[data-fall]")];
 const fromAddress = () => {
@@ -12,15 +14,33 @@ const fromAddress = () => {
 };
 let current = fromAddress();
 
-function show(name, { focus = false } = {}) {
-  current = name;
-  box.innerHTML = render(FIXTURES[name], getLang(), { name, exampleNames: true });
+let active, delivery;
+function draw() {
+  box.innerHTML = render(active, getLang(), { name: current, exampleNames: true });
   connectResults();
+}
+
+function show(name, { focus = false } = {}) {
+  delivery?.destroy();
+  delivery = null;
+  current = name;
+  active = FIXTURES[name];
+  if (name === "unresolved-no-delivery-note") {
+    const line = { ...active.lines[0] };
+    active = { ...active, lines: [line] };
+    delivery = mountDelivery(box, [{ line, index: 0 }], (_, value, unit) => {
+      line.deliveredQty = value;
+      line.deliveryUnit = unit;
+      draw();
+    }, true);
+  }
+  draw();
   for (const a of links) {
     if (a.dataset.fall === name) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   }
-  if (focus) box.focus({ preventScroll: true });
+  if (focus && delivery) delivery.focus();
+  else if (focus) box.focus({ preventScroll: true });
 }
 
 for (const a of links) {
@@ -37,7 +57,8 @@ for (const a of links) {
 }
 document.addEventListener("nz:lang", () => {
   const open = box.querySelector(".letter details")?.open;
-  show(current);
+  draw();
+  delivery?.translate();
   if(open) box.querySelector(".letter details").open = true;
 });
 show(current);

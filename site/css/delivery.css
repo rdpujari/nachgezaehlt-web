@@ -1,0 +1,20 @@
+.delivery-edit{margin:1rem auto;max-width:100%;overflow-wrap:anywhere;color:var(--ink)}
+.delivery-edit fieldset{margin:0 0 1rem;min-width:0;background:var(--canary-sheet);border:1px solid var(--ink);padding:1rem}
+.delivery-edit legend{padding:.2rem .5rem;background:var(--canary);font-weight:750;max-width:100%}
+.delivery-edit p{margin:0 0 .75rem}
+.delivery-edit fieldset>div{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end}
+.delivery-edit label{display:grid;gap:.25rem;font-size:.95rem;font-weight:650;max-width:100%}
+.delivery-edit input,.delivery-edit button{background:var(--white);color:var(--ink);min-height:46px;font:inherit;font-size:1rem;border:1px solid;padding:.55rem .75rem}
+.delivery-edit input{width:12rem;max-width:100%;min-width:0}
+.delivery-edit button{background:transparent;cursor:pointer}
+.delivery-edit button:hover{background:white}
+.delivery-edit :focus-visible{outline:3px solid var(--carbon);outline-offset:2px}
+.delivery-edit small{display:block;margin-top:.75rem;font-size:.94rem}
+.delivery-edit [aria-invalid=true]{border:2px solid var(--over)}
+.delivery-edit [role=status]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:600px){
+  .delivery-edit label,.delivery-edit input{width:100%}
+  .delivery-edit button{flex:auto;padding-inline:.4rem}
+  .delivery-edit fieldset>div:has(label+label){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+}
+@media print{.delivery-edit{display:none}}

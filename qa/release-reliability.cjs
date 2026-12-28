@@ -178,6 +178,52 @@ async function checkReplay(browser, base, width) {
     await p.locator("#lines .rm-btn").last().click();
     assert.equal(await p.locator("#lines tbody tr").count(), 1);
     assert.equal(await p.locator('#lines [data-key="item"]:focus').count(), 1);
+    await p.setViewportSize({ width: 320, height: 800 });
+    await p.goto(srv.base + "demo.html?lang=en&fall=unresolved-no-delivery-note");
+    const editor = p.locator(".delivery-edit");
+    const amount = editor.locator("input").first();
+    const state = () => p.locator(".result[data-state]").getAttribute("data-state");
+    await amount.waitFor();
+    assert.equal(await state(), "check-by-hand");
+    await editor.getByText("18 kg", { exact: true }).click();
+    assert.match(await p.locator("#ergebnis .summary").innerText(), /€12\.20/);
+    await editor.getByText("20 kg", { exact: true }).click();
+    assert.equal(await state(), "ok");
+    await editor.getByText("Note missing").click();
+    assert.equal(await state(), "check-by-hand");
+    await amount.fill("0");
+    assert.match(await p.locator("#ergebnis .summary").innerText(), /€122\.00/);
+    for (const raw of ["21", "-1", "1.1234", ""]) {
+      await amount.fill(raw);
+      assert.equal(await state(), "check-by-hand");
+    }
+    await amount.fill("18,5");
+    assert.equal(await state(), "overcharged");
+    await p.locator("header .lang").click();
+    await p.waitForFunction(() => document.documentElement.lang === "de");
+    assert.equal(await amount.inputValue(), "18,5");
+    assert.match(await editor.innerText(), /Gelieferte Menge/);
+    assert.match(await p.locator("#ergebnis .summary").innerText(), /9,15/);
+    assert(await editor.evaluate(el => el.scrollWidth <= el.clientWidth &&
+      [...el.querySelectorAll("input,button")].every(e => e.offsetHeight >= 44)));
+    await p.goto(srv.base + "app.html?lang=en");
+    const source = p.locator('#lines [data-key="deliveredQty"]').first();
+    await source.fill("");
+    await p.locator('#lines [data-key="deliveryUnit"]').first().fill("");
+    await p.locator("#check").click();
+    await amount.fill("20");
+    assert.equal(await source.inputValue(), "20");
+    assert.equal(await state(), "check-by-hand");
+    await editor.locator("input").last().fill("kg");
+    assert.match(await p.locator("#resultBox .summary").innerText(), /€38\.00/);
+    await amount.fill("");
+    assert.equal(await source.inputValue(), "");
+    assert.equal(await state(), "check-by-hand");
+    await amount.fill("18");
+    assert.match(await p.locator("#resultBox .summary").innerText(), /€50\.20/);
+    await p.locator("#complaint").fill("Custom letter");
+    assert(await amount.isDisabled());
+    assert.equal(await p.locator("#complaint").inputValue(), "Custom letter");
     await ctx.close();
 
     const failure = await browser.newContext();
